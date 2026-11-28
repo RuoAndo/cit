@@ -1,0 +1,47 @@
+﻿sql_number,database,sql,rows,seconds,status,error,plot_numbers
+1,tokyo.db,"SELECT name
+    FROM sqlite_master
+    WHERE type = 'table'
+    ORDER BY name;",4,0.005236299941316247,成功,,なし
+2,tokyo.db,"SELECT *
+    FROM crime
+    LIMIT 10;",10,0.010604399954900146,成功,,なし
+3,tokyo.db,"SELECT COUNT(*) AS total
+    FROM crime;",1,0.00967639998998493,成功,,なし
+4,tokyo.db,"SELECT *
+    FROM foreign_population
+    LIMIT 20;",20,0.04190569999627769,成功,,なし
+5,tokyo.db,"SELECT *
+    FROM aed
+    LIMIT 10;",10,0.010668199975043535,成功,,なし
+6,tokyo.db,PRAGMA table_info(crime);,38,0.007634999928995967,成功,,なし
+7,tokyo.db,SELECT * FROM crime;,5254,0.21915180003270507,成功,,No. 08
+8,tokyo.db,SELECT * FROM foreign_population;,70,0.030902900034561753,成功,,No. 09
+9,tokyo.db,SELECT * FROM aed;,256,0.020024700090289116,成功,,"No. 07, No. 10"
+10,memory,"SELECT ward, SUM(total) AS total FROM town_crime GROUP BY ward ORDER BY total DESC;",23,0.004158299998380244,成功,,No. 01
+11,memory,"SELECT nationality, SUM(population) AS total FROM foreign_long GROUP BY nationality ORDER BY total DESC LIMIT 15;",15,0.008989599999040365,成功,,No. 02
+12,memory,"SELECT ward, category, SUM(count) AS total FROM crime_long GROUP BY ward, category;",115,0.030569100053980947,成功,,"No. 03, No. 05"
+13,memory,"SELECT ward, nationality, population FROM foreign_long;",4531,0.045680200099013746,成功,,No. 04
+14,memory,"SELECT town, total FROM town_crime ORDER BY total DESC LIMIT 15;",15,0.005243199993856251,成功,,No. 06
+15,memory,"SELECT nationality, SUM(population) AS total FROM foreign_long GROUP BY nationality ORDER BY total DESC;",197,0.008843700052239,成功,,No. 11
+16,memory,"SELECT nationality, SUM(population) AS total FROM foreign_long WHERE ward='新宿区' GROUP BY nationality;",197,0.004161100019700825,成功,,No. 12
+17,memory,"SELECT ward, nationality, population FROM foreign_long;",4531,0.020371199934743345,成功,,No. 13
+18,memory,"SELECT nationality, SUM(population) AS total FROM foreign_long GROUP BY nationality HAVING SUM(population)>0 ORDER BY total DESC;",187,0.014372500008903444,成功,,"No. 14, No. 17"
+19,memory,"SELECT ward, nationality, population FROM foreign_long;",4531,0.016190700000151992,成功,,"No. 15, No. 16"
+20,memory,"SELECT nationality, SUM(arrested) AS total
+    FROM crime_nationality WHERE year=2024 AND area='全国'
+    GROUP BY nationality ORDER BY total DESC;",6,0.002680499921552837,成功,,"No. 18, No. 19, No. 20"
+21,memory,"SELECT town, SUM(total) AS total FROM town_crime WHERE ward='荒川区' GROUP BY town ORDER BY total DESC;",52,0.0033409000607207417,成功,,"No. 21, No. 22"
+22,memory,"SELECT category, SUM(count) AS total FROM crime_long WHERE ward='荒川区' GROUP BY category ORDER BY total DESC;",5,0.0054021000396460295,成功,,No. 23
+23,memory,"SELECT town, category, SUM(count) AS total FROM crime_long WHERE ward='荒川区' GROUP BY town, category;",260,0.004157999996095896,成功,,No. 24
+24,memory,SELECT * FROM crime_raw WHERE ward='荒川区';,54,0.00722900009714067,成功,,No. 25
+25,memory,SELECT * FROM foreign_raw WHERE ward='荒川区' AND CAST(地域階層 AS INTEGER)=4;,1,0.029207299929112196,成功,,No. 26
+26,memory,"SELECT nationality, SUM(population) AS total FROM foreign_long WHERE ward='荒川区' GROUP BY nationality ORDER BY total DESC;",197,0.0024394000647589564,成功,,"No. 27, No. 28, No. 29, No. 30, No. 31"
+27,memory,"SELECT nationality, SUM(CASE WHEN ward='荒川区' THEN population ELSE 0 END) AS arakawa, SUM(population) AS total FROM foreign_long GROUP BY nationality HAVING SUM(population)>=1000;",30,0.009165199939161539,成功,,No. 32
+28,memory,"SELECT town, SUM(total) AS total FROM town_crime WHERE ward='新宿区' GROUP BY town ORDER BY total DESC;",148,0.0034895000280812383,成功,,"No. 33, No. 34"
+29,memory,"SELECT category, SUM(count) AS total FROM crime_long WHERE ward='新宿区' GROUP BY category ORDER BY total DESC;",5,0.006624500034376979,成功,,No. 35
+30,memory,"SELECT town, category, SUM(count) AS total FROM crime_long WHERE ward='新宿区' GROUP BY town, category;",740,0.006997900083661079,成功,,No. 36
+31,memory,SELECT * FROM crime_raw WHERE ward='新宿区';,150,0.013052600086666644,成功,,No. 37
+32,memory,SELECT * FROM foreign_raw WHERE ward='新宿区' AND CAST(地域階層 AS INTEGER)=4;,1,0.032204699935391545,成功,,No. 38
+33,memory,"SELECT nationality, SUM(population) AS total FROM foreign_long WHERE ward='新宿区' GROUP BY nationality ORDER BY total DESC;",197,0.02858800010289997,成功,,"No. 39, No. 40, No. 41, No. 42, No. 43"
+34,memory,"SELECT nationality, SUM(CASE WHEN ward='新宿区' THEN population ELSE 0 END) AS shinjuku, SUM(population) AS total FROM foreign_long GROUP BY nationality HAVING SUM(population)>=1000;",30,0.005659599904902279,成功,,No. 44

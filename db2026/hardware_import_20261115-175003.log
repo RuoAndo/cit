@@ -1,0 +1,158 @@
+﻿[2026-11-15 17:50:03.160] [DIRECTORY  ] D:\cit\db2026
+[2026-11-15 17:50:03.244] [DATABASE   ] D:\cit\db2026\hardware_monitor_8tables.db
+[2026-11-15 17:50:03.328] [LOG FILE   ] D:\cit\db2026\hardware_import_20261115-175003.log
+[2026-11-15 17:50:03.404] [SETTINGS   ] ProgressEvery=25; ShowEachRow=False; GPU=excluded
+[2026-11-15 17:50:03.495] [CSV FOUND  ] D:\cit\db2026\hardware_sensor_readings.csv
+[2026-11-15 17:50:03.595] [CSV FOUND  ] D:\cit\db2026\hardware_monitor_cycles.csv
+[2026-11-15 17:50:03.677] [CSV FOUND  ] D:\cit\db2026\hardware_monitor_errors.csv
+[2026-11-15 17:50:03.810] [DB CONNECT ] Opening SQLite connection...
+[2026-11-15 17:50:03.910] [DB SCHEMA  ] Checking/creating the 10 SQLite tables and indexes...
+[2026-11-15 17:50:04.643] [DB READY   ] 8 original tables + monitor_cycles + monitor_errors
+[2026-11-15 17:50:04.692] [IMPORT     ] Type=Readings / D:\cit\db2026\hardware_sensor_readings.csv
+[2026-11-15 17:50:04.742] [CSV SIZE   ] 482,234 bytes | modified=2026-11-15 17:39:35
+[2026-11-15 17:50:04.776] [CSV READ   ] Reading UTF-8 CSV...
+[2026-11-15 17:50:04.912] [ROWS       ] Read 2697 CSV rows; validating required columns OK
+[2026-11-15 17:50:04.974] [SQL BEGIN  ] Starting transaction (entire CSV is atomic)...
+[2026-11-15 17:50:05.342] [PROGRESS   ]     25/2697   (  0.9%) | inserted=0, duplicates=25, GPU=0, invalid=0 | 41.9 rows/s | ETA 64.0s
+[2026-11-15 17:50:05.640] [PROGRESS   ]     50/2697   (  1.9%) | inserted=0, duplicates=50, GPU=0, invalid=0 | 55.6 rows/s | ETA 48.0s
+[2026-11-15 17:50:05.842] [PROGRESS   ]     75/2697   (  2.8%) | inserted=0, duplicates=75, GPU=0, invalid=0 | 67.6 rows/s | ETA 39.0s
+[2026-11-15 17:50:06.041] [PROGRESS   ]    100/2697   (  3.7%) | inserted=0, duplicates=100, GPU=0, invalid=0 | 76.3 rows/s | ETA 34.0s
+[2026-11-15 17:50:06.197] [PROGRESS   ]    125/2697   (  4.6%) | inserted=0, duplicates=125, GPU=0, invalid=0 | 85.4 rows/s | ETA 30.0s
+[2026-11-15 17:50:06.373] [PROGRESS   ]    150/2697   (  5.6%) | inserted=0, duplicates=150, GPU=0, invalid=0 | 91.5 rows/s | ETA 28.0s
+[2026-11-15 17:50:06.490] [PROGRESS   ]    175/2697   (  6.5%) | inserted=0, duplicates=175, GPU=0, invalid=0 | 99.8 rows/s | ETA 25.0s
+[2026-11-15 17:50:06.621] [PROGRESS   ]    200/2697   (  7.4%) | inserted=0, duplicates=200, GPU=0, invalid=0 | 106.4 rows/s | ETA 23.0s
+[2026-11-15 17:50:06.737] [PROGRESS   ]    225/2697   (  8.3%) | inserted=0, duplicates=225, GPU=0, invalid=0 | 112.7 rows/s | ETA 22.0s
+[2026-11-15 17:50:06.857] [PROGRESS   ]    250/2697   (  9.3%) | inserted=0, duplicates=250, GPU=0, invalid=0 | 117.9 rows/s | ETA 21.0s
+[2026-11-15 17:50:06.973] [PROGRESS   ]    275/2697   ( 10.2%) | inserted=0, duplicates=275, GPU=0, invalid=0 | 123.0 rows/s | ETA 20.0s
+[2026-11-15 17:50:07.089] [PROGRESS   ]    300/2697   ( 11.1%) | inserted=0, duplicates=300, GPU=0, invalid=0 | 127.5 rows/s | ETA 19.0s
+[2026-11-15 17:50:07.256] [PROGRESS   ]    325/2697   ( 12.1%) | inserted=0, duplicates=325, GPU=0, invalid=0 | 129.0 rows/s | ETA 18.0s
+[2026-11-15 17:50:07.355] [PROGRESS   ]    350/2697   ( 13.0%) | inserted=0, duplicates=350, GPU=0, invalid=0 | 133.4 rows/s | ETA 18.0s
+[2026-11-15 17:50:07.456] [PROGRESS   ]    375/2697   ( 13.9%) | inserted=0, duplicates=375, GPU=0, invalid=0 | 137.5 rows/s | ETA 17.0s
+[2026-11-15 17:50:07.572] [PROGRESS   ]    400/2697   ( 14.8%) | inserted=0, duplicates=400, GPU=0, invalid=0 | 141.2 rows/s | ETA 16.0s
+[2026-11-15 17:50:07.672] [PROGRESS   ]    425/2697   ( 15.8%) | inserted=0, duplicates=425, GPU=0, invalid=0 | 144.8 rows/s | ETA 16.0s
+[2026-11-15 17:50:07.772] [PROGRESS   ]    450/2697   ( 16.7%) | inserted=0, duplicates=450, GPU=0, invalid=0 | 148.1 rows/s | ETA 15.0s
+[2026-11-15 17:50:07.872] [PROGRESS   ]    475/2697   ( 17.6%) | inserted=0, duplicates=475, GPU=0, invalid=0 | 151.1 rows/s | ETA 15.0s
+[2026-11-15 17:50:08.003] [PROGRESS   ]    500/2697   ( 18.5%) | inserted=0, duplicates=500, GPU=0, invalid=0 | 153.3 rows/s | ETA 14.0s
+[2026-11-15 17:50:08.237] [PROGRESS   ]    525/2697   ( 19.5%) | inserted=0, duplicates=525, GPU=0, invalid=0 | 150.1 rows/s | ETA 14.0s
+[2026-11-15 17:50:08.355] [PROGRESS   ]    550/2697   ( 20.4%) | inserted=0, duplicates=550, GPU=0, invalid=0 | 151.9 rows/s | ETA 14.0s
+[2026-11-15 17:50:08.470] [PROGRESS   ]    575/2697   ( 21.3%) | inserted=0, duplicates=575, GPU=0, invalid=0 | 153.9 rows/s | ETA 14.0s
+[2026-11-15 17:50:08.604] [PROGRESS   ]    600/2697   ( 22.2%) | inserted=0, duplicates=600, GPU=0, invalid=0 | 155.2 rows/s | ETA 14.0s
+[2026-11-15 17:50:08.703] [PROGRESS   ]    625/2697   ( 23.2%) | inserted=0, duplicates=625, GPU=0, invalid=0 | 157.2 rows/s | ETA 13.0s
+[2026-11-15 17:50:08.820] [PROGRESS   ]    650/2697   ( 24.1%) | inserted=0, duplicates=650, GPU=0, invalid=0 | 158.9 rows/s | ETA 13.0s
+[2026-11-15 17:50:08.937] [PROGRESS   ]    675/2697   ( 25.0%) | inserted=0, duplicates=675, GPU=0, invalid=0 | 160.5 rows/s | ETA 13.0s
+[2026-11-15 17:50:09.054] [PROGRESS   ]    700/2697   ( 26.0%) | inserted=0, duplicates=700, GPU=0, invalid=0 | 162.0 rows/s | ETA 12.0s
+[2026-11-15 17:50:09.220] [PROGRESS   ]    725/2697   ( 26.9%) | inserted=0, duplicates=725, GPU=0, invalid=0 | 161.4 rows/s | ETA 12.0s
+[2026-11-15 17:50:09.336] [PROGRESS   ]    750/2697   ( 27.8%) | inserted=0, duplicates=750, GPU=0, invalid=0 | 162.8 rows/s | ETA 12.0s
+[2026-11-15 17:50:09.470] [PROGRESS   ]    775/2697   ( 28.7%) | inserted=0, duplicates=775, GPU=0, invalid=0 | 163.8 rows/s | ETA 12.0s
+[2026-11-15 17:50:09.569] [PROGRESS   ]    800/2697   ( 29.7%) | inserted=0, duplicates=800, GPU=0, invalid=0 | 165.2 rows/s | ETA 11.0s
+[2026-11-15 17:50:09.687] [PROGRESS   ]    825/2697   ( 30.6%) | inserted=0, duplicates=825, GPU=0, invalid=0 | 166.6 rows/s | ETA 11.0s
+[2026-11-15 17:50:09.816] [PROGRESS   ]    850/2697   ( 31.5%) | inserted=0, duplicates=850, GPU=0, invalid=0 | 167.5 rows/s | ETA 11.0s
+[2026-11-15 17:50:09.936] [PROGRESS   ]    875/2697   ( 32.4%) | inserted=0, duplicates=875, GPU=0, invalid=0 | 168.2 rows/s | ETA 11.0s
+[2026-11-15 17:50:10.066] [PROGRESS   ]    900/2697   ( 33.4%) | inserted=0, duplicates=900, GPU=0, invalid=0 | 169.0 rows/s | ETA 11.0s
+[2026-11-15 17:50:10.231] [PROGRESS   ]    925/2697   ( 34.3%) | inserted=0, duplicates=925, GPU=0, invalid=0 | 168.5 rows/s | ETA 11.0s
+[2026-11-15 17:50:10.342] [PROGRESS   ]    950/2697   ( 35.2%) | inserted=0, duplicates=950, GPU=0, invalid=0 | 169.6 rows/s | ETA 10.0s
+[2026-11-15 17:50:10.436] [PROGRESS   ]    975/2697   ( 36.2%) | inserted=0, duplicates=975, GPU=0, invalid=0 | 170.9 rows/s | ETA 10.0s
+[2026-11-15 17:50:10.546] [PROGRESS   ]   1000/2697   ( 37.1%) | inserted=0, duplicates=1000, GPU=0, invalid=0 | 172.1 rows/s | ETA 10.0s
+[2026-11-15 17:50:10.640] [PROGRESS   ]   1025/2697   ( 38.0%) | inserted=0, duplicates=1025, GPU=0, invalid=0 | 173.3 rows/s | ETA 10.0s
+[2026-11-15 17:50:10.750] [PROGRESS   ]   1050/2697   ( 38.9%) | inserted=0, duplicates=1050, GPU=0, invalid=0 | 174.5 rows/s | ETA 9.0s
+[2026-11-15 17:50:10.859] [PROGRESS   ]   1075/2697   ( 39.9%) | inserted=0, duplicates=1075, GPU=0, invalid=0 | 175.6 rows/s | ETA 9.0s
+[2026-11-15 17:50:10.954] [PROGRESS   ]   1100/2697   ( 40.8%) | inserted=0, duplicates=1100, GPU=0, invalid=0 | 176.6 rows/s | ETA 9.0s
+[2026-11-15 17:50:11.079] [PROGRESS   ]   1125/2697   ( 41.7%) | inserted=0, duplicates=1125, GPU=0, invalid=0 | 177.4 rows/s | ETA 9.0s
+[2026-11-15 17:50:11.250] [PROGRESS   ]   1150/2697   ( 42.6%) | inserted=0, duplicates=1150, GPU=0, invalid=0 | 176.6 rows/s | ETA 9.0s
+[2026-11-15 17:50:11.350] [PROGRESS   ]   1175/2697   ( 43.6%) | inserted=0, duplicates=1175, GPU=0, invalid=0 | 177.6 rows/s | ETA 9.0s
+[2026-11-15 17:50:11.462] [PROGRESS   ]   1200/2697   ( 44.5%) | inserted=0, duplicates=1200, GPU=0, invalid=0 | 178.3 rows/s | ETA 8.0s
+[2026-11-15 17:50:11.572] [PROGRESS   ]   1225/2697   ( 45.4%) | inserted=0, duplicates=1225, GPU=0, invalid=0 | 179.0 rows/s | ETA 8.0s
+[2026-11-15 17:50:11.702] [PROGRESS   ]   1250/2697   ( 46.3%) | inserted=0, duplicates=1250, GPU=0, invalid=0 | 179.5 rows/s | ETA 8.0s
+[2026-11-15 17:50:11.807] [PROGRESS   ]   1275/2697   ( 47.3%) | inserted=0, duplicates=1275, GPU=0, invalid=0 | 180.2 rows/s | ETA 8.0s
+[2026-11-15 17:50:11.917] [PROGRESS   ]   1300/2697   ( 48.2%) | inserted=0, duplicates=1300, GPU=0, invalid=0 | 181.0 rows/s | ETA 8.0s
+[2026-11-15 17:50:12.043] [PROGRESS   ]   1325/2697   ( 49.1%) | inserted=0, duplicates=1325, GPU=0, invalid=0 | 181.2 rows/s | ETA 8.0s
+[2026-11-15 17:50:12.215] [PROGRESS   ]   1350/2697   ( 50.1%) | inserted=0, duplicates=1350, GPU=0, invalid=0 | 180.4 rows/s | ETA 7.0s
+[2026-11-15 17:50:12.325] [PROGRESS   ]   1375/2697   ( 51.0%) | inserted=0, duplicates=1375, GPU=0, invalid=0 | 181.0 rows/s | ETA 7.0s
+[2026-11-15 17:50:12.447] [PROGRESS   ]   1400/2697   ( 51.9%) | inserted=0, duplicates=1400, GPU=0, invalid=0 | 181.7 rows/s | ETA 7.0s
+[2026-11-15 17:50:12.565] [PROGRESS   ]   1425/2697   ( 52.8%) | inserted=0, duplicates=1425, GPU=0, invalid=0 | 181.9 rows/s | ETA 7.0s
+[2026-11-15 17:50:12.676] [PROGRESS   ]   1450/2697   ( 53.8%) | inserted=0, duplicates=1450, GPU=0, invalid=0 | 182.5 rows/s | ETA 7.0s
+[2026-11-15 17:50:12.804] [PROGRESS   ]   1475/2697   ( 54.7%) | inserted=0, duplicates=1475, GPU=0, invalid=0 | 182.7 rows/s | ETA 7.0s
+[2026-11-15 17:50:12.911] [PROGRESS   ]   1500/2697   ( 55.6%) | inserted=0, duplicates=1500, GPU=0, invalid=0 | 183.3 rows/s | ETA 7.0s
+[2026-11-15 17:50:13.037] [PROGRESS   ]   1525/2697   ( 56.5%) | inserted=0, duplicates=1525, GPU=0, invalid=0 | 183.7 rows/s | ETA 6.0s
+[2026-11-15 17:50:13.225] [PROGRESS   ]   1550/2697   ( 57.5%) | inserted=0, duplicates=1550, GPU=0, invalid=0 | 182.4 rows/s | ETA 6.0s
+[2026-11-15 17:50:13.335] [PROGRESS   ]   1575/2697   ( 58.4%) | inserted=0, duplicates=1575, GPU=0, invalid=0 | 183.1 rows/s | ETA 6.0s
+[2026-11-15 17:50:13.445] [PROGRESS   ]   1600/2697   ( 59.3%) | inserted=0, duplicates=1600, GPU=0, invalid=0 | 183.6 rows/s | ETA 6.0s
+[2026-11-15 17:50:13.570] [PROGRESS   ]   1625/2697   ( 60.3%) | inserted=0, duplicates=1625, GPU=0, invalid=0 | 184.0 rows/s | ETA 6.0s
+[2026-11-15 17:50:13.680] [PROGRESS   ]   1650/2697   ( 61.2%) | inserted=0, duplicates=1650, GPU=0, invalid=0 | 184.3 rows/s | ETA 6.0s
+[2026-11-15 17:50:13.820] [PROGRESS   ]   1675/2697   ( 62.1%) | inserted=0, duplicates=1675, GPU=0, invalid=0 | 184.5 rows/s | ETA 6.0s
+[2026-11-15 17:50:13.937] [PROGRESS   ]   1700/2697   ( 63.0%) | inserted=0, duplicates=1700, GPU=0, invalid=0 | 184.8 rows/s | ETA 5.0s
+[2026-11-15 17:50:14.031] [PROGRESS   ]   1725/2697   ( 64.0%) | inserted=0, duplicates=1725, GPU=0, invalid=0 | 185.4 rows/s | ETA 5.0s
+[2026-11-15 17:50:14.266] [PROGRESS   ]   1750/2697   ( 64.9%) | inserted=0, duplicates=1750, GPU=0, invalid=0 | 183.6 rows/s | ETA 5.0s
+[2026-11-15 17:50:14.376] [PROGRESS   ]   1775/2697   ( 65.8%) | inserted=0, duplicates=1775, GPU=0, invalid=0 | 184.2 rows/s | ETA 5.0s
+[2026-11-15 17:50:14.486] [PROGRESS   ]   1800/2697   ( 66.7%) | inserted=0, duplicates=1800, GPU=0, invalid=0 | 184.6 rows/s | ETA 5.0s
+[2026-11-15 17:50:14.581] [PROGRESS   ]   1825/2697   ( 67.7%) | inserted=0, duplicates=1825, GPU=0, invalid=0 | 185.2 rows/s | ETA 5.0s
+[2026-11-15 17:50:14.691] [PROGRESS   ]   1850/2697   ( 68.6%) | inserted=0, duplicates=1850, GPU=0, invalid=0 | 185.7 rows/s | ETA 5.0s
+[2026-11-15 17:50:14.800] [PROGRESS   ]   1875/2697   ( 69.5%) | inserted=0, duplicates=1875, GPU=0, invalid=0 | 186.3 rows/s | ETA 4.0s
+[2026-11-15 17:50:14.912] [PROGRESS   ]   1900/2697   ( 70.4%) | inserted=0, duplicates=1900, GPU=0, invalid=0 | 186.6 rows/s | ETA 4.0s
+[2026-11-15 17:50:15.045] [PROGRESS   ]   1925/2697   ( 71.4%) | inserted=0, duplicates=1925, GPU=0, invalid=0 | 186.8 rows/s | ETA 4.0s
+[2026-11-15 17:50:15.227] [PROGRESS   ]   1950/2697   ( 72.3%) | inserted=0, duplicates=1950, GPU=0, invalid=0 | 185.9 rows/s | ETA 4.0s
+[2026-11-15 17:50:15.343] [PROGRESS   ]   1975/2697   ( 73.2%) | inserted=0, duplicates=1975, GPU=0, invalid=0 | 186.3 rows/s | ETA 4.0s
+[2026-11-15 17:50:15.444] [PROGRESS   ]   2000/2697   ( 74.2%) | inserted=0, duplicates=2000, GPU=0, invalid=0 | 186.6 rows/s | ETA 4.0s
+[2026-11-15 17:50:15.561] [PROGRESS   ]   2025/2697   ( 75.1%) | inserted=0, duplicates=2025, GPU=0, invalid=0 | 186.9 rows/s | ETA 4.0s
+[2026-11-15 17:50:15.677] [PROGRESS   ]   2050/2697   ( 76.0%) | inserted=0, duplicates=2050, GPU=0, invalid=0 | 187.4 rows/s | ETA 3.0s
+[2026-11-15 17:50:15.792] [PROGRESS   ]   2075/2697   ( 76.9%) | inserted=0, duplicates=2075, GPU=0, invalid=0 | 187.7 rows/s | ETA 3.0s
+[2026-11-15 17:50:15.893] [PROGRESS   ]   2100/2697   ( 77.9%) | inserted=0, duplicates=2100, GPU=0, invalid=0 | 188.1 rows/s | ETA 3.0s
+[2026-11-15 17:50:16.024] [PROGRESS   ]   2125/2697   ( 78.8%) | inserted=0, duplicates=2125, GPU=0, invalid=0 | 188.3 rows/s | ETA 3.0s
+[2026-11-15 17:50:16.227] [PROGRESS   ]   2150/2697   ( 79.7%) | inserted=0, duplicates=2150, GPU=0, invalid=0 | 187.1 rows/s | ETA 3.0s
+[2026-11-15 17:50:16.359] [PROGRESS   ]   2175/2697   ( 80.6%) | inserted=0, duplicates=2175, GPU=0, invalid=0 | 187.1 rows/s | ETA 3.0s
+[2026-11-15 17:50:16.474] [PROGRESS   ]   2200/2697   ( 81.6%) | inserted=0, duplicates=2200, GPU=0, invalid=0 | 187.5 rows/s | ETA 3.0s
+[2026-11-15 17:50:16.609] [PROGRESS   ]   2225/2697   ( 82.5%) | inserted=0, duplicates=2225, GPU=0, invalid=0 | 187.3 rows/s | ETA 3.0s
+[2026-11-15 17:50:16.725] [PROGRESS   ]   2250/2697   ( 83.4%) | inserted=0, duplicates=2250, GPU=0, invalid=0 | 187.5 rows/s | ETA 2.0s
+[2026-11-15 17:50:16.859] [PROGRESS   ]   2275/2697   ( 84.4%) | inserted=0, duplicates=2275, GPU=0, invalid=0 | 187.7 rows/s | ETA 2.0s
+[2026-11-15 17:50:16.992] [PROGRESS   ]   2300/2697   ( 85.3%) | inserted=0, duplicates=2300, GPU=0, invalid=0 | 187.7 rows/s | ETA 2.0s
+[2026-11-15 17:50:17.242] [PROGRESS   ]   2325/2697   ( 86.2%) | inserted=0, duplicates=2325, GPU=0, invalid=0 | 185.9 rows/s | ETA 2.0s
+[2026-11-15 17:50:17.359] [PROGRESS   ]   2350/2697   ( 87.1%) | inserted=0, duplicates=2350, GPU=0, invalid=0 | 186.1 rows/s | ETA 2.0s
+[2026-11-15 17:50:17.474] [PROGRESS   ]   2375/2697   ( 88.1%) | inserted=0, duplicates=2375, GPU=0, invalid=0 | 186.4 rows/s | ETA 2.0s
+[2026-11-15 17:50:17.591] [PROGRESS   ]   2400/2697   ( 89.0%) | inserted=0, duplicates=2400, GPU=0, invalid=0 | 186.6 rows/s | ETA 2.0s
+[2026-11-15 17:50:17.709] [PROGRESS   ]   2425/2697   ( 89.9%) | inserted=0, duplicates=2425, GPU=0, invalid=0 | 186.9 rows/s | ETA 1.0s
+[2026-11-15 17:50:17.825] [PROGRESS   ]   2450/2697   ( 90.8%) | inserted=0, duplicates=2450, GPU=0, invalid=0 | 187.1 rows/s | ETA 1.0s
+[2026-11-15 17:50:17.940] [PROGRESS   ]   2475/2697   ( 91.8%) | inserted=0, duplicates=2475, GPU=0, invalid=0 | 187.4 rows/s | ETA 1.0s
+[2026-11-15 17:50:18.057] [PROGRESS   ]   2500/2697   ( 92.7%) | inserted=0, duplicates=2500, GPU=0, invalid=0 | 187.7 rows/s | ETA 1.0s
+[2026-11-15 17:50:18.240] [PROGRESS   ]   2525/2697   ( 93.6%) | inserted=0, duplicates=2525, GPU=0, invalid=0 | 186.9 rows/s | ETA 1.0s
+[2026-11-15 17:50:18.356] [PROGRESS   ]   2550/2697   ( 94.5%) | inserted=0, duplicates=2550, GPU=0, invalid=0 | 187.2 rows/s | ETA 1.0s
+[2026-11-15 17:50:18.490] [PROGRESS   ]   2575/2697   ( 95.5%) | inserted=0, duplicates=2575, GPU=0, invalid=0 | 187.2 rows/s | ETA 1.0s
+[2026-11-15 17:50:18.590] [PROGRESS   ]   2600/2697   ( 96.4%) | inserted=0, duplicates=2600, GPU=0, invalid=0 | 187.5 rows/s | ETA 1.0s
+[2026-11-15 17:50:18.723] [PROGRESS   ]   2625/2697   ( 97.3%) | inserted=0, duplicates=2625, GPU=0, invalid=0 | 187.6 rows/s | ETA 0.0s
+[2026-11-15 17:50:18.839] [PROGRESS   ]   2650/2697   ( 98.3%) | inserted=0, duplicates=2650, GPU=0, invalid=0 | 187.9 rows/s | ETA 0.0s
+[2026-11-15 17:50:18.955] [PROGRESS   ]   2675/2697   ( 99.2%) | inserted=0, duplicates=2675, GPU=0, invalid=0 | 188.0 rows/s | ETA 0.0s
+[2026-11-15 17:50:19.086] [PROGRESS   ]   2697/2697   (100.0%) | inserted=0, duplicates=2697, GPU=0, invalid=0 | 188.0 rows/s | ETA 0.0s
+[2026-11-15 17:50:19.339] [COMMIT     ] type=Readings imported=0 skipped=2697 | elapsed=14.6s
+[2026-11-15 17:50:19.388] [FILE RESULT] duplicates=2697; gpu=0; invalid=0
+[2026-11-15 17:50:19.438] [IMPORT     ] Type=Cycles / D:\cit\db2026\hardware_monitor_cycles.csv
+[2026-11-15 17:50:19.638] [CSV SIZE   ] 3,725 bytes | modified=2026-11-15 17:39:38
+[2026-11-15 17:50:19.705] [CSV READ   ] Reading UTF-8 CSV...
+[2026-11-15 17:50:19.755] [ROWS       ] Read 30 CSV rows; validating required columns OK
+[2026-11-15 17:50:19.804] [SQL BEGIN  ] Starting transaction (entire CSV is atomic)...
+[2026-11-15 17:50:20.054] [PROGRESS   ]     25/30     ( 83.3%) | inserted=25, duplicates=0, GPU=0, invalid=0 | 61.6 rows/s | ETA 0.0s
+[2026-11-15 17:50:20.187] [PROGRESS   ]     30/30     (100.0%) | inserted=30, duplicates=0, GPU=0, invalid=0 | 55.0 rows/s | ETA 0.0s
+[2026-11-15 17:50:20.388] [COMMIT     ] type=Cycles imported=30 skipped=0 | elapsed=0.74s
+[2026-11-15 17:50:20.437] [FILE RESULT] duplicates=0; gpu=0; invalid=0
+[2026-11-15 17:50:20.470] [TABLE COUNT] monitor_cycles    +30
+[2026-11-15 17:50:20.518] [IMPORT     ] Type=Errors / D:\cit\db2026\hardware_monitor_errors.csv
+[2026-11-15 17:50:20.569] [CSV SIZE   ] 67 bytes | modified=2026-11-15 17:38:27
+[2026-11-15 17:50:20.603] [CSV READ   ] Reading UTF-8 CSV...
+[2026-11-15 17:50:20.637] [ROWS       ] Read 0 CSV rows; validating required columns OK
+[2026-11-15 17:50:20.686] [SQL BEGIN  ] Starting transaction (entire CSV is atomic)...
+[2026-11-15 17:50:20.738] [COMMIT     ] type=Errors imported=0 skipped=0 | elapsed=0.17s
+[2026-11-15 17:50:20.784] [FILE RESULT] duplicates=0; gpu=0; invalid=0
+[2026-11-15 17:50:20.819] [IMPORTED   ] 30
+[2026-11-15 17:50:20.853] [DUPLICATE  ] 2697
+[2026-11-15 17:50:20.887] [GPU SKIP   ] 0
+[2026-11-15 17:50:20.936] [INVALID    ] 0
+[2026-11-15 17:50:20.970] [TABLE      ] cpu               +0
+[2026-11-15 17:50:21.017] [TABLE      ] memory            +0
+[2026-11-15 17:50:21.184] [TABLE      ] storage           +0
+[2026-11-15 17:50:21.235] [TABLE      ] motherboard       +0
+[2026-11-15 17:50:21.284] [TABLE      ] network           +0
+[2026-11-15 17:50:21.334] [TABLE      ] battery           +0
+[2026-11-15 17:50:21.383] [TABLE      ] other_sensors     +0
+[2026-11-15 17:50:21.434] [TABLE      ] monitor_cycles    +30
+[2026-11-15 17:50:21.483] [TABLE      ] monitor_errors    +0
+[2026-11-15 17:50:21.533] [ELAPSED    ] 17.01 seconds
+[2026-11-15 17:50:21.584] [DATABASE   ] D:\cit\db2026\hardware_monitor_8tables.db
+[2026-11-15 17:50:21.632] [LOG FILE   ] D:\cit\db2026\hardware_import_20261115-175003.log

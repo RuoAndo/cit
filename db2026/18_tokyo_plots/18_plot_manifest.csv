@@ -1,0 +1,51 @@
+﻿number,sql_number,name,title,path,sql,bytes
+1,10,01_crime,23区別犯罪認知件数（2024年）,18_tokyo_plots\01_crime.png,"SELECT ward, SUM(total) AS total FROM town_crime GROUP BY ward ORDER BY total DESC;",48890
+2,11,02_foreign,23区 国・地域別外国人人口（2026年1月）,18_tokyo_plots\02_foreign.png,"SELECT nationality, SUM(population) AS total FROM foreign_long GROUP BY nationality ORDER BY total DESC LIMIT 15;",47197
+3,12,03_crime_share,23区の犯罪種別構成比,18_tokyo_plots\03_crime_share.png,"SELECT ward, category, SUM(count) AS total FROM crime_long GROUP BY ward, category;",72823
+4,13,04_foreign_heatmap,23区の国・地域別人口構成比,18_tokyo_plots\04_foreign_heatmap.png,"SELECT ward, nationality, population FROM foreign_long;",80558
+5,12,05_entropy,犯罪種別構成のエントロピー,18_tokyo_plots\05_entropy.png,"SELECT ward, category, SUM(count) AS total FROM crime_long GROUP BY ward, category;",44463
+6,14,06_town,町丁別犯罪認知件数 TOP15（23区）,18_tokyo_plots\06_town.png,"SELECT town, total FROM town_crime ORDER BY total DESC LIMIT 15;",70908
+7,9,07_aed,中央区 AED登録地点（点の大きさ＝登録件数）,18_tokyo_plots\07_aed.png,SELECT * FROM aed;,39000
+8,7,08_missing_crime,crime 欠損率,18_tokyo_plots\08_missing_crime.png,SELECT * FROM crime;,62839
+9,8,08_missing_foreign,foreign 欠損率,18_tokyo_plots\08_missing_foreign.png,SELECT * FROM foreign_population;,47513
+10,9,08_missing_aed,aed 欠損率,18_tokyo_plots\08_missing_aed.png,SELECT * FROM aed;,60118
+11,15,09_foreign_pie,東京23区 国・地域別外国人人口（2026年1月）,18_tokyo_plots\09_foreign_pie.png,"SELECT nationality, SUM(population) AS total FROM foreign_long GROUP BY nationality ORDER BY total DESC;",115930
+12,16,10_shinjuku_pie,新宿区 国・地域別外国人人口（2026年1月）,18_tokyo_plots\10_shinjuku_pie.png,"SELECT nationality, SUM(population) AS total FROM foreign_long WHERE ward='新宿区' GROUP BY nationality;",110897
+13,17,11_ward_pies,新宿区,18_tokyo_plots\11_ward_pies.png,"SELECT ward, nationality, population FROM foreign_long;",258820
+14,18,12_foreign_pareto,国籍別人口 パレート分析,18_tokyo_plots\12_foreign_pareto.png,"SELECT nationality, SUM(population) AS total FROM foreign_long GROUP BY nationality HAVING SUM(population)>0 ORDER BY total DESC;",43090
+15,19,13_nationality_entropy,23区 国籍構成のエントロピー,18_tokyo_plots\13_nationality_entropy.png,"SELECT ward, nationality, population FROM foreign_long;",57614
+16,19,14_foreign_hhi,国籍別人口の地域集中度 TOP15,18_tokyo_plots\14_foreign_hhi.png,"SELECT ward, nationality, population FROM foreign_long;",49579
+17,18,15_foreign_loglog,国籍別人口の両対数分布,18_tokyo_plots\15_foreign_loglog.png,"SELECT nationality, SUM(population) AS total FROM foreign_long GROUP BY nationality HAVING SUM(population)>0 ORDER BY total DESC;",49589
+18,20,16_crime_nationality_pie,全国 来日外国人 国籍別総検挙人員（2024年）,18_tokyo_plots\16_crime_nationality_pie.png,"SELECT nationality, SUM(arrested) AS total
+    FROM crime_nationality WHERE year=2024 AND area='全国'
+    GROUP BY nationality ORDER BY total DESC;",81717
+19,20,17_crime_nationality_bar,全国 来日外国人 国籍別総検挙人員（2024年）,18_tokyo_plots\17_crime_nationality_bar.png,"SELECT nationality, SUM(arrested) AS total
+    FROM crime_nationality WHERE year=2024 AND area='全国'
+    GROUP BY nationality ORDER BY total DESC;",37824
+20,20,18_crime_nationality_share,全国 来日外国人 国籍別総検挙人員構成比（2024年）,18_tokyo_plots\18_crime_nationality_share.png,"SELECT nationality, SUM(arrested) AS total
+    FROM crime_nationality WHERE year=2024 AND area='全国'
+    GROUP BY nationality ORDER BY total DESC;",37216
+21,21,A01_town,荒川区 町丁別犯罪認知件数（2024年）,18_tokyo_plots\A01_town.png,"SELECT town, SUM(total) AS total FROM town_crime WHERE ward='荒川区' GROUP BY town ORDER BY total DESC;",66033
+22,21,A06_town_pie,荒川区 町丁別犯罪認知件数構成,18_tokyo_plots\A06_town_pie.png,"SELECT town, SUM(total) AS total FROM town_crime WHERE ward='荒川区' GROUP BY town ORDER BY total DESC;",121175
+23,22,A03_crime_share,荒川区 犯罪種別構成（2024年）,18_tokyo_plots\A03_crime_share.png,"SELECT category, SUM(count) AS total FROM crime_long WHERE ward='荒川区' GROUP BY category ORDER BY total DESC;",68673
+24,23,A05_entropy,荒川区 町丁別犯罪構成エントロピー,18_tokyo_plots\A05_entropy.png,"SELECT town, category, SUM(count) AS total FROM crime_long WHERE ward='荒川区' GROUP BY town, category;",63930
+25,24,A08_missing_crime,荒川区 crime 欠損率,18_tokyo_plots\A08_missing_crime.png,SELECT * FROM crime_raw WHERE ward='荒川区';,63167
+26,25,A08_missing_foreign,荒川区 foreign 欠損率,18_tokyo_plots\A08_missing_foreign.png,SELECT * FROM foreign_raw WHERE ward='荒川区' AND CAST(地域階層 AS INTEGER)=4;,48280
+27,26,A02_foreign,荒川区 国籍別外国人人口（2026年1月）,18_tokyo_plots\A02_foreign.png,"SELECT nationality, SUM(population) AS total FROM foreign_long WHERE ward='荒川区' GROUP BY nationality ORDER BY total DESC;",47822
+28,26,A09_foreign_pie,荒川区 国・地域別外国人人口（2026年1月）,18_tokyo_plots\A09_foreign_pie.png,"SELECT nationality, SUM(population) AS total FROM foreign_long WHERE ward='荒川区' GROUP BY nationality ORDER BY total DESC;",113356
+29,26,A04_foreign_share,荒川区 国籍別外国人人口構成比,18_tokyo_plots\A04_foreign_share.png,"SELECT nationality, SUM(population) AS total FROM foreign_long WHERE ward='荒川区' GROUP BY nationality ORDER BY total DESC;",47596
+30,26,A12_pareto,荒川区 国籍別人口 パレート分析,18_tokyo_plots\A12_pareto.png,"SELECT nationality, SUM(population) AS total FROM foreign_long WHERE ward='荒川区' GROUP BY nationality ORDER BY total DESC;",40554
+31,26,A15_loglog,荒川区 国籍別人口 両対数分布,18_tokyo_plots\A15_loglog.png,"SELECT nationality, SUM(population) AS total FROM foreign_long WHERE ward='荒川区' GROUP BY nationality ORDER BY total DESC;",41554
+32,27,A14_arakawa_share,23区の各国籍人口に占める荒川区の割合,18_tokyo_plots\A14_arakawa_share.png,"SELECT nationality, SUM(CASE WHEN ward='荒川区' THEN population ELSE 0 END) AS arakawa, SUM(population) AS total FROM foreign_long GROUP BY nationality HAVING SUM(population)>=1000;",49191
+33,28,S01_town,新宿区 町丁別犯罪認知件数（2024年）,18_tokyo_plots\S01_town.png,"SELECT town, SUM(total) AS total FROM town_crime WHERE ward='新宿区' GROUP BY town ORDER BY total DESC;",70022
+34,28,S06_town_pie,新宿区 町丁別犯罪認知件数構成,18_tokyo_plots\S06_town_pie.png,"SELECT town, SUM(total) AS total FROM town_crime WHERE ward='新宿区' GROUP BY town ORDER BY total DESC;",124212
+35,29,S03_crime_share,新宿区 犯罪種別構成（2024年）,18_tokyo_plots\S03_crime_share.png,"SELECT category, SUM(count) AS total FROM crime_long WHERE ward='新宿区' GROUP BY category ORDER BY total DESC;",75742
+36,30,S05_entropy,新宿区 町丁別犯罪構成エントロピー,18_tokyo_plots\S05_entropy.png,"SELECT town, category, SUM(count) AS total FROM crime_long WHERE ward='新宿区' GROUP BY town, category;",65252
+37,31,S08_missing_crime,新宿区 crime 欠損率,18_tokyo_plots\S08_missing_crime.png,SELECT * FROM crime_raw WHERE ward='新宿区';,63533
+38,32,S08_missing_foreign,新宿区 foreign 欠損率,18_tokyo_plots\S08_missing_foreign.png,SELECT * FROM foreign_raw WHERE ward='新宿区' AND CAST(地域階層 AS INTEGER)=4;,48909
+39,33,S02_foreign,新宿区 国籍別外国人人口（2026年1月）,18_tokyo_plots\S02_foreign.png,"SELECT nationality, SUM(population) AS total FROM foreign_long WHERE ward='新宿区' GROUP BY nationality ORDER BY total DESC;",47569
+40,33,S09_foreign_pie,新宿区 国・地域別外国人人口（2026年1月）,18_tokyo_plots\S09_foreign_pie.png,"SELECT nationality, SUM(population) AS total FROM foreign_long WHERE ward='新宿区' GROUP BY nationality ORDER BY total DESC;",111325
+41,33,S04_foreign_share,新宿区 国籍別外国人人口構成比,18_tokyo_plots\S04_foreign_share.png,"SELECT nationality, SUM(population) AS total FROM foreign_long WHERE ward='新宿区' GROUP BY nationality ORDER BY total DESC;",44771
+42,33,S12_pareto,新宿区 国籍別人口 パレート分析,18_tokyo_plots\S12_pareto.png,"SELECT nationality, SUM(population) AS total FROM foreign_long WHERE ward='新宿区' GROUP BY nationality ORDER BY total DESC;",40680
+43,33,S15_loglog,新宿区 国籍別人口 両対数分布,18_tokyo_plots\S15_loglog.png,"SELECT nationality, SUM(population) AS total FROM foreign_long WHERE ward='新宿区' GROUP BY nationality ORDER BY total DESC;",42312
+44,34,S14_shinjuku_share,23区の各国籍人口に占める新宿区の割合,18_tokyo_plots\S14_shinjuku_share.png,"SELECT nationality, SUM(CASE WHEN ward='新宿区' THEN population ELSE 0 END) AS shinjuku, SUM(population) AS total FROM foreign_long GROUP BY nationality HAVING SUM(population)>=1000;",49176
