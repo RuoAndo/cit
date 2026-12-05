@@ -1,0 +1,15 @@
+﻿number,file,sql_numbers
+1,01_wards.png,
+2,02_東京23区_crime.png,4
+3,03_新宿区_crime.png,4
+4,04_荒川区_crime.png,4
+5,05_density.png,4
+6,06_entropy.png,4
+7,07_foreign.png,6
+8,08_aed_voronoi.png,3
+9,09_delaunay.png,
+10,10_neighbors.png,7
+11,11_moran.png,4
+12,12_local_moran.png,4
+13,13_mesh500.png,4
+14,14_dbscan.png,

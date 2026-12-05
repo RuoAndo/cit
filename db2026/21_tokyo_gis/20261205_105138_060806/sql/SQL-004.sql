@@ -1,0 +1,1 @@
+﻿SELECT g.town_id,g.ward,g.town_key,g.area_km2,g.latitude,g.longitude,c.total AS crime_count,c.entropy,CASE WHEN c.total>=0 THEN c.total/NULLIF(g.area_km2,0) END AS crime_density FROM town_geo g LEFT JOIN town_crime c ON g.ward=c.ward AND g.town_key=c.town_key;

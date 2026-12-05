@@ -1,0 +1,16 @@
+﻿number,file,sql_numbers
+1,01_coverage.png,5
+2,02_東京23区_bubble.png,7
+3,03_東京23区_kde.png,7
+4,04_東京23区_dbscan.png,7
+5,05_東京23区_graph.png,7
+6,06_新宿区_bubble.png,8
+7,07_新宿区_kde.png,8
+8,08_新宿区_dbscan.png,8
+9,09_新宿区_graph.png,8
+10,10_荒川区_bubble.png,9
+11,11_荒川区_kde.png,9
+12,12_荒川区_dbscan.png,9
+13,13_荒川区_graph.png,9
+14,14_foreign_bubble.png,10
+15,15_aed.png,11

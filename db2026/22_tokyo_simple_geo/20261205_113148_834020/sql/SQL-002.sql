@@ -1,0 +1,1 @@
+﻿SELECT ward, town, latitude, longitude, total FROM crime_geo WHERE latitude IS NOT NULL AND longitude IS NOT NULL;

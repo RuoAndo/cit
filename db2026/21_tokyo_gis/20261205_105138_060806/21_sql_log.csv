@@ -1,0 +1,8 @@
+﻿number,database,sql,status,rows,seconds
+1,tokyo.db,SELECT * FROM crime;,ok,5254,0.842
+2,tokyo.db,SELECT * FROM foreign_population;,ok,70,0.203
+3,tokyo.db,SELECT * FROM aed;,ok,256,0.128
+4,tokyo_gis.db,"SELECT g.town_id,g.ward,g.town_key,g.area_km2,g.latitude,g.longitude,c.total AS crime_count,c.entropy,CASE WHEN c.total>=0 THEN c.total/NULLIF(g.area_km2,0) END AS crime_density FROM town_geo g LEFT JOIN town_crime c ON g.ward=c.ward AND g.town_key=c.town_key;",ok,3144,0.135
+5,tokyo_gis.db,SELECT c.* FROM town_crime c LEFT JOIN town_geo g ON c.ward=g.ward AND c.town_key=g.town_key WHERE g.town_id IS NULL;,ok,57,0.163
+6,tokyo_gis.db,"SELECT g.ward,p.population FROM ward_geo g LEFT JOIN ward_population p ON g.ward=p.ward;",ok,23,0.078
+7,tokyo_gis.db,"SELECT source_id,target_id,shared_boundary_m FROM town_neighbors;",ok,8610,0.113
