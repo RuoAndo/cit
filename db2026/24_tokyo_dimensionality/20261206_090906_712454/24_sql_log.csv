@@ -1,0 +1,5 @@
+﻿sql_id,sql,status,rows,seconds,error
+SQL-001,"SELECT ward, town, longitude, latitude, total
+FROM crime_geo
+WHERE longitude IS NOT NULL AND latitude IS NOT NULL AND total IS NOT NULL
+ORDER BY ward, town, longitude, latitude, total;",success,3094,0.0649880999699235,
