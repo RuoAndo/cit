@@ -1,0 +1,1846 @@
+﻿[07:54:24 +0.00s] 開始 東京都 2026年1月1日 5表  保存先 D:\cit\db2026\Tokyo2026-aqr0rg1a
+[07:54:24 +0.06s] Python 3.11.9 SQLite 3.45.1
+[07:54:24 +0.14s] 取得 [1/5] population https://www.toukei.metro.tokyo.lg.jp/juukiy/2026/jy26qv0100.csv
+[07:54:24 +0.23s] 接続 試行 1/3
+[07:54:24 +0.73s] HTTP 200 予定 7257 bytes
+[07:54:24 +0.81s] population 受信 2048/7257 bytes
+[07:54:25 +0.91s] population 受信 4096/7257 bytes
+[07:54:25 +1.00s] population 受信 6144/7257 bytes
+[07:54:25 +1.11s] population 受信 7257/7257 bytes
+[07:54:25 +1.25s] 取得 [2/5] age_total https://www.toukei.metro.tokyo.lg.jp/juukiy/2026/jy26qv0301.csv
+[07:54:25 +1.41s] 接続 試行 1/3
+[07:54:25 +1.75s] HTTP 200 予定 5899 bytes
+[07:54:25 +1.78s] age_total 受信 2048/5899 bytes
+[07:54:25 +1.81s] age_total 受信 4096/5899 bytes
+[07:54:26 +1.86s] age_total 受信 5899/5899 bytes
+[07:54:26 +1.94s] 取得 [3/5] age_japanese https://www.toukei.metro.tokyo.lg.jp/juukiy/2026/jy26qv0302.csv
+[07:54:26 +1.98s] 接続 試行 1/3
+[07:54:26 +2.17s] HTTP 200 予定 5887 bytes
+[07:54:26 +2.22s] age_japanese 受信 2048/5887 bytes
+[07:54:26 +2.27s] age_japanese 受信 4096/5887 bytes
+[07:54:26 +2.31s] age_japanese 受信 5887/5887 bytes
+[07:54:26 +2.39s] 取得 [4/5] age_foreign https://www.toukei.metro.tokyo.lg.jp/juukiy/2026/jy26qv0303.csv
+[07:54:26 +2.42s] 接続 試行 1/3
+[07:54:26 +2.67s] HTTP 200 予定 4831 bytes
+[07:54:26 +2.70s] age_foreign 受信 2048/4831 bytes
+[07:54:26 +2.75s] age_foreign 受信 4096/4831 bytes
+[07:54:26 +2.80s] age_foreign 受信 4831/4831 bytes
+[07:54:27 +2.88s] 取得 [5/5] geography https://www.toukei.metro.tokyo.lg.jp/juukiy/2026/jy26qv0400.csv
+[07:54:27 +2.91s] 接続 試行 1/3
+[07:54:27 +3.12s] HTTP 200 予定 3749 bytes
+[07:54:27 +3.16s] geography 受信 2048/3749 bytes
+[07:54:27 +3.20s] geography 受信 3749/3749 bytes
+[07:54:27 +3.34s] === 2/7 tokyo.db に5テーブルを作成 ===
+[07:54:27 +3.39s] BEGIN;
+[07:54:27 +3.44s] CREATE TABLE population(code TEXT,year INTEGER,city TEXT,households INTEGER,population INTEGER,male INTEGER,female INTEGER,density REAL,PRIMARY KEY(code,year));
+[07:54:27 +3.47s] CREATE TABLE age_total(code TEXT,year INTEGER,city TEXT,young INTEGER,working_age INTEGER,senior INTEGER,PRIMARY KEY(code,year));
+[07:54:27 +3.52s] CREATE TABLE age_japanese(code TEXT,year INTEGER,city TEXT,young INTEGER,working_age INTEGER,senior INTEGER,PRIMARY KEY(code,year));
+[07:54:27 +3.56s] CREATE TABLE age_foreign(code TEXT,year INTEGER,city TEXT,young INTEGER,working_age INTEGER,senior INTEGER,PRIMARY KEY(code,year));
+[07:54:27 +3.59s] CREATE TABLE geography(code TEXT,year INTEGER,city TEXT,area_km2 REAL,persons_per_household REAL,PRIMARY KEY(code,year));
+[07:54:27 +3.62s] COMMIT;
+[07:54:28 +4.75s] Y  実行
+[07:54:28 +4.80s] SQL> BEGIN
+[07:54:28 +4.84s] SQL> CREATE TABLE population(code TEXT,year INTEGER,city TEXT,households INTEGER,population INTEGER,male INTEGER,female INTEGER,density REAL,PRIMARY KEY(code,year))
+[07:54:29 +4.88s] SQL> CREATE TABLE age_total(code TEXT,year INTEGER,city TEXT,young INTEGER,working_age INTEGER,senior INTEGER,PRIMARY KEY(code,year))
+[07:54:29 +4.91s] SQL> CREATE TABLE age_japanese(code TEXT,year INTEGER,city TEXT,young INTEGER,working_age INTEGER,senior INTEGER,PRIMARY KEY(code,year))
+[07:54:29 +4.95s] SQL> CREATE TABLE age_foreign(code TEXT,year INTEGER,city TEXT,young INTEGER,working_age INTEGER,senior INTEGER,PRIMARY KEY(code,year))
+[07:54:29 +5.00s] SQL> CREATE TABLE geography(code TEXT,year INTEGER,city TEXT,area_km2 REAL,persons_per_household REAL,PRIMARY KEY(code,year))
+[07:54:29 +5.03s] SQL> COMMIT
+[07:54:29 +5.33s] === 3/7 各表62件を登録・件数確認（? の値は実行ログに表示） ===
+[07:54:29 +5.38s] BEGIN;
+[07:54:29 +5.41s] INSERT INTO population VALUES (?,?,?,?,?,?,?,?);
+[07:54:29 +5.45s] SELECT count(*) FROM population;
+[07:54:29 +5.48s] INSERT INTO age_total VALUES (?,?,?,?,?,?);
+[07:54:29 +5.53s] SELECT count(*) FROM age_total;
+[07:54:29 +5.59s] INSERT INTO age_japanese VALUES (?,?,?,?,?,?);
+[07:54:29 +5.62s] SELECT count(*) FROM age_japanese;
+[07:54:29 +5.67s] INSERT INTO age_foreign VALUES (?,?,?,?,?,?);
+[07:54:29 +5.70s] SELECT count(*) FROM age_foreign;
+[07:54:29 +5.77s] INSERT INTO geography VALUES (?,?,?,?,?);
+[07:54:29 +5.81s] SELECT count(*) FROM geography;
+[07:54:29 +5.84s] COMMIT;
+[07:54:31 +7.09s] Y  実行
+[07:54:31 +7.12s] SQL> BEGIN
+[07:54:31 +7.17s] population.csv 保存済み  列数 14  SQLiteテーブル作成済み
+[07:54:31 +7.20s] 採用列 地域コード | 地域 | 令和8年1月1日現在／世帯数(世帯) | 令和8年1月1日現在／人口／総数(人) | 令和8年1月1日現在／人口／男(人) | 令和8年1月1日現在／人口／女(人) | 人口密度1km2につき（令和8年）(人/km2)
+[07:54:31 +7.23s] SQL> INSERT INTO population VALUES ('13101',2026,'千代田区',39737.0,69139.0,34548.0,34591.0,5930.0)
+[07:54:31 +7.28s] 登録 population 01/62 CSV行4 13101 千代田区 households=39737 population=69139 male=34548 female=34591 density=5930
+[07:54:31 +7.31s] SQL> INSERT INTO population VALUES ('13102',2026,'中央区',108424.0,191015.0,91326.0,99689.0,18709.0)
+[07:54:31 +7.36s] 登録 population 02/62 CSV行5 13102 中央区 households=108424 population=191015 male=91326 female=99689 density=18709
+[07:54:31 +7.39s] SQL> INSERT INTO population VALUES ('13103',2026,'港区',155262.0,269877.0,127056.0,142821.0,13255.0)
+[07:54:31 +7.44s] 登録 population 03/62 CSV行6 13103 港区 households=155262 population=269877 male=127056 female=142821 density=13255
+[07:54:31 +7.47s] SQL> INSERT INTO population VALUES ('13104',2026,'新宿区',234374.0,355125.0,178409.0,176716.0,19491.0)
+[07:54:31 +7.52s] 登録 population 04/62 CSV行7 13104 新宿区 households=234374 population=355125 male=178409 female=176716 density=19491
+[07:54:31 +7.56s] SQL> INSERT INTO population VALUES ('13105',2026,'文京区',132456.0,236981.0,112768.0,124213.0,20990.0)
+[07:54:31 +7.59s] 登録 population 05/62 CSV行8 13105 文京区 households=132456 population=236981 male=112768 female=124213 density=20990
+[07:54:31 +7.62s] SQL> INSERT INTO population VALUES ('13106',2026,'台東区',138606.0,217512.0,110430.0,107082.0,21515.0)
+[07:54:31 +7.67s] 登録 population 06/62 CSV行9 13106 台東区 households=138606 population=217512 male=110430 female=107082 density=21515
+[07:54:31 +7.70s] SQL> INSERT INTO population VALUES ('13107',2026,'墨田区',171985.0,288833.0,142049.0,146784.0,20976.0)
+[07:54:31 +7.75s] 登録 population 07/62 CSV行10 13107 墨田区 households=171985 population=288833 male=142049 female=146784 density=20976
+[07:54:31 +7.80s] SQL> INSERT INTO population VALUES ('13108',2026,'江東区',297147.0,543193.0,266318.0,276875.0,12635.0)
+[07:54:31 +7.84s] 登録 population 08/62 CSV行11 13108 江東区 households=297147 population=543193 male=266318 female=276875 density=12635
+[07:54:32 +7.89s] SQL> INSERT INTO population VALUES ('13109',2026,'品川区',240687.0,415644.0,203897.0,211747.0,18190.0)
+[07:54:32 +7.94s] 登録 population 09/62 CSV行12 13109 品川区 households=240687 population=415644 male=203897 female=211747 density=18190
+[07:54:32 +7.97s] SQL> INSERT INTO population VALUES ('13110',2026,'目黒区',162902.0,282607.0,133398.0,149209.0,19264.0)
+[07:54:32 +8.02s] 登録 population 10/62 CSV行13 13110 目黒区 households=162902 population=282607 male=133398 female=149209 density=19264
+[07:54:32 +8.06s] SQL> INSERT INTO population VALUES ('13111',2026,'大田区',424146.0,745048.0,370248.0,374800.0,12044.0)
+[07:54:32 +8.11s] 登録 population 11/62 CSV行14 13111 大田区 households=424146 population=745048 male=370248 female=374800 density=12044
+[07:54:32 +8.14s] SQL> INSERT INTO population VALUES ('13112',2026,'世田谷区',508002.0,928666.0,439436.0,489230.0,15998.0)
+[07:54:32 +8.19s] 登録 population 12/62 CSV行15 13112 世田谷区 households=508002 population=928666 male=439436 female=489230 density=15998
+[07:54:32 +8.23s] SQL> INSERT INTO population VALUES ('13113',2026,'渋谷区',143708.0,230880.0,110615.0,120265.0,15280.0)
+[07:54:32 +8.27s] 登録 population 13/62 CSV行16 13113 渋谷区 households=143708 population=230880 male=110615 female=120265 density=15280
+[07:54:32 +8.31s] SQL> INSERT INTO population VALUES ('13114',2026,'中野区',220969.0,343794.0,174085.0,169709.0,22052.0)
+[07:54:32 +8.53s] 登録 population 14/62 CSV行17 13114 中野区 households=220969 population=343794 male=174085 female=169709 density=22052
+[07:54:32 +8.61s] SQL> INSERT INTO population VALUES ('13115',2026,'杉並区',339208.0,582636.0,280413.0,302223.0,17106.0)
+[07:54:32 +8.64s] 登録 population 15/62 CSV行18 13115 杉並区 households=339208 population=582636 male=280413 female=302223 density=17106
+[07:54:32 +8.69s] 13116 自治体名の前後の空白を除去
+[07:54:32 +8.72s] SQL> INSERT INTO population VALUES ('13116',2026,'豊島区',189882.0,296129.0,148214.0,147915.0,22762.0)
+[07:54:32 +8.77s] 登録 population 16/62 CSV行19 13116 豊島区 households=189882 population=296129 male=148214 female=147915 density=22762
+[07:54:32 +8.81s] SQL> INSERT INTO population VALUES ('13117',2026,'北区',216145.0,367432.0,182604.0,184828.0,17828.0)
+[07:54:33 +8.88s] 登録 population 17/62 CSV行20 13117 北区 households=216145 population=367432 male=182604 female=184828 density=17828
+[07:54:33 +8.91s] SQL> INSERT INTO population VALUES ('13118',2026,'荒川区',128146.0,224784.0,111626.0,113158.0,22124.0)
+[07:54:33 +8.94s] 登録 population 18/62 CSV行21 13118 荒川区 households=128146 population=224784 male=111626 female=113158 density=22124
+[07:54:33 +8.98s] SQL> INSERT INTO population VALUES ('13119',2026,'板橋区',340146.0,583528.0,285119.0,298409.0,18111.0)
+[07:54:33 +9.02s] 登録 population 19/62 CSV行22 13119 板橋区 households=340146 population=583528 male=285119 female=298409 density=18111
+[07:54:33 +9.05s] SQL> INSERT INTO population VALUES ('13120',2026,'練馬区',400678.0,750559.0,362652.0,387907.0,15611.0)
+[07:54:33 +9.11s] 登録 population 20/62 CSV行23 13120 練馬区 households=400678 population=750559 male=362652 female=387907 density=15611
+[07:54:33 +9.14s] SQL> INSERT INTO population VALUES ('13121',2026,'足立区',386004.0,703369.0,351463.0,351906.0,13209.0)
+[07:54:33 +9.17s] 登録 population 21/62 CSV行24 13121 足立区 households=386004 population=703369 male=351463 female=351906 density=13209
+[07:54:33 +9.22s] SQL> INSERT INTO population VALUES ('13122',2026,'葛飾区',256910.0,472558.0,235322.0,237236.0,13579.0)
+[07:54:33 +9.25s] 登録 population 22/62 CSV行25 13122 葛飾区 households=256910 population=472558 male=235322 female=237236 density=13579
+[07:54:33 +9.28s] SQL> INSERT INTO population VALUES ('13123',2026,'江戸川区',365465.0,697414.0,350255.0,347159.0,13976.0)
+[07:54:33 +9.34s] 登録 population 23/62 CSV行26 13123 江戸川区 households=365465 population=697414 male=350255 female=347159 density=13976
+[07:54:33 +9.38s] SQL> INSERT INTO population VALUES ('13201',2026,'八王子市',288292.0,558755.0,278890.0,279865.0,2998.0)
+[07:54:33 +9.41s] 登録 population 24/62 CSV行28 13201 八王子市 households=288292 population=558755 male=278890 female=279865 density=2998
+[07:54:33 +9.45s] SQL> INSERT INTO population VALUES ('13202',2026,'立川市',98970.0,187440.0,92741.0,94699.0,7695.0)
+[07:54:33 +9.48s] 登録 population 25/62 CSV行29 13202 立川市 households=98970 population=187440 male=92741 female=94699 density=7695
+[07:54:33 +9.52s] SQL> INSERT INTO population VALUES ('13203',2026,'武蔵野市',79598.0,147958.0,70812.0,77146.0,13475.0)
+[07:54:33 +9.56s] 登録 population 26/62 CSV行30 13203 武蔵野市 households=79598 population=147958 male=70812 female=77146 density=13475
+[07:54:33 +9.62s] SQL> INSERT INTO population VALUES ('13204',2026,'三鷹市',98541.0,191083.0,92873.0,98210.0,11637.0)
+[07:54:33 +9.66s] 登録 population 27/62 CSV行31 13204 三鷹市 households=98541 population=191083 male=92873 female=98210 density=11637
+[07:54:33 +9.69s] SQL> INSERT INTO population VALUES ('13205',2026,'青梅市',66686.0,128569.0,64688.0,63881.0,1244.0)
+[07:54:33 +9.72s] 登録 population 28/62 CSV行32 13205 青梅市 households=66686 population=128569 male=64688 female=63881 density=1244
+[07:54:33 +9.75s] SQL> INSERT INTO population VALUES ('13206',2026,'府中市',133195.0,262162.0,130950.0,131212.0,8908.0)
+[07:54:33 +9.78s] 登録 population 29/62 CSV行33 13206 府中市 households=133195 population=262162 male=130950 female=131212 density=8908
+[07:54:33 +9.81s] SQL> INSERT INTO population VALUES ('13207',2026,'昭島市',58698.0,116049.0,57705.0,58344.0,6693.0)
+[07:54:34 +9.88s] 登録 population 30/62 CSV行34 13207 昭島市 households=58698 population=116049 male=57705 female=58344 density=6693
+[07:54:34 +9.89s] SQL> INSERT INTO population VALUES ('13208',2026,'調布市',126527.0,241074.0,117083.0,123991.0,11171.0)
+[07:54:34 +9.94s] 登録 population 31/62 CSV行35 13208 調布市 households=126527 population=241074 male=117083 female=123991 density=11171
+[07:54:34 +9.97s] SQL> INSERT INTO population VALUES ('13209',2026,'町田市',210593.0,430428.0,210063.0,220365.0,6016.0)
+[07:54:34 +10.02s] 登録 population 32/62 CSV行36 13209 町田市 households=210593 population=430428 male=210063 female=220365 density=6016
+[07:54:34 +10.06s] SQL> INSERT INTO population VALUES ('13210',2026,'小金井市',64177.0,125970.0,62002.0,63968.0,11148.0)
+[07:54:34 +10.12s] 登録 population 33/62 CSV行37 13210 小金井市 households=64177 population=125970 male=62002 female=63968 density=11148
+[07:54:34 +10.16s] SQL> INSERT INTO population VALUES ('13211',2026,'小平市',98139.0,197404.0,96539.0,100865.0,9625.0)
+[07:54:34 +10.20s] 登録 population 34/62 CSV行38 13211 小平市 households=98139 population=197404 male=96539 female=100865 density=9625
+[07:54:34 +10.23s] SQL> INSERT INTO population VALUES ('13212',2026,'日野市',95611.0,189194.0,94526.0,94668.0,6867.0)
+[07:54:34 +10.28s] 登録 population 35/62 CSV行39 13212 日野市 households=95611 population=189194 male=94526 female=94668 density=6867
+[07:54:34 +10.31s] SQL> INSERT INTO population VALUES ('13213',2026,'東村山市',76992.0,152136.0,73987.0,78149.0,8876.0)
+[07:54:34 +10.53s] 登録 population 36/62 CSV行40 13213 東村山市 households=76992 population=152136 male=73987 female=78149 density=8876
+[07:54:34 +10.58s] SQL> INSERT INTO population VALUES ('13214',2026,'国分寺市',65376.0,130076.0,63812.0,66264.0,11350.0)
+[07:54:34 +10.64s] 登録 population 37/62 CSV行41 13214 国分寺市 households=65376 population=130076 male=63812 female=66264 density=11350
+[07:54:34 +10.69s] SQL> INSERT INTO population VALUES ('13215',2026,'国立市',40356.0,76460.0,37156.0,39304.0,9382.0)
+[07:54:34 +10.72s] 登録 population 38/62 CSV行42 13215 国立市 households=40356 population=76460 male=37156 female=39304 density=9382
+[07:54:34 +10.77s] SQL> INSERT INTO population VALUES ('13218',2026,'福生市',31802.0,56896.0,28695.0,28201.0,5600.0)
+[07:54:34 +10.80s] 登録 population 39/62 CSV行43 13218 福生市 households=31802 population=56896 male=28695 female=28201 density=5600
+[07:54:35 +10.84s] SQL> INSERT INTO population VALUES ('13219',2026,'狛江市',43622.0,82258.0,39790.0,42468.0,12873.0)
+[07:54:35 +10.91s] 登録 population 40/62 CSV行44 13219 狛江市 households=43622 population=82258 male=39790 female=42468 density=12873
+[07:54:35 +10.94s] SQL> INSERT INTO population VALUES ('13220',2026,'東大和市',41516.0,84989.0,41575.0,43414.0,6333.0)
+[07:54:35 +10.97s] 登録 population 41/62 CSV行45 13220 東大和市 households=41516 population=84989 male=41575 female=43414 density=6333
+[07:54:35 +11.02s] SQL> INSERT INTO population VALUES ('13221',2026,'清瀬市',38150.0,75682.0,36456.0,39226.0,7398.0)
+[07:54:35 +11.05s] 登録 population 42/62 CSV行46 13221 清瀬市 households=38150 population=75682 male=36456 female=39226 density=7398
+[07:54:35 +11.09s] SQL> INSERT INTO population VALUES ('13222',2026,'東久留米市',57520.0,116570.0,56433.0,60137.0,9050.0)
+[07:54:35 +11.14s] 登録 population 43/62 CSV行47 13222 東久留米市 households=57520 population=116570 male=56433 female=60137 density=9050
+[07:54:35 +11.19s] SQL> INSERT INTO population VALUES ('13223',2026,'武蔵村山市',33566.0,70564.0,35082.0,35482.0,4606.0)
+[07:54:35 +11.23s] 登録 population 44/62 CSV行48 13223 武蔵村山市 households=33566 population=70564 male=35082 female=35482 density=4606
+[07:54:35 +11.27s] SQL> INSERT INTO population VALUES ('13224',2026,'多摩市',76745.0,148248.0,72468.0,75780.0,7056.0)
+[07:54:35 +11.31s] 登録 population 45/62 CSV行49 13224 多摩市 households=76745 population=148248 male=72468 female=75780 density=7056
+[07:54:35 +11.34s] SQL> INSERT INTO population VALUES ('13225',2026,'稲城市',43900.0,94461.0,47101.0,47360.0,5257.0)
+[07:54:35 +11.41s] 登録 population 46/62 CSV行50 13225 稲城市 households=43900 population=94461 male=47101 female=47360 density=5257
+[07:54:35 +11.45s] SQL> INSERT INTO population VALUES ('13227',2026,'羽村市',26982.0,53955.0,27313.0,26642.0,5450.0)
+[07:54:35 +11.48s] 登録 population 47/62 CSV行51 13227 羽村市 households=26982 population=53955 male=27313 female=26642 density=5450
+[07:54:35 +11.52s] SQL> INSERT INTO population VALUES ('13228',2026,'あきる野市',37624.0,78559.0,39058.0,39501.0,1069.0)
+[07:54:35 +11.56s] 登録 population 48/62 CSV行52 13228 あきる野市 households=37624 population=78559 male=39058 female=39501 density=1069
+[07:54:35 +11.59s] SQL> INSERT INTO population VALUES ('13229',2026,'西東京市',104176.0,207227.0,100543.0,106684.0,13157.0)
+[07:54:35 +11.64s] 登録 population 49/62 CSV行53 13229 西東京市 households=104176 population=207227 male=100543 female=106684 density=13157
+[07:54:35 +11.69s] SQL> INSERT INTO population VALUES ('13303',2026,'瑞穂町',15710.0,31968.0,16256.0,15712.0,1897.0)
+[07:54:35 +11.73s] 登録 population 50/62 CSV行56 13303 瑞穂町 households=15710 population=31968 male=16256 female=15712 density=1897
+[07:54:35 +11.80s] SQL> INSERT INTO population VALUES ('13305',2026,'日の出町',7515.0,15796.0,7766.0,8030.0,563.0)
+[07:54:35 +11.83s] 登録 population 51/62 CSV行57 13305 日の出町 households=7515 population=15796 male=7766 female=8030 density=563
+[07:54:36 +11.88s] SQL> INSERT INTO population VALUES ('13307',2026,'檜原村',1096.0,1902.0,952.0,950.0,18.0)
+[07:54:36 +11.92s] 登録 population 52/62 CSV行58 13307 檜原村 households=1096 population=1902 male=952 female=950 density=18
+[07:54:36 +11.97s] SQL> INSERT INTO population VALUES ('13308',2026,'奥多摩町',2447.0,4369.0,2174.0,2195.0,19.0)
+[07:54:36 +12.02s] 登録 population 53/62 CSV行59 13308 奥多摩町 households=2447 population=4369 male=2174 female=2195 density=19
+[07:54:36 +12.06s] SQL> INSERT INTO population VALUES ('13361',2026,'大島町',4169.0,6589.0,3446.0,3143.0,73.0)
+[07:54:36 +12.09s] 登録 population 54/62 CSV行62 13361 大島町 households=4169 population=6589 male=3446 female=3143 density=73
+[07:54:36 +12.14s] SQL> INSERT INTO population VALUES ('13362',2026,'利島村',184.0,303.0,158.0,145.0,75.0)
+[07:54:36 +12.22s] 登録 population 55/62 CSV行63 13362 利島村 households=184 population=303 male=158 female=145 density=75
+[07:54:36 +12.27s] SQL> INSERT INTO population VALUES ('13363',2026,'新島村',1320.0,2336.0,1146.0,1190.0,85.0)
+[07:54:36 +12.30s] 登録 population 56/62 CSV行64 13363 新島村 households=1320 population=2336 male=1146 female=1190 density=85
+[07:54:36 +12.33s] SQL> INSERT INTO population VALUES ('13364',2026,'神津島村',915.0,1710.0,878.0,832.0,92.0)
+[07:54:36 +12.38s] 登録 population 57/62 CSV行65 13364 神津島村 households=915 population=1710 male=878 female=832 density=92
+[07:54:36 +12.44s] SQL> INSERT INTO population VALUES ('13381',2026,'三宅村',1421.0,2133.0,1194.0,939.0,39.0)
+[07:54:36 +12.48s] 登録 population 58/62 CSV行67 13381 三宅村 households=1421 population=2133 male=1194 female=939 density=39
+[07:54:36 +12.52s] SQL> INSERT INTO population VALUES ('13382',2026,'御蔵島村',167.0,288.0,156.0,132.0,14.0)
+[07:54:36 +12.56s] 登録 population 59/62 CSV行68 13382 御蔵島村 households=167 population=288 male=156 female=132 density=14
+[07:54:36 +12.59s] SQL> INSERT INTO population VALUES ('13401',2026,'八丈町',4062.0,6652.0,3334.0,3318.0,92.0)
+[07:54:36 +12.64s] 登録 population 60/62 CSV行70 13401 八丈町 households=4062 population=6652 male=3334 female=3318 density=92
+[07:54:36 +12.70s] SQL> INSERT INTO population VALUES ('13402',2026,'青ヶ島村',111.0,155.0,93.0,62.0,26.0)
+[07:54:36 +12.75s] 登録 population 61/62 CSV行71 13402 青ヶ島村 households=111 population=155 male=93 female=62 density=26
+[07:54:36 +12.78s] SQL> INSERT INTO population VALUES ('13421',2026,'小笠原村',1485.0,2461.0,1390.0,1071.0,22.0)
+[07:54:36 +12.83s] 登録 population 62/62 CSV行73 13421 小笠原村 households=1485 population=2461 male=1390 female=1071 density=22
+[07:54:37 +12.88s] population 登録 62件  集計行・注記等の除外 15行  ハイフンを0に変換 0セル
+[07:54:37 +12.92s] SQL> SELECT count(*) FROM population
+[07:54:37 +12.97s] age_total.csv 保存済み  列数 12  SQLiteテーブル作成済み
+[07:54:37 +13.02s] 採用列 地域コード | 地域 | 年少人口(0～14歳)／総数(人) | 生産年齢人口(15～64歳)／総数(人) | 老年人口(65歳以上)／総数(人)
+[07:54:37 +13.05s] SQL> INSERT INTO age_total VALUES ('13101',2026,'千代田区',8936.0,48632.0,11571.0)
+[07:54:37 +13.09s] 登録 age_total 01/62 CSV行4 13101 千代田区 young=8936 working_age=48632 senior=11571
+[07:54:37 +13.14s] SQL> INSERT INTO age_total VALUES ('13102',2026,'中央区',26092.0,137723.0,27200.0)
+[07:54:37 +13.19s] 登録 age_total 02/62 CSV行5 13102 中央区 young=26092 working_age=137723 senior=27200
+[07:54:37 +13.23s] SQL> INSERT INTO age_total VALUES ('13103',2026,'港区',36036.0,186913.0,46928.0)
+[07:54:37 +13.28s] 登録 age_total 03/62 CSV行6 13103 港区 young=36036 working_age=186913 senior=46928
+[07:54:37 +13.31s] SQL> INSERT INTO age_total VALUES ('13104',2026,'新宿区',29309.0,259205.0,66611.0)
+[07:54:37 +13.36s] 登録 age_total 04/62 CSV行7 13104 新宿区 young=29309 working_age=259205 senior=66611
+[07:54:37 +13.41s] SQL> INSERT INTO age_total VALUES ('13105',2026,'文京区',29415.0,163612.0,43954.0)
+[07:54:37 +13.45s] 登録 age_total 05/62 CSV行8 13105 文京区 young=29415 working_age=163612 senior=43954
+[07:54:37 +13.50s] SQL> INSERT INTO age_total VALUES ('13106',2026,'台東区',17512.0,155744.0,44256.0)
+[07:54:37 +13.55s] 登録 age_total 06/62 CSV行9 13106 台東区 young=17512 working_age=155744 senior=44256
+[07:54:37 +13.58s] SQL> INSERT INTO age_total VALUES ('13107',2026,'墨田区',27087.0,202728.0,59018.0)
+[07:54:37 +13.62s] 登録 age_total 07/62 CSV行10 13107 墨田区 young=27087 working_age=202728 senior=59018
+[07:54:37 +13.66s] SQL> INSERT INTO age_total VALUES ('13108',2026,'江東区',63403.0,367196.0,112594.0)
+[07:54:37 +13.70s] 登録 age_total 08/62 CSV行11 13108 江東区 young=63403 working_age=367196 senior=112594
+[07:54:37 +13.75s] SQL> INSERT INTO age_total VALUES ('13109',2026,'品川区',46624.0,288487.0,80533.0)
+[07:54:37 +13.78s] 登録 age_total 09/62 CSV行12 13109 品川区 young=46624 working_age=288487 senior=80533
+[07:54:37 +13.81s] SQL> INSERT INTO age_total VALUES ('13110',2026,'目黒区',29960.0,197091.0,55556.0)
+[07:54:38 +13.86s] 登録 age_total 10/62 CSV行13 13110 目黒区 young=29960 working_age=197091 senior=55556
+[07:54:38 +13.89s] SQL> INSERT INTO age_total VALUES ('13111',2026,'大田区',73325.0,507505.0,164218.0)
+[07:54:38 +13.92s] 登録 age_total 11/62 CSV行14 13111 大田区 young=73325 working_age=507505 senior=164218
+[07:54:38 +13.98s] SQL> INSERT INTO age_total VALUES ('13112',2026,'世田谷区',102079.0,634278.0,192309.0)
+[07:54:38 +14.02s] 登録 age_total 12/62 CSV行15 13112 世田谷区 young=102079 working_age=634278 senior=192309
+[07:54:38 +14.05s] SQL> INSERT INTO age_total VALUES ('13113',2026,'渋谷区',23162.0,164397.0,43321.0)
+[07:54:38 +14.09s] 登録 age_total 13/62 CSV行16 13113 渋谷区 young=23162 working_age=164397 senior=43321
+[07:54:38 +14.12s] SQL> INSERT INTO age_total VALUES ('13114',2026,'中野区',29751.0,247307.0,66736.0)
+[07:54:38 +14.16s] 登録 age_total 14/62 CSV行17 13114 中野区 young=29751 working_age=247307 senior=66736
+[07:54:38 +14.20s] SQL> INSERT INTO age_total VALUES ('13115',2026,'杉並区',58926.0,401985.0,121725.0)
+[07:54:38 +14.25s] 登録 age_total 15/62 CSV行18 13115 杉並区 young=58926 working_age=401985 senior=121725
+[07:54:38 +14.28s] SQL> INSERT INTO age_total VALUES ('13116',2026,'豊島区',25738.0,214410.0,55981.0)
+[07:54:38 +14.31s] 登録 age_total 16/62 CSV行19 13116 豊島区 young=25738 working_age=214410 senior=55981
+[07:54:38 +14.36s] SQL> INSERT INTO age_total VALUES ('13117',2026,'北区',37140.0,246750.0,83542.0)
+[07:54:38 +14.39s] 登録 age_total 17/62 CSV行20 13117 北区 young=37140 working_age=246750 senior=83542
+[07:54:38 +14.45s] SQL> INSERT INTO age_total VALUES ('13118',2026,'荒川区',23081.0,153155.0,48548.0)
+[07:54:38 +14.50s] 登録 age_total 18/62 CSV行21 13118 荒川区 young=23081 working_age=153155 senior=48548
+[07:54:38 +14.55s] SQL> INSERT INTO age_total VALUES ('13119',2026,'板橋区',56864.0,395155.0,131509.0)
+[07:54:38 +14.59s] 登録 age_total 19/62 CSV行22 13119 板橋区 young=56864 working_age=395155 senior=131509
+[07:54:38 +14.62s] SQL> INSERT INTO age_total VALUES ('13120',2026,'練馬区',83589.0,501992.0,164978.0)
+[07:54:38 +14.67s] 登録 age_total 20/62 CSV行23 13120 練馬区 young=83589 working_age=501992 senior=164978
+[07:54:38 +14.72s] SQL> INSERT INTO age_total VALUES ('13121',2026,'足立区',70427.0,464677.0,168265.0)
+[07:54:38 +14.77s] 登録 age_total 21/62 CSV行24 13121 足立区 young=70427 working_age=464677 senior=168265
+[07:54:38 +14.81s] SQL> INSERT INTO age_total VALUES ('13122',2026,'葛飾区',49708.0,309518.0,113332.0)
+[07:54:39 +14.86s] 登録 age_total 22/62 CSV行25 13122 葛飾区 young=49708 working_age=309518 senior=113332
+[07:54:39 +14.89s] SQL> INSERT INTO age_total VALUES ('13123',2026,'江戸川区',78009.0,472361.0,147044.0)
+[07:54:39 +14.94s] 登録 age_total 23/62 CSV行26 13123 江戸川区 young=78009 working_age=472361 senior=147044
+[07:54:39 +14.98s] SQL> INSERT INTO age_total VALUES ('13201',2026,'八王子市',55729.0,345985.0,157041.0)
+[07:54:39 +15.03s] 登録 age_total 24/62 CSV行28 13201 八王子市 young=55729 working_age=345985 senior=157041
+[07:54:39 +15.08s] SQL> INSERT INTO age_total VALUES ('13202',2026,'立川市',20793.0,120160.0,46487.0)
+[07:54:39 +15.11s] 登録 age_total 25/62 CSV行29 13202 立川市 young=20793 working_age=120160 senior=46487
+[07:54:39 +15.16s] SQL> INSERT INTO age_total VALUES ('13203',2026,'武蔵野市',16825.0,97122.0,34011.0)
+[07:54:39 +15.19s] 登録 age_total 26/62 CSV行30 13203 武蔵野市 young=16825 working_age=97122 senior=34011
+[07:54:39 +15.25s] SQL> INSERT INTO age_total VALUES ('13204',2026,'三鷹市',22647.0,125763.0,42673.0)
+[07:54:39 +15.28s] 登録 age_total 27/62 CSV行31 13204 三鷹市 young=22647 working_age=125763 senior=42673
+[07:54:39 +15.33s] SQL> INSERT INTO age_total VALUES ('13205',2026,'青梅市',11522.0,75019.0,42028.0)
+[07:54:39 +15.36s] 登録 age_total 28/62 CSV行32 13205 青梅市 young=11522 working_age=75019 senior=42028
+[07:54:39 +15.39s] SQL> INSERT INTO age_total VALUES ('13206',2026,'府中市',30424.0,172118.0,59620.0)
+[07:54:39 +15.44s] 登録 age_total 29/62 CSV行33 13206 府中市 young=30424 working_age=172118 senior=59620
+[07:54:39 +15.48s] SQL> INSERT INTO age_total VALUES ('13207',2026,'昭島市',13575.0,71913.0,30561.0)
+[07:54:39 +15.52s] 登録 age_total 30/62 CSV行34 13207 昭島市 young=13575 working_age=71913 senior=30561
+[07:54:39 +15.70s] SQL> INSERT INTO age_total VALUES ('13208',2026,'調布市',27948.0,160206.0,52920.0)
+[07:54:39 +15.78s] 登録 age_total 31/62 CSV行35 13208 調布市 young=27948 working_age=160206 senior=52920
+[07:54:39 +15.81s] SQL> INSERT INTO age_total VALUES ('13209',2026,'町田市',47995.0,264497.0,117936.0)
+[07:54:39 +15.84s] 登録 age_total 32/62 CSV行36 13209 町田市 young=47995 working_age=264497 senior=117936
+[07:54:40 +15.89s] SQL> INSERT INTO age_total VALUES ('13210',2026,'小金井市',15650.0,82771.0,27549.0)
+[07:54:40 +15.92s] 登録 age_total 33/62 CSV行37 13210 小金井市 young=15650 working_age=82771 senior=27549
+[07:54:40 +15.95s] SQL> INSERT INTO age_total VALUES ('13211',2026,'小平市',24408.0,125498.0,47498.0)
+[07:54:40 +16.00s] 登録 age_total 34/62 CSV行38 13211 小平市 young=24408 working_age=125498 senior=47498
+[07:54:40 +16.05s] SQL> INSERT INTO age_total VALUES ('13212',2026,'日野市',21928.0,120516.0,46750.0)
+[07:54:40 +16.08s] 登録 age_total 35/62 CSV行39 13212 日野市 young=21928 working_age=120516 senior=46750
+[07:54:40 +16.12s] SQL> INSERT INTO age_total VALUES ('13213',2026,'東村山市',16686.0,94048.0,41402.0)
+[07:54:40 +16.16s] 登録 age_total 36/62 CSV行40 13213 東村山市 young=16686 working_age=94048 senior=41402
+[07:54:40 +16.19s] SQL> INSERT INTO age_total VALUES ('13214',2026,'国分寺市',16133.0,84888.0,29055.0)
+[07:54:40 +16.23s] 登録 age_total 37/62 CSV行41 13214 国分寺市 young=16133 working_age=84888 senior=29055
+[07:54:40 +16.27s] SQL> INSERT INTO age_total VALUES ('13215',2026,'国立市',8122.0,49327.0,19011.0)
+[07:54:40 +16.31s] 登録 age_total 38/62 CSV行42 13215 国立市 young=8122 working_age=49327 senior=19011
+[07:54:40 +16.34s] SQL> INSERT INTO age_total VALUES ('13218',2026,'福生市',5318.0,35909.0,15669.0)
+[07:54:40 +16.38s] 登録 age_total 39/62 CSV行43 13218 福生市 young=5318 working_age=35909 senior=15669
+[07:54:40 +16.41s] SQL> INSERT INTO age_total VALUES ('13219',2026,'狛江市',9416.0,52895.0,19947.0)
+[07:54:40 +16.44s] 登録 age_total 40/62 CSV行44 13219 狛江市 young=9416 working_age=52895 senior=19947
+[07:54:40 +16.50s] SQL> INSERT INTO age_total VALUES ('13220',2026,'東大和市',9745.0,51582.0,23662.0)
+[07:54:40 +16.55s] 登録 age_total 41/62 CSV行45 13220 東大和市 young=9745 working_age=51582 senior=23662
+[07:54:40 +16.59s] SQL> INSERT INTO age_total VALUES ('13221',2026,'清瀬市',8462.0,46296.0,20924.0)
+[07:54:40 +16.64s] 登録 age_total 42/62 CSV行46 13221 清瀬市 young=8462 working_age=46296 senior=20924
+[07:54:40 +16.67s] SQL> INSERT INTO age_total VALUES ('13222',2026,'東久留米市',13464.0,69335.0,33771.0)
+[07:54:40 +16.70s] 登録 age_total 43/62 CSV行47 13222 東久留米市 young=13464 working_age=69335 senior=33771
+[07:54:40 +16.77s] SQL> INSERT INTO age_total VALUES ('13223',2026,'武蔵村山市',8132.0,43322.0,19110.0)
+[07:54:40 +16.81s] 登録 age_total 44/62 CSV行48 13223 武蔵村山市 young=8132 working_age=43322 senior=19110
+[07:54:41 +16.86s] SQL> INSERT INTO age_total VALUES ('13224',2026,'多摩市',14856.0,89788.0,43604.0)
+[07:54:41 +16.89s] 登録 age_total 45/62 CSV行49 13224 多摩市 young=14856 working_age=89788 senior=43604
+[07:54:41 +16.94s] SQL> INSERT INTO age_total VALUES ('13225',2026,'稲城市',12562.0,60833.0,21066.0)
+[07:54:41 +16.98s] 登録 age_total 46/62 CSV行50 13225 稲城市 young=12562 working_age=60833 senior=21066
+[07:54:41 +17.03s] SQL> INSERT INTO age_total VALUES ('13227',2026,'羽村市',5685.0,33622.0,14648.0)
+[07:54:41 +17.06s] 登録 age_total 47/62 CSV行51 13227 羽村市 young=5685 working_age=33622 senior=14648
+[07:54:41 +17.12s] SQL> INSERT INTO age_total VALUES ('13228',2026,'あきる野市',8407.0,45930.0,24222.0)
+[07:54:41 +17.16s] 登録 age_total 48/62 CSV行52 13228 あきる野市 young=8407 working_age=45930 senior=24222
+[07:54:41 +17.20s] SQL> INSERT INTO age_total VALUES ('13229',2026,'西東京市',23886.0,132201.0,51140.0)
+[07:54:41 +17.23s] 登録 age_total 49/62 CSV行53 13229 西東京市 young=23886 working_age=132201 senior=51140
+[07:54:41 +17.30s] SQL> INSERT INTO age_total VALUES ('13303',2026,'瑞穂町',3163.0,19146.0,9659.0)
+[07:54:41 +17.34s] 登録 age_total 50/62 CSV行56 13303 瑞穂町 young=3163 working_age=19146 senior=9659
+[07:54:41 +17.42s] SQL> INSERT INTO age_total VALUES ('13305',2026,'日の出町',1801.0,8196.0,5799.0)
+[07:54:41 +17.48s] 登録 age_total 51/62 CSV行57 13305 日の出町 young=1801 working_age=8196 senior=5799
+[07:54:41 +17.52s] SQL> INSERT INTO age_total VALUES ('13307',2026,'檜原村',126.0,750.0,1026.0)
+[07:54:41 +17.56s] 登録 age_total 52/62 CSV行58 13307 檜原村 young=126 working_age=750 senior=1026
+[07:54:41 +17.61s] SQL> INSERT INTO age_total VALUES ('13308',2026,'奥多摩町',283.0,1740.0,2346.0)
+[07:54:41 +17.66s] 登録 age_total 53/62 CSV行59 13308 奥多摩町 young=283 working_age=1740 senior=2346
+[07:54:41 +17.69s] SQL> INSERT INTO age_total VALUES ('13361',2026,'大島町',578.0,3466.0,2545.0)
+[07:54:41 +17.73s] 登録 age_total 54/62 CSV行62 13361 大島町 young=578 working_age=3466 senior=2545
+[07:54:41 +17.78s] SQL> INSERT INTO age_total VALUES ('13362',2026,'利島村',33.0,199.0,71.0)
+[07:54:41 +17.83s] 登録 age_total 55/62 CSV行63 13362 利島村 young=33 working_age=199 senior=71
+[07:54:42 +17.88s] SQL> INSERT INTO age_total VALUES ('13363',2026,'新島村',221.0,1169.0,946.0)
+[07:54:42 +17.92s] 登録 age_total 56/62 CSV行64 13363 新島村 young=221 working_age=1169 senior=946
+[07:54:42 +17.95s] SQL> INSERT INTO age_total VALUES ('13364',2026,'神津島村',227.0,884.0,599.0)
+[07:54:42 +18.00s] 登録 age_total 57/62 CSV行65 13364 神津島村 young=227 working_age=884 senior=599
+[07:54:42 +18.05s] SQL> INSERT INTO age_total VALUES ('13381',2026,'三宅村',199.0,1087.0,847.0)
+[07:54:42 +18.09s] 登録 age_total 58/62 CSV行67 13381 三宅村 young=199 working_age=1087 senior=847
+[07:54:42 +18.14s] SQL> INSERT INTO age_total VALUES ('13382',2026,'御蔵島村',44.0,185.0,59.0)
+[07:54:42 +18.19s] 登録 age_total 59/62 CSV行68 13382 御蔵島村 young=44 working_age=185 senior=59
+[07:54:42 +18.22s] SQL> INSERT INTO age_total VALUES ('13401',2026,'八丈町',707.0,3294.0,2651.0)
+[07:54:42 +18.28s] 登録 age_total 60/62 CSV行70 13401 八丈町 young=707 working_age=3294 senior=2651
+[07:54:42 +18.31s] SQL> INSERT INTO age_total VALUES ('13402',2026,'青ヶ島村',15.0,104.0,36.0)
+[07:54:42 +18.36s] 登録 age_total 61/62 CSV行71 13402 青ヶ島村 young=15 working_age=104 senior=36
+[07:54:42 +18.39s] SQL> INSERT INTO age_total VALUES ('13421',2026,'小笠原村',337.0,1703.0,421.0)
+[07:54:42 +18.42s] 登録 age_total 62/62 CSV行73 13421 小笠原村 young=337 working_age=1703 senior=421
+[07:54:42 +18.47s] age_total 登録 62件  集計行・注記等の除外 15行  ハイフンを0に変換 0セル
+[07:54:42 +18.50s] SQL> SELECT count(*) FROM age_total
+[07:54:42 +18.55s] age_japanese.csv 保存済み  列数 12  SQLiteテーブル作成済み
+[07:54:42 +18.59s] 採用列 地域コード | 地域 | 年少人口(0～14歳)／総数(人) | 生産年齢人口(15～64歳)／総数(人) | 老年人口(65歳以上)／総数(人)
+[07:54:42 +18.62s] SQL> INSERT INTO age_japanese VALUES ('13101',2026,'千代田区',8604.0,44844.0,11347.0)
+[07:54:42 +18.66s] 登録 age_japanese 01/62 CSV行4 13101 千代田区 young=8604 working_age=44844 senior=11347
+[07:54:42 +18.70s] SQL> INSERT INTO age_japanese VALUES ('13102',2026,'中央区',24615.0,126320.0,26486.0)
+[07:54:42 +18.73s] 登録 age_japanese 02/62 CSV行5 13102 中央区 young=24615 working_age=126320 senior=26486
+[07:54:42 +18.80s] SQL> INSERT INTO age_japanese VALUES ('13103',2026,'港区',33112.0,167477.0,45387.0)
+[07:54:42 +18.83s] 登録 age_japanese 03/62 CSV行6 13103 港区 young=33112 working_age=167477 senior=45387
+[07:54:43 +18.88s] SQL> INSERT INTO age_japanese VALUES ('13104',2026,'新宿区',26371.0,212879.0,64518.0)
+[07:54:43 +18.91s] 登録 age_japanese 04/62 CSV行7 13104 新宿区 young=26371 working_age=212879 senior=64518
+[07:54:43 +18.95s] SQL> INSERT INTO age_japanese VALUES ('13105',2026,'文京区',28083.0,148469.0,43335.0)
+[07:54:43 +18.98s] 登録 age_japanese 05/62 CSV行8 13105 文京区 young=28083 working_age=148469 senior=43335
+[07:54:43 +19.19s] SQL> INSERT INTO age_japanese VALUES ('13106',2026,'台東区',16448.0,136510.0,43208.0)
+[07:54:43 +19.23s] 登録 age_japanese 06/62 CSV行9 13106 台東区 young=16448 working_age=136510 senior=43208
+[07:54:43 +19.28s] SQL> INSERT INTO age_japanese VALUES ('13107',2026,'墨田区',25986.0,186809.0,58232.0)
+[07:54:43 +19.31s] 登録 age_japanese 07/62 CSV行10 13107 墨田区 young=25986 working_age=186809 senior=58232
+[07:54:43 +19.34s] SQL> INSERT INTO age_japanese VALUES ('13108',2026,'江東区',58383.0,332958.0,110465.0)
+[07:54:43 +19.39s] 登録 age_japanese 08/62 CSV行11 13108 江東区 young=58383 working_age=332958 senior=110465
+[07:54:43 +19.44s] SQL> INSERT INTO age_japanese VALUES ('13109',2026,'品川区',45304.0,272869.0,79483.0)
+[07:54:43 +19.47s] 登録 age_japanese 09/62 CSV行12 13109 品川区 young=45304 working_age=272869 senior=79483
+[07:54:43 +19.52s] SQL> INSERT INTO age_japanese VALUES ('13110',2026,'目黒区',29128.0,186401.0,54818.0)
+[07:54:43 +19.58s] 登録 age_japanese 10/62 CSV行13 13110 目黒区 young=29128 working_age=186401 senior=54818
+[07:54:43 +19.61s] SQL> INSERT INTO age_japanese VALUES ('13111',2026,'大田区',70495.0,477605.0,162432.0)
+[07:54:43 +19.66s] 登録 age_japanese 11/62 CSV行14 13111 大田区 young=70495 working_age=477605 senior=162432
+[07:54:43 +19.70s] SQL> INSERT INTO age_japanese VALUES ('13112',2026,'世田谷区',100159.0,607053.0,190682.0)
+[07:54:43 +19.75s] 登録 age_japanese 12/62 CSV行15 13112 世田谷区 young=100159 working_age=607053 senior=190682
+[07:54:43 +19.78s] SQL> INSERT INTO age_japanese VALUES ('13113',2026,'渋谷区',22301.0,152741.0,42558.0)
+[07:54:43 +19.83s] 登録 age_japanese 13/62 CSV行16 13113 渋谷区 young=22301 working_age=152741 senior=42558
+[07:54:44 +19.89s] SQL> INSERT INTO age_japanese VALUES ('13114',2026,'中野区',28442.0,222238.0,65969.0)
+[07:54:44 +19.94s] 登録 age_japanese 14/62 CSV行17 13114 中野区 young=28442 working_age=222238 senior=65969
+[07:54:44 +19.97s] SQL> INSERT INTO age_japanese VALUES ('13115',2026,'杉並区',57619.0,378979.0,120763.0)
+[07:54:44 +20.00s] 登録 age_japanese 15/62 CSV行18 13115 杉並区 young=57619 working_age=378979 senior=120763
+[07:54:44 +20.05s] SQL> INSERT INTO age_japanese VALUES ('13116',2026,'豊島区',23981.0,178609.0,54955.0)
+[07:54:44 +20.08s] 登録 age_japanese 16/62 CSV行19 13116 豊島区 young=23981 working_age=178609 senior=54955
+[07:54:44 +20.11s] SQL> INSERT INTO age_japanese VALUES ('13117',2026,'北区',34177.0,215597.0,82362.0)
+[07:54:44 +20.14s] 登録 age_japanese 17/62 CSV行20 13117 北区 young=34177 working_age=215597 senior=82362
+[07:54:44 +20.20s] SQL> INSERT INTO age_japanese VALUES ('13118',2026,'荒川区',21260.0,131112.0,46836.0)
+[07:54:44 +20.25s] 登録 age_japanese 18/62 CSV行21 13118 荒川区 young=21260 working_age=131112 senior=46836
+[07:54:44 +20.30s] SQL> INSERT INTO age_japanese VALUES ('13119',2026,'板橋区',53794.0,358660.0,129914.0)
+[07:54:44 +20.34s] 登録 age_japanese 19/62 CSV行22 13119 板橋区 young=53794 working_age=358660 senior=129914
+[07:54:44 +20.39s] SQL> INSERT INTO age_japanese VALUES ('13120',2026,'練馬区',81362.0,475954.0,163581.0)
+[07:54:44 +20.44s] 登録 age_japanese 20/62 CSV行23 13120 練馬区 young=81362 working_age=475954 senior=163581
+[07:54:44 +20.47s] SQL> INSERT INTO age_japanese VALUES ('13121',2026,'足立区',65334.0,424716.0,165029.0)
+[07:54:44 +20.53s] 登録 age_japanese 21/62 CSV行24 13121 足立区 young=65334 working_age=424716 senior=165029
+[07:54:44 +20.56s] SQL> INSERT INTO age_japanese VALUES ('13122',2026,'葛飾区',46124.0,282069.0,111824.0)
+[07:54:44 +20.61s] 登録 age_japanese 22/62 CSV行25 13122 葛飾区 young=46124 working_age=282069 senior=111824
+[07:54:44 +20.66s] SQL> INSERT INTO age_japanese VALUES ('13123',2026,'江戸川区',71009.0,428510.0,145124.0)
+[07:54:44 +20.70s] 登録 age_japanese 23/62 CSV行26 13123 江戸川区 young=71009 working_age=428510 senior=145124
+[07:54:44 +20.73s] SQL> INSERT INTO age_japanese VALUES ('13201',2026,'八王子市',54430.0,329458.0,156155.0)
+[07:54:44 +20.78s] 登録 age_japanese 24/62 CSV行28 13201 八王子市 young=54430 working_age=329458 senior=156155
+[07:54:44 +20.83s] SQL> INSERT INTO age_japanese VALUES ('13202',2026,'立川市',20316.0,114514.0,46019.0)
+[07:54:45 +20.86s] 登録 age_japanese 25/62 CSV行29 13202 立川市 young=20316 working_age=114514 senior=46019
+[07:54:45 +20.92s] SQL> INSERT INTO age_japanese VALUES ('13203',2026,'武蔵野市',16470.0,93365.0,33796.0)
+[07:54:45 +20.95s] 登録 age_japanese 26/62 CSV行30 13203 武蔵野市 young=16470 working_age=93365 senior=33796
+[07:54:45 +21.00s] SQL> INSERT INTO age_japanese VALUES ('13204',2026,'三鷹市',22293.0,121212.0,42359.0)
+[07:54:45 +21.05s] 登録 age_japanese 27/62 CSV行31 13204 三鷹市 young=22293 working_age=121212 senior=42359
+[07:54:45 +21.09s] SQL> INSERT INTO age_japanese VALUES ('13205',2026,'青梅市',11272.0,72038.0,41799.0)
+[07:54:45 +21.14s] 登録 age_japanese 28/62 CSV行32 13205 青梅市 young=11272 working_age=72038 senior=41799
+[07:54:45 +21.17s] SQL> INSERT INTO age_japanese VALUES ('13206',2026,'府中市',29886.0,166107.0,59247.0)
+[07:54:45 +21.20s] 登録 age_japanese 29/62 CSV行33 13206 府中市 young=29886 working_age=166107 senior=59247
+[07:54:45 +21.25s] SQL> INSERT INTO age_japanese VALUES ('13207',2026,'昭島市',13268.0,68607.0,30240.0)
+[07:54:45 +21.28s] 登録 age_japanese 30/62 CSV行34 13207 昭島市 young=13268 working_age=68607 senior=30240
+[07:54:45 +21.31s] SQL> INSERT INTO age_japanese VALUES ('13208',2026,'調布市',27576.0,154844.0,52437.0)
+[07:54:45 +21.36s] 登録 age_japanese 31/62 CSV行35 13208 調布市 young=27576 working_age=154844 senior=52437
+[07:54:45 +21.39s] SQL> INSERT INTO age_japanese VALUES ('13209',2026,'町田市',46832.0,255295.0,117355.0)
+[07:54:45 +21.44s] 登録 age_japanese 32/62 CSV行36 13209 町田市 young=46832 working_age=255295 senior=117355
+[07:54:45 +21.48s] SQL> INSERT INTO age_japanese VALUES ('13210',2026,'小金井市',15261.0,79159.0,27415.0)
+[07:54:45 +21.52s] 登録 age_japanese 33/62 CSV行37 13210 小金井市 young=15261 working_age=79159 senior=27415
+[07:54:45 +21.55s] SQL> INSERT INTO age_japanese VALUES ('13211',2026,'小平市',23912.0,119440.0,47175.0)
+[07:54:45 +21.59s] 登録 age_japanese 34/62 CSV行38 13211 小平市 young=23912 working_age=119440 senior=47175
+[07:54:45 +21.62s] SQL> INSERT INTO age_japanese VALUES ('13212',2026,'日野市',21609.0,116530.0,46538.0)
+[07:54:45 +21.67s] 登録 age_japanese 35/62 CSV行39 13212 日野市 young=21609 working_age=116530 senior=46538
+[07:54:45 +21.70s] SQL> INSERT INTO age_japanese VALUES ('13213',2026,'東村山市',16244.0,90050.0,41179.0)
+[07:54:45 +21.75s] 登録 age_japanese 36/62 CSV行40 13213 東村山市 young=16244 working_age=90050 senior=41179
+[07:54:45 +21.78s] SQL> INSERT INTO age_japanese VALUES ('13214',2026,'国分寺市',15801.0,81776.0,28896.0)
+[07:54:45 +21.83s] 登録 age_japanese 37/62 CSV行41 13214 国分寺市 young=15801 working_age=81776 senior=28896
+[07:54:46 +21.86s] SQL> INSERT INTO age_japanese VALUES ('13215',2026,'国立市',7942.0,47457.0,18878.0)
+[07:54:46 +21.91s] 登録 age_japanese 38/62 CSV行42 13215 国立市 young=7942 working_age=47457 senior=18878
+[07:54:46 +21.94s] SQL> INSERT INTO age_japanese VALUES ('13218',2026,'福生市',4888.0,31496.0,15412.0)
+[07:54:46 +21.98s] 登録 age_japanese 39/62 CSV行43 13218 福生市 young=4888 working_age=31496 senior=15412
+[07:54:46 +22.00s] SQL> INSERT INTO age_japanese VALUES ('13219',2026,'狛江市',9299.0,51173.0,19864.0)
+[07:54:46 +22.05s] 登録 age_japanese 40/62 CSV行44 13219 狛江市 young=9299 working_age=51173 senior=19864
+[07:54:46 +22.08s] SQL> INSERT INTO age_japanese VALUES ('13220',2026,'東大和市',9642.0,50303.0,23493.0)
+[07:54:46 +22.11s] 登録 age_japanese 41/62 CSV行45 13220 東大和市 young=9642 working_age=50303 senior=23493
+[07:54:46 +22.14s] SQL> INSERT INTO age_japanese VALUES ('13221',2026,'清瀬市',8307.0,44654.0,20787.0)
+[07:54:46 +22.19s] 登録 age_japanese 42/62 CSV行46 13221 清瀬市 young=8307 working_age=44654 senior=20787
+[07:54:46 +22.25s] SQL> INSERT INTO age_japanese VALUES ('13222',2026,'東久留米市',13101.0,66634.0,33570.0)
+[07:54:46 +22.28s] 登録 age_japanese 43/62 CSV行47 13222 東久留米市 young=13101 working_age=66634 senior=33570
+[07:54:46 +22.33s] SQL> INSERT INTO age_japanese VALUES ('13223',2026,'武蔵村山市',7933.0,41343.0,18954.0)
+[07:54:46 +22.39s] 登録 age_japanese 44/62 CSV行48 13223 武蔵村山市 young=7933 working_age=41343 senior=18954
+[07:54:46 +22.42s] SQL> INSERT INTO age_japanese VALUES ('13224',2026,'多摩市',14592.0,86260.0,43362.0)
+[07:54:46 +22.47s] 登録 age_japanese 45/62 CSV行49 13224 多摩市 young=14592 working_age=86260 senior=43362
+[07:54:46 +22.52s] SQL> INSERT INTO age_japanese VALUES ('13225',2026,'稲城市',12327.0,58977.0,20934.0)
+[07:54:46 +22.55s] 登録 age_japanese 46/62 CSV行50 13225 稲城市 young=12327 working_age=58977 senior=20934
+[07:54:46 +22.59s] SQL> INSERT INTO age_japanese VALUES ('13227',2026,'羽村市',5516.0,31697.0,14497.0)
+[07:54:46 +22.64s] 登録 age_japanese 47/62 CSV行51 13227 羽村市 young=5516 working_age=31697 senior=14497
+[07:54:46 +22.69s] SQL> INSERT INTO age_japanese VALUES ('13228',2026,'あきる野市',8306.0,44486.0,24110.0)
+[07:54:46 +22.73s] 登録 age_japanese 48/62 CSV行52 13228 あきる野市 young=8306 working_age=44486 senior=24110
+[07:54:46 +22.78s] SQL> INSERT INTO age_japanese VALUES ('13229',2026,'西東京市',23240.0,125958.0,50772.0)
+[07:54:46 +22.81s] 登録 age_japanese 49/62 CSV行53 13229 西東京市 young=23240 working_age=125958 senior=50772
+[07:54:47 +22.88s] SQL> INSERT INTO age_japanese VALUES ('13303',2026,'瑞穂町',3078.0,18063.0,9585.0)
+[07:54:47 +22.91s] 登録 age_japanese 50/62 CSV行56 13303 瑞穂町 young=3078 working_age=18063 senior=9585
+[07:54:47 +22.95s] SQL> INSERT INTO age_japanese VALUES ('13305',2026,'日の出町',1788.0,8043.0,5790.0)
+[07:54:47 +22.98s] 登録 age_japanese 51/62 CSV行57 13305 日の出町 young=1788 working_age=8043 senior=5790
+[07:54:47 +23.03s] SQL> INSERT INTO age_japanese VALUES ('13307',2026,'檜原村',124.0,740.0,1023.0)
+[07:54:47 +23.06s] 登録 age_japanese 52/62 CSV行58 13307 檜原村 young=124 working_age=740 senior=1023
+[07:54:47 +23.11s] SQL> INSERT INTO age_japanese VALUES ('13308',2026,'奥多摩町',280.0,1659.0,2342.0)
+[07:54:47 +23.16s] 登録 age_japanese 53/62 CSV行59 13308 奥多摩町 young=280 working_age=1659 senior=2342
+[07:54:47 +23.19s] SQL> INSERT INTO age_japanese VALUES ('13361',2026,'大島町',576.0,3323.0,2540.0)
+[07:54:47 +23.23s] 登録 age_japanese 54/62 CSV行62 13361 大島町 young=576 working_age=3323 senior=2540
+[07:54:47 +23.27s] SQL> INSERT INTO age_japanese VALUES ('13362',2026,'利島村',33.0,189.0,70.0)
+[07:54:47 +23.30s] 登録 age_japanese 55/62 CSV行63 13362 利島村 young=33 working_age=189 senior=70
+[07:54:47 +23.33s] SQL> INSERT INTO age_japanese VALUES ('13363',2026,'新島村',221.0,1152.0,943.0)
+[07:54:47 +23.39s] 登録 age_japanese 56/62 CSV行64 13363 新島村 young=221 working_age=1152 senior=943
+[07:54:47 +23.42s] SQL> INSERT INTO age_japanese VALUES ('13364',2026,'神津島村',227.0,871.0,599.0)
+[07:54:47 +23.47s] 登録 age_japanese 57/62 CSV行65 13364 神津島村 young=227 working_age=871 senior=599
+[07:54:47 +23.50s] SQL> INSERT INTO age_japanese VALUES ('13381',2026,'三宅村',199.0,1046.0,844.0)
+[07:54:47 +23.53s] 登録 age_japanese 58/62 CSV行67 13381 三宅村 young=199 working_age=1046 senior=844
+[07:54:47 +23.56s] SQL> INSERT INTO age_japanese VALUES ('13382',2026,'御蔵島村',44.0,181.0,59.0)
+[07:54:47 +23.61s] 登録 age_japanese 59/62 CSV行68 13382 御蔵島村 young=44 working_age=181 senior=59
+[07:54:47 +23.64s] SQL> INSERT INTO age_japanese VALUES ('13401',2026,'八丈町',705.0,3200.0,2626.0)
+[07:54:47 +23.69s] 登録 age_japanese 60/62 CSV行70 13401 八丈町 young=705 working_age=3200 senior=2626
+[07:54:47 +23.72s] SQL> INSERT INTO age_japanese VALUES ('13402',2026,'青ヶ島村',15.0,104.0,36.0)
+[07:54:47 +23.77s] 登録 age_japanese 61/62 CSV行71 13402 青ヶ島村 young=15 working_age=104 senior=36
+[07:54:47 +23.78s] SQL> INSERT INTO age_japanese VALUES ('13421',2026,'小笠原村',337.0,1664.0,415.0)
+[07:54:47 +23.83s] 登録 age_japanese 62/62 CSV行73 13421 小笠原村 young=337 working_age=1664 senior=415
+[07:54:48 +23.88s] age_japanese 登録 62件  集計行・注記等の除外 15行  ハイフンを0に変換 0セル
+[07:54:48 +23.92s] SQL> SELECT count(*) FROM age_japanese
+[07:54:48 +23.95s] age_foreign.csv 保存済み  列数 12  SQLiteテーブル作成済み
+[07:54:48 +24.00s] 採用列 地域コード | 地域 | 年少人口(0～14歳)／総数(人) | 生産年齢人口(15～64歳)／総数(人) | 老年人口(65歳以上)／総数(人)
+[07:54:48 +24.05s] SQL> INSERT INTO age_foreign VALUES ('13101',2026,'千代田区',332.0,3788.0,224.0)
+[07:54:48 +24.27s] 登録 age_foreign 01/62 CSV行4 13101 千代田区 young=332 working_age=3788 senior=224
+[07:54:48 +24.33s] SQL> INSERT INTO age_foreign VALUES ('13102',2026,'中央区',1477.0,11403.0,714.0)
+[07:54:48 +24.36s] 登録 age_foreign 02/62 CSV行5 13102 中央区 young=1477 working_age=11403 senior=714
+[07:54:48 +24.42s] SQL> INSERT INTO age_foreign VALUES ('13103',2026,'港区',2924.0,19436.0,1541.0)
+[07:54:48 +24.45s] 登録 age_foreign 03/62 CSV行6 13103 港区 young=2924 working_age=19436 senior=1541
+[07:54:48 +24.50s] SQL> INSERT INTO age_foreign VALUES ('13104',2026,'新宿区',2938.0,46326.0,2093.0)
+[07:54:48 +24.55s] 登録 age_foreign 04/62 CSV行7 13104 新宿区 young=2938 working_age=46326 senior=2093
+[07:54:48 +24.59s] SQL> INSERT INTO age_foreign VALUES ('13105',2026,'文京区',1332.0,15143.0,619.0)
+[07:54:48 +24.62s] 登録 age_foreign 05/62 CSV行8 13105 文京区 young=1332 working_age=15143 senior=619
+[07:54:48 +24.67s] SQL> INSERT INTO age_foreign VALUES ('13106',2026,'台東区',1064.0,19234.0,1048.0)
+[07:54:48 +24.72s] 登録 age_foreign 06/62 CSV行9 13106 台東区 young=1064 working_age=19234 senior=1048
+[07:54:48 +24.77s] SQL> INSERT INTO age_foreign VALUES ('13107',2026,'墨田区',1101.0,15919.0,786.0)
+[07:54:48 +24.81s] 登録 age_foreign 07/62 CSV行10 13107 墨田区 young=1101 working_age=15919 senior=786
+[07:54:49 +24.84s] SQL> INSERT INTO age_foreign VALUES ('13108',2026,'江東区',5020.0,34238.0,2129.0)
+[07:54:49 +24.91s] 登録 age_foreign 08/62 CSV行11 13108 江東区 young=5020 working_age=34238 senior=2129
+[07:54:49 +24.94s] SQL> INSERT INTO age_foreign VALUES ('13109',2026,'品川区',1320.0,15618.0,1050.0)
+[07:54:49 +24.98s] 登録 age_foreign 09/62 CSV行12 13109 品川区 young=1320 working_age=15618 senior=1050
+[07:54:49 +25.02s] SQL> INSERT INTO age_foreign VALUES ('13110',2026,'目黒区',832.0,10690.0,738.0)
+[07:54:49 +25.05s] 登録 age_foreign 10/62 CSV行13 13110 目黒区 young=832 working_age=10690 senior=738
+[07:54:49 +25.09s] SQL> INSERT INTO age_foreign VALUES ('13111',2026,'大田区',2830.0,29900.0,1786.0)
+[07:54:49 +25.12s] 登録 age_foreign 11/62 CSV行14 13111 大田区 young=2830 working_age=29900 senior=1786
+[07:54:49 +25.17s] SQL> INSERT INTO age_foreign VALUES ('13112',2026,'世田谷区',1920.0,27225.0,1627.0)
+[07:54:49 +25.22s] 登録 age_foreign 12/62 CSV行15 13112 世田谷区 young=1920 working_age=27225 senior=1627
+[07:54:49 +25.25s] SQL> INSERT INTO age_foreign VALUES ('13113',2026,'渋谷区',861.0,11656.0,763.0)
+[07:54:49 +25.28s] 登録 age_foreign 13/62 CSV行16 13113 渋谷区 young=861 working_age=11656 senior=763
+[07:54:49 +25.33s] SQL> INSERT INTO age_foreign VALUES ('13114',2026,'中野区',1309.0,25069.0,767.0)
+[07:54:49 +25.36s] 登録 age_foreign 14/62 CSV行17 13114 中野区 young=1309 working_age=25069 senior=767
+[07:54:49 +25.44s] SQL> INSERT INTO age_foreign VALUES ('13115',2026,'杉並区',1307.0,23006.0,962.0)
+[07:54:49 +25.47s] 登録 age_foreign 15/62 CSV行18 13115 杉並区 young=1307 working_age=23006 senior=962
+[07:54:49 +25.50s] SQL> INSERT INTO age_foreign VALUES ('13116',2026,'豊島区',1757.0,35801.0,1026.0)
+[07:54:49 +25.55s] 登録 age_foreign 16/62 CSV行19 13116 豊島区 young=1757 working_age=35801 senior=1026
+[07:54:49 +25.56s] SQL> INSERT INTO age_foreign VALUES ('13117',2026,'北区',2963.0,31153.0,1180.0)
+[07:54:49 +25.61s] 登録 age_foreign 17/62 CSV行20 13117 北区 young=2963 working_age=31153 senior=1180
+[07:54:49 +25.66s] SQL> INSERT INTO age_foreign VALUES ('13118',2026,'荒川区',1821.0,22043.0,1712.0)
+[07:54:49 +25.70s] 登録 age_foreign 18/62 CSV行21 13118 荒川区 young=1821 working_age=22043 senior=1712
+[07:54:49 +25.75s] SQL> INSERT INTO age_foreign VALUES ('13119',2026,'板橋区',3070.0,36495.0,1595.0)
+[07:54:49 +25.80s] 登録 age_foreign 19/62 CSV行22 13119 板橋区 young=3070 working_age=36495 senior=1595
+[07:54:49 +25.83s] SQL> INSERT INTO age_foreign VALUES ('13120',2026,'練馬区',2227.0,26038.0,1397.0)
+[07:54:50 +25.88s] 登録 age_foreign 20/62 CSV行23 13120 練馬区 young=2227 working_age=26038 senior=1397
+[07:54:50 +25.92s] SQL> INSERT INTO age_foreign VALUES ('13121',2026,'足立区',5093.0,39961.0,3236.0)
+[07:54:50 +25.97s] 登録 age_foreign 21/62 CSV行24 13121 足立区 young=5093 working_age=39961 senior=3236
+[07:54:50 +26.02s] SQL> INSERT INTO age_foreign VALUES ('13122',2026,'葛飾区',3584.0,27449.0,1508.0)
+[07:54:50 +26.05s] 登録 age_foreign 22/62 CSV行25 13122 葛飾区 young=3584 working_age=27449 senior=1508
+[07:54:50 +26.09s] SQL> INSERT INTO age_foreign VALUES ('13123',2026,'江戸川区',7000.0,43851.0,1920.0)
+[07:54:50 +26.14s] 登録 age_foreign 23/62 CSV行26 13123 江戸川区 young=7000 working_age=43851 senior=1920
+[07:54:50 +26.19s] SQL> INSERT INTO age_foreign VALUES ('13201',2026,'八王子市',1299.0,16527.0,886.0)
+[07:54:50 +26.23s] 登録 age_foreign 24/62 CSV行28 13201 八王子市 young=1299 working_age=16527 senior=886
+[07:54:50 +26.27s] SQL> INSERT INTO age_foreign VALUES ('13202',2026,'立川市',477.0,5646.0,468.0)
+[07:54:50 +26.31s] 登録 age_foreign 25/62 CSV行29 13202 立川市 young=477 working_age=5646 senior=468
+[07:54:50 +26.34s] SQL> INSERT INTO age_foreign VALUES ('13203',2026,'武蔵野市',355.0,3757.0,215.0)
+[07:54:50 +26.39s] 登録 age_foreign 26/62 CSV行30 13203 武蔵野市 young=355 working_age=3757 senior=215
+[07:54:50 +26.45s] SQL> INSERT INTO age_foreign VALUES ('13204',2026,'三鷹市',354.0,4551.0,314.0)
+[07:54:50 +26.50s] 登録 age_foreign 27/62 CSV行31 13204 三鷹市 young=354 working_age=4551 senior=314
+[07:54:50 +26.55s] SQL> INSERT INTO age_foreign VALUES ('13205',2026,'青梅市',250.0,2981.0,229.0)
+[07:54:50 +26.58s] 登録 age_foreign 28/62 CSV行32 13205 青梅市 young=250 working_age=2981 senior=229
+[07:54:50 +26.61s] SQL> INSERT INTO age_foreign VALUES ('13206',2026,'府中市',538.0,6011.0,373.0)
+[07:54:50 +26.66s] 登録 age_foreign 29/62 CSV行33 13206 府中市 young=538 working_age=6011 senior=373
+[07:54:50 +26.72s] SQL> INSERT INTO age_foreign VALUES ('13207',2026,'昭島市',307.0,3306.0,321.0)
+[07:54:50 +26.75s] 登録 age_foreign 30/62 CSV行34 13207 昭島市 young=307 working_age=3306 senior=321
+[07:54:50 +26.78s] SQL> INSERT INTO age_foreign VALUES ('13208',2026,'調布市',372.0,5362.0,483.0)
+[07:54:50 +26.83s] 登録 age_foreign 31/62 CSV行35 13208 調布市 young=372 working_age=5362 senior=483
+[07:54:51 +26.86s] SQL> INSERT INTO age_foreign VALUES ('13209',2026,'町田市',1163.0,9202.0,581.0)
+[07:54:51 +26.89s] 登録 age_foreign 32/62 CSV行36 13209 町田市 young=1163 working_age=9202 senior=581
+[07:54:51 +26.95s] SQL> INSERT INTO age_foreign VALUES ('13210',2026,'小金井市',389.0,3612.0,134.0)
+[07:54:51 +26.98s] 登録 age_foreign 33/62 CSV行37 13210 小金井市 young=389 working_age=3612 senior=134
+[07:54:51 +27.02s] SQL> INSERT INTO age_foreign VALUES ('13211',2026,'小平市',496.0,6058.0,323.0)
+[07:54:51 +27.06s] 登録 age_foreign 34/62 CSV行38 13211 小平市 young=496 working_age=6058 senior=323
+[07:54:51 +27.09s] SQL> INSERT INTO age_foreign VALUES ('13212',2026,'日野市',319.0,3986.0,212.0)
+[07:54:51 +27.12s] 登録 age_foreign 35/62 CSV行39 13212 日野市 young=319 working_age=3986 senior=212
+[07:54:51 +27.17s] SQL> INSERT INTO age_foreign VALUES ('13213',2026,'東村山市',442.0,3998.0,223.0)
+[07:54:51 +27.22s] 登録 age_foreign 36/62 CSV行40 13213 東村山市 young=442 working_age=3998 senior=223
+[07:54:51 +27.25s] SQL> INSERT INTO age_foreign VALUES ('13214',2026,'国分寺市',332.0,3112.0,159.0)
+[07:54:51 +27.30s] 登録 age_foreign 37/62 CSV行41 13214 国分寺市 young=332 working_age=3112 senior=159
+[07:54:51 +27.33s] SQL> INSERT INTO age_foreign VALUES ('13215',2026,'国立市',180.0,1870.0,133.0)
+[07:54:51 +27.38s] 登録 age_foreign 38/62 CSV行42 13215 国立市 young=180 working_age=1870 senior=133
+[07:54:51 +27.41s] SQL> INSERT INTO age_foreign VALUES ('13218',2026,'福生市',430.0,4413.0,257.0)
+[07:54:51 +27.45s] 登録 age_foreign 39/62 CSV行43 13218 福生市 young=430 working_age=4413 senior=257
+[07:54:51 +27.48s] SQL> INSERT INTO age_foreign VALUES ('13219',2026,'狛江市',117.0,1722.0,83.0)
+[07:54:51 +27.53s] 登録 age_foreign 40/62 CSV行44 13219 狛江市 young=117 working_age=1722 senior=83
+[07:54:51 +27.75s] SQL> INSERT INTO age_foreign VALUES ('13220',2026,'東大和市',103.0,1279.0,169.0)
+[07:54:51 +27.80s] 登録 age_foreign 41/62 CSV行45 13220 東大和市 young=103 working_age=1279 senior=169
+[07:54:51 +27.83s] SQL> INSERT INTO age_foreign VALUES ('13221',2026,'清瀬市',155.0,1642.0,137.0)
+[07:54:52 +27.88s] 登録 age_foreign 42/62 CSV行46 13221 清瀬市 young=155 working_age=1642 senior=137
+[07:54:52 +27.91s] SQL> INSERT INTO age_foreign VALUES ('13222',2026,'東久留米市',363.0,2701.0,201.0)
+[07:54:52 +27.97s] 登録 age_foreign 43/62 CSV行47 13222 東久留米市 young=363 working_age=2701 senior=201
+[07:54:52 +28.02s] SQL> INSERT INTO age_foreign VALUES ('13223',2026,'武蔵村山市',199.0,1979.0,156.0)
+[07:54:52 +28.06s] 登録 age_foreign 44/62 CSV行48 13223 武蔵村山市 young=199 working_age=1979 senior=156
+[07:54:52 +28.09s] SQL> INSERT INTO age_foreign VALUES ('13224',2026,'多摩市',264.0,3528.0,242.0)
+[07:54:52 +28.22s] 登録 age_foreign 45/62 CSV行49 13224 多摩市 young=264 working_age=3528 senior=242
+[07:54:52 +28.25s] SQL> INSERT INTO age_foreign VALUES ('13225',2026,'稲城市',235.0,1856.0,132.0)
+[07:54:52 +28.30s] 登録 age_foreign 46/62 CSV行50 13225 稲城市 young=235 working_age=1856 senior=132
+[07:54:52 +28.34s] SQL> INSERT INTO age_foreign VALUES ('13227',2026,'羽村市',169.0,1925.0,151.0)
+[07:54:52 +28.39s] 登録 age_foreign 47/62 CSV行51 13227 羽村市 young=169 working_age=1925 senior=151
+[07:54:52 +28.42s] SQL> INSERT INTO age_foreign VALUES ('13228',2026,'あきる野市',101.0,1444.0,112.0)
+[07:54:52 +28.48s] 登録 age_foreign 48/62 CSV行52 13228 あきる野市 young=101 working_age=1444 senior=112
+[07:54:52 +28.52s] SQL> INSERT INTO age_foreign VALUES ('13229',2026,'西東京市',646.0,6243.0,368.0)
+[07:54:52 +28.56s] 登録 age_foreign 49/62 CSV行53 13229 西東京市 young=646 working_age=6243 senior=368
+[07:54:52 +28.64s] SQL> INSERT INTO age_foreign VALUES ('13303',2026,'瑞穂町',85.0,1083.0,74.0)
+[07:54:52 +28.69s] 登録 age_foreign 50/62 CSV行56 13303 瑞穂町 young=85 working_age=1083 senior=74
+[07:54:52 +28.73s] SQL> INSERT INTO age_foreign VALUES ('13305',2026,'日の出町',13.0,153.0,9.0)
+[07:54:52 +28.80s] 登録 age_foreign 51/62 CSV行57 13305 日の出町 young=13 working_age=153 senior=9
+[07:54:52 +28.83s] SQL> INSERT INTO age_foreign VALUES ('13307',2026,'檜原村',2.0,10.0,3.0)
+[07:54:53 +28.88s] 登録 age_foreign 52/62 CSV行58 13307 檜原村 young=2 working_age=10 senior=3
+[07:54:53 +28.91s] SQL> INSERT INTO age_foreign VALUES ('13308',2026,'奥多摩町',3.0,81.0,4.0)
+[07:54:53 +28.95s] 登録 age_foreign 53/62 CSV行59 13308 奥多摩町 young=3 working_age=81 senior=4
+[07:54:53 +29.02s] SQL> INSERT INTO age_foreign VALUES ('13361',2026,'大島町',2.0,143.0,5.0)
+[07:54:53 +29.06s] 登録 age_foreign 54/62 CSV行62 13361 大島町 young=2 working_age=143 senior=5
+[07:54:53 +29.11s] SQL> INSERT INTO age_foreign VALUES ('13362',2026,'利島村',0,10.0,1.0)
+[07:54:53 +29.14s] 登録 age_foreign 55/62 CSV行63 13362 利島村 young=0 working_age=10 senior=1
+[07:54:53 +29.19s] SQL> INSERT INTO age_foreign VALUES ('13363',2026,'新島村',0,17.0,3.0)
+[07:54:53 +29.23s] 登録 age_foreign 56/62 CSV行64 13363 新島村 young=0 working_age=17 senior=3
+[07:54:53 +29.28s] SQL> INSERT INTO age_foreign VALUES ('13364',2026,'神津島村',0,13.0,0)
+[07:54:53 +29.33s] 登録 age_foreign 57/62 CSV行65 13364 神津島村 young=0 working_age=13 senior=0
+[07:54:53 +29.38s] SQL> INSERT INTO age_foreign VALUES ('13381',2026,'三宅村',0,41.0,3.0)
+[07:54:53 +29.41s] 登録 age_foreign 58/62 CSV行67 13381 三宅村 young=0 working_age=41 senior=3
+[07:54:53 +29.44s] SQL> INSERT INTO age_foreign VALUES ('13382',2026,'御蔵島村',0,4.0,0)
+[07:54:53 +29.48s] 登録 age_foreign 59/62 CSV行68 13382 御蔵島村 young=0 working_age=4 senior=0
+[07:54:53 +29.53s] SQL> INSERT INTO age_foreign VALUES ('13401',2026,'八丈町',2.0,94.0,25.0)
+[07:54:53 +29.56s] 登録 age_foreign 60/62 CSV行70 13401 八丈町 young=2 working_age=94 senior=25
+[07:54:53 +29.61s] SQL> INSERT INTO age_foreign VALUES ('13402',2026,'青ヶ島村',0,0,0)
+[07:54:53 +29.64s] 登録 age_foreign 61/62 CSV行71 13402 青ヶ島村 young=0 working_age=0 senior=0
+[07:54:53 +29.67s] SQL> INSERT INTO age_foreign VALUES ('13421',2026,'小笠原村',0,39.0,6.0)
+[07:54:53 +29.72s] 登録 age_foreign 62/62 CSV行73 13421 小笠原村 young=0 working_age=39 senior=6
+[07:54:53 +29.77s] age_foreign 登録 62件  集計行・注記等の除外 15行  ハイフンを0に変換 11セル
+[07:54:53 +29.80s] SQL> SELECT count(*) FROM age_foreign
+[07:54:53 +29.84s] geography.csv 保存済み  列数 7  SQLiteテーブル作成済み
+[07:54:54 +29.89s] 採用列 地域コード | 地域 | 面積(km2) | 一世帯当たり人員(人)
+[07:54:54 +29.92s] SQL> INSERT INTO geography VALUES ('13101',2026,'千代田区',11.66,1.74)
+[07:54:54 +29.95s] 登録 geography 01/62 CSV行4 13101 千代田区 area_km2=11.66 persons_per_household=1.74
+[07:54:54 +30.00s] SQL> INSERT INTO geography VALUES ('13102',2026,'中央区',10.21,1.76)
+[07:54:54 +30.05s] 登録 geography 02/62 CSV行5 13102 中央区 area_km2=10.21 persons_per_household=1.76
+[07:54:54 +30.08s] SQL> INSERT INTO geography VALUES ('13103',2026,'港区',20.36,1.74)
+[07:54:54 +30.12s] 登録 geography 03/62 CSV行6 13103 港区 area_km2=20.36 persons_per_household=1.74
+[07:54:54 +30.16s] SQL> INSERT INTO geography VALUES ('13104',2026,'新宿区',18.22,1.52)
+[07:54:54 +30.20s] 登録 geography 04/62 CSV行7 13104 新宿区 area_km2=18.22 persons_per_household=1.52
+[07:54:54 +30.23s] SQL> INSERT INTO geography VALUES ('13105',2026,'文京区',11.29,1.79)
+[07:54:54 +30.28s] 登録 geography 05/62 CSV行8 13105 文京区 area_km2=11.29 persons_per_household=1.79
+[07:54:54 +30.31s] SQL> INSERT INTO geography VALUES ('13106',2026,'台東区',10.11,1.57)
+[07:54:54 +30.36s] 登録 geography 06/62 CSV行9 13106 台東区 area_km2=10.11 persons_per_household=1.57
+[07:54:54 +30.41s] SQL> INSERT INTO geography VALUES ('13107',2026,'墨田区',13.77,1.68)
+[07:54:54 +30.44s] 登録 geography 07/62 CSV行10 13107 墨田区 area_km2=13.77 persons_per_household=1.68
+[07:54:54 +30.47s] SQL> INSERT INTO geography VALUES ('13108',2026,'江東区',42.99,1.83)
+[07:54:54 +30.50s] 登録 geography 08/62 CSV行11 13108 江東区 area_km2=42.99 persons_per_household=1.83
+[07:54:54 +30.56s] SQL> INSERT INTO geography VALUES ('13109',2026,'品川区',22.85,1.73)
+[07:54:54 +30.59s] 登録 geography 09/62 CSV行12 13109 品川区 area_km2=22.85 persons_per_household=1.73
+[07:54:54 +30.64s] SQL> INSERT INTO geography VALUES ('13110',2026,'目黒区',14.67,1.73)
+[07:54:54 +30.67s] 登録 geography 10/62 CSV行13 13110 目黒区 area_km2=14.67 persons_per_household=1.73
+[07:54:54 +30.72s] SQL> INSERT INTO geography VALUES ('13111',2026,'大田区',61.86,1.76)
+[07:54:54 +30.78s] 登録 geography 11/62 CSV行14 13111 大田区 area_km2=61.86 persons_per_household=1.76
+[07:54:54 +30.83s] SQL> INSERT INTO geography VALUES ('13112',2026,'世田谷区',58.05,1.83)
+[07:54:55 +30.86s] 登録 geography 12/62 CSV行15 13112 世田谷区 area_km2=58.05 persons_per_household=1.83
+[07:54:55 +30.89s] SQL> INSERT INTO geography VALUES ('13113',2026,'渋谷区',15.11,1.61)
+[07:54:55 +30.95s] 登録 geography 13/62 CSV行16 13113 渋谷区 area_km2=15.11 persons_per_household=1.61
+[07:54:55 +31.05s] SQL> INSERT INTO geography VALUES ('13114',2026,'中野区',15.59,1.56)
+[07:54:55 +31.09s] 登録 geography 14/62 CSV行17 13114 中野区 area_km2=15.59 persons_per_household=1.56
+[07:54:55 +31.12s] SQL> INSERT INTO geography VALUES ('13115',2026,'杉並区',34.06,1.72)
+[07:54:55 +31.16s] 登録 geography 15/62 CSV行18 13115 杉並区 area_km2=34.06 persons_per_household=1.72
+[07:54:55 +31.19s] SQL> INSERT INTO geography VALUES ('13116',2026,'豊島区',13.01,1.56)
+[07:54:55 +31.22s] 登録 geography 16/62 CSV行19 13116 豊島区 area_km2=13.01 persons_per_household=1.56
+[07:54:55 +31.27s] SQL> INSERT INTO geography VALUES ('13117',2026,'北区',20.61,1.7)
+[07:54:55 +31.33s] 登録 geography 17/62 CSV行20 13117 北区 area_km2=20.61 persons_per_household=1.7
+[07:54:55 +31.38s] SQL> INSERT INTO geography VALUES ('13118',2026,'荒川区',10.16,1.75)
+[07:54:55 +31.41s] 登録 geography 18/62 CSV行21 13118 荒川区 area_km2=10.16 persons_per_household=1.75
+[07:54:55 +31.45s] SQL> INSERT INTO geography VALUES ('13119',2026,'板橋区',32.22,1.72)
+[07:54:55 +31.50s] 登録 geography 19/62 CSV行22 13119 板橋区 area_km2=32.22 persons_per_household=1.72
+[07:54:55 +31.55s] SQL> INSERT INTO geography VALUES ('13120',2026,'練馬区',48.08,1.87)
+[07:54:55 +31.58s] 登録 geography 20/62 CSV行23 13120 練馬区 area_km2=48.08 persons_per_household=1.87
+[07:54:55 +31.62s] SQL> INSERT INTO geography VALUES ('13121',2026,'足立区',53.25,1.82)
+[07:54:55 +31.67s] 登録 geography 21/62 CSV行24 13121 足立区 area_km2=53.25 persons_per_household=1.82
+[07:54:55 +31.72s] SQL> INSERT INTO geography VALUES ('13122',2026,'葛飾区',34.8,1.84)
+[07:54:55 +31.75s] 登録 geography 22/62 CSV行25 13122 葛飾区 area_km2=34.8 persons_per_household=1.84
+[07:54:55 +31.81s] SQL> INSERT INTO geography VALUES ('13123',2026,'江戸川区',49.9,1.91)
+[07:54:55 +31.84s] 登録 geography 23/62 CSV行26 13123 江戸川区 area_km2=49.9 persons_per_household=1.91
+[07:54:56 +31.91s] SQL> INSERT INTO geography VALUES ('13201',2026,'八王子市',186.38,1.94)
+[07:54:56 +31.94s] 登録 geography 24/62 CSV行28 13201 八王子市 area_km2=186.38 persons_per_household=1.94
+[07:54:56 +31.98s] SQL> INSERT INTO geography VALUES ('13202',2026,'立川市',24.36,1.89)
+[07:54:56 +32.02s] 登録 geography 25/62 CSV行29 13202 立川市 area_km2=24.36 persons_per_household=1.89
+[07:54:56 +32.06s] SQL> INSERT INTO geography VALUES ('13203',2026,'武蔵野市',10.98,1.86)
+[07:54:56 +32.12s] 登録 geography 26/62 CSV行30 13203 武蔵野市 area_km2=10.98 persons_per_household=1.86
+[07:54:56 +32.16s] SQL> INSERT INTO geography VALUES ('13204',2026,'三鷹市',16.42,1.94)
+[07:54:56 +32.19s] 登録 geography 27/62 CSV行31 13204 三鷹市 area_km2=16.42 persons_per_household=1.94
+[07:54:56 +32.23s] SQL> INSERT INTO geography VALUES ('13205',2026,'青梅市',103.31,1.93)
+[07:54:56 +32.27s] 登録 geography 28/62 CSV行32 13205 青梅市 area_km2=103.31 persons_per_household=1.93
+[07:54:56 +32.31s] SQL> INSERT INTO geography VALUES ('13206',2026,'府中市',29.43,1.97)
+[07:54:56 +32.34s] 登録 geography 29/62 CSV行33 13206 府中市 area_km2=29.43 persons_per_household=1.97
+[07:54:56 +32.39s] SQL> INSERT INTO geography VALUES ('13207',2026,'昭島市',17.34,1.98)
+[07:54:56 +32.42s] 登録 geography 30/62 CSV行34 13207 昭島市 area_km2=17.34 persons_per_household=1.98
+[07:54:56 +32.47s] SQL> INSERT INTO geography VALUES ('13208',2026,'調布市',21.58,1.91)
+[07:54:56 +32.50s] 登録 geography 31/62 CSV行35 13208 調布市 area_km2=21.58 persons_per_household=1.91
+[07:54:56 +32.55s] SQL> INSERT INTO geography VALUES ('13209',2026,'町田市',71.55,2.04)
+[07:54:56 +32.58s] 登録 geography 32/62 CSV行36 13209 町田市 area_km2=71.55 persons_per_household=2.04
+[07:54:56 +32.62s] SQL> INSERT INTO geography VALUES ('13210',2026,'小金井市',11.3,1.96)
+[07:54:56 +32.66s] 登録 geography 33/62 CSV行37 13210 小金井市 area_km2=11.3 persons_per_household=1.96
+[07:54:56 +32.70s] SQL> INSERT INTO geography VALUES ('13211',2026,'小平市',20.51,2.01)
+[07:54:56 +32.73s] 登録 geography 34/62 CSV行38 13211 小平市 area_km2=20.51 persons_per_household=2.01
+[07:54:56 +32.78s] SQL> INSERT INTO geography VALUES ('13212',2026,'日野市',27.55,1.98)
+[07:54:57 +33.00s] 登録 geography 35/62 CSV行39 13212 日野市 area_km2=27.55 persons_per_household=1.98
+[07:54:57 +33.03s] SQL> INSERT INTO geography VALUES ('13213',2026,'東村山市',17.14,1.98)
+[07:54:57 +33.08s] 登録 geography 36/62 CSV行40 13213 東村山市 area_km2=17.14 persons_per_household=1.98
+[07:54:57 +33.11s] SQL> INSERT INTO geography VALUES ('13214',2026,'国分寺市',11.46,1.99)
+[07:54:57 +33.16s] 登録 geography 37/62 CSV行41 13214 国分寺市 area_km2=11.46 persons_per_household=1.99
+[07:54:57 +33.20s] SQL> INSERT INTO geography VALUES ('13215',2026,'国立市',8.15,1.89)
+[07:54:57 +33.25s] 登録 geography 38/62 CSV行42 13215 国立市 area_km2=8.15 persons_per_household=1.89
+[07:54:57 +33.28s] SQL> INSERT INTO geography VALUES ('13218',2026,'福生市',10.16,1.79)
+[07:54:57 +33.33s] 登録 geography 39/62 CSV行43 13218 福生市 area_km2=10.16 persons_per_household=1.79
+[07:54:57 +33.38s] SQL> INSERT INTO geography VALUES ('13219',2026,'狛江市',6.39,1.89)
+[07:54:57 +33.42s] 登録 geography 40/62 CSV行44 13219 狛江市 area_km2=6.39 persons_per_household=1.89
+[07:54:57 +33.47s] SQL> INSERT INTO geography VALUES ('13220',2026,'東大和市',13.42,2.05)
+[07:54:57 +33.52s] 登録 geography 41/62 CSV行45 13220 東大和市 area_km2=13.42 persons_per_household=2.05
+[07:54:57 +33.56s] SQL> INSERT INTO geography VALUES ('13221',2026,'清瀬市',10.23,1.98)
+[07:54:57 +33.61s] 登録 geography 42/62 CSV行46 13221 清瀬市 area_km2=10.23 persons_per_household=1.98
+[07:54:57 +33.64s] SQL> INSERT INTO geography VALUES ('13222',2026,'東久留米市',12.88,2.03)
+[07:54:57 +33.69s] 登録 geography 43/62 CSV行47 13222 東久留米市 area_km2=12.88 persons_per_household=2.03
+[07:54:57 +33.73s] SQL> INSERT INTO geography VALUES ('13223',2026,'武蔵村山市',15.32,2.1)
+[07:54:57 +33.77s] 登録 geography 44/62 CSV行48 13223 武蔵村山市 area_km2=15.32 persons_per_household=2.1
+[07:54:57 +33.83s] SQL> INSERT INTO geography VALUES ('13224',2026,'多摩市',21.01,1.93)
+[07:54:58 +33.86s] 登録 geography 45/62 CSV行49 13224 多摩市 area_km2=21.01 persons_per_household=1.93
+[07:54:58 +33.92s] SQL> INSERT INTO geography VALUES ('13225',2026,'稲城市',17.97,2.15)
+[07:54:58 +33.95s] 登録 geography 46/62 CSV行50 13225 稲城市 area_km2=17.97 persons_per_household=2.15
+[07:54:58 +34.00s] SQL> INSERT INTO geography VALUES ('13227',2026,'羽村市',9.9,2.0)
+[07:54:58 +34.03s] 登録 geography 47/62 CSV行51 13227 羽村市 area_km2=9.9 persons_per_household=2
+[07:54:58 +34.06s] SQL> INSERT INTO geography VALUES ('13228',2026,'あきる野市',73.47,2.09)
+[07:54:58 +34.11s] 登録 geography 48/62 CSV行52 13228 あきる野市 area_km2=73.47 persons_per_household=2.09
+[07:54:58 +34.14s] SQL> INSERT INTO geography VALUES ('13229',2026,'西東京市',15.75,1.99)
+[07:54:58 +34.19s] 登録 geography 49/62 CSV行53 13229 西東京市 area_km2=15.75 persons_per_household=1.99
+[07:54:58 +34.25s] SQL> INSERT INTO geography VALUES ('13303',2026,'瑞穂町',16.85,2.03)
+[07:54:58 +34.31s] 登録 geography 50/62 CSV行56 13303 瑞穂町 area_km2=16.85 persons_per_household=2.03
+[07:54:58 +34.36s] SQL> INSERT INTO geography VALUES ('13305',2026,'日の出町',28.07,2.1)
+[07:54:58 +34.39s] 登録 geography 51/62 CSV行57 13305 日の出町 area_km2=28.07 persons_per_household=2.1
+[07:54:58 +34.44s] SQL> INSERT INTO geography VALUES ('13307',2026,'檜原村',105.41,1.74)
+[07:54:58 +34.48s] 登録 geography 52/62 CSV行58 13307 檜原村 area_km2=105.41 persons_per_household=1.74
+[07:54:58 +34.52s] SQL> INSERT INTO geography VALUES ('13308',2026,'奥多摩町',225.53,1.79)
+[07:54:58 +34.56s] 登録 geography 53/62 CSV行59 13308 奥多摩町 area_km2=225.53 persons_per_household=1.79
+[07:54:58 +34.59s] SQL> INSERT INTO geography VALUES ('13361',2026,'大島町',90.76,1.58)
+[07:54:58 +34.64s] 登録 geography 54/62 CSV行62 13361 大島町 area_km2=90.76 persons_per_household=1.58
+[07:54:58 +34.67s] SQL> INSERT INTO geography VALUES ('13362',2026,'利島村',4.04,1.65)
+[07:54:58 +34.72s] 登録 geography 55/62 CSV行63 13362 利島村 area_km2=4.04 persons_per_household=1.65
+[07:54:58 +34.75s] SQL> INSERT INTO geography VALUES ('13363',2026,'新島村',27.54,1.77)
+[07:54:58 +34.80s] 登録 geography 56/62 CSV行64 13363 新島村 area_km2=27.54 persons_per_household=1.77
+[07:54:58 +34.83s] SQL> INSERT INTO geography VALUES ('13364',2026,'神津島村',18.58,1.87)
+[07:54:59 +34.86s] 登録 geography 57/62 CSV行65 13364 神津島村 area_km2=18.58 persons_per_household=1.87
+[07:54:59 +34.91s] SQL> INSERT INTO geography VALUES ('13381',2026,'三宅村',55.26,1.5)
+[07:54:59 +34.94s] 登録 geography 58/62 CSV行67 13381 三宅村 area_km2=55.26 persons_per_household=1.5
+[07:54:59 +34.98s] SQL> INSERT INTO geography VALUES ('13382',2026,'御蔵島村',20.39,1.72)
+[07:54:59 +35.02s] 登録 geography 59/62 CSV行68 13382 御蔵島村 area_km2=20.39 persons_per_household=1.72
+[07:54:59 +35.06s] SQL> INSERT INTO geography VALUES ('13401',2026,'八丈町',72.24,1.64)
+[07:54:59 +35.11s] 登録 geography 60/62 CSV行70 13401 八丈町 area_km2=72.24 persons_per_household=1.64
+[07:54:59 +35.14s] SQL> INSERT INTO geography VALUES ('13402',2026,'青ヶ島村',5.95,1.4)
+[07:54:59 +35.17s] 登録 geography 61/62 CSV行71 13402 青ヶ島村 area_km2=5.95 persons_per_household=1.4
+[07:54:59 +35.20s] SQL> INSERT INTO geography VALUES ('13421',2026,'小笠原村',113.04,1.66)
+[07:54:59 +35.25s] 登録 geography 62/62 CSV行73 13421 小笠原村 area_km2=113.04 persons_per_household=1.66
+[07:54:59 +35.30s] geography 登録 62件  集計行・注記等の除外 15行  ハイフンを0に変換 0セル
+[07:54:59 +35.33s] SQL> SELECT count(*) FROM geography
+[07:54:59 +35.36s] SQL> COMMIT
+[07:54:59 +35.62s] === 4/7 地域コード・年でJOINし、mergedビューを作成 ===
+[07:54:59 +35.67s] SELECT count(*) FROM population JOIN age_total USING(code,year);
+[07:54:59 +35.70s] SELECT count(*) FROM population JOIN age_total USING(code,year) JOIN age_japanese USING(code,year);
+[07:54:59 +35.75s] SELECT count(*) FROM population JOIN age_total USING(code,year) JOIN age_japanese USING(code,year) JOIN age_foreign USING(code,year);
+[07:54:59 +35.80s] SELECT count(*) FROM population JOIN age_total USING(code,year) JOIN age_japanese USING(code,year) JOIN age_foreign USING(code,year) JOIN geography USING(code,year);
+[07:55:00 +35.84s] CREATE VIEW merged AS SELECT p.*,a.young,a.working_age,a.senior,
+j.young+j.working_age+j.senior AS japanese_population,
+f.young+f.working_age+f.senior AS foreign_population,
+round(100.0*a.senior/p.population,2) AS senior_pct,
+g.area_km2,g.persons_per_household
+FROM population p JOIN age_total a USING(code,year)
+JOIN age_japanese j USING(code,year)
+JOIN age_foreign f USING(code,year)
+JOIN geography g USING(code,year);
+[07:55:01 +37.19s] Y  実行
+[07:55:01 +37.22s] 結合開始 キー code, year
+[07:55:01 +37.25s] SQL> SELECT count(*) FROM population JOIN age_total USING(code,year)
+[07:55:01 +37.31s] JOIN age_total 結果 62件 未一致累計 0件
+[07:55:01 +37.34s] SQL> SELECT count(*) FROM population JOIN age_total USING(code,year) JOIN age_japanese USING(code,year)
+[07:55:01 +37.39s] JOIN age_japanese 結果 62件 未一致累計 0件
+[07:55:01 +37.44s] SQL> SELECT count(*) FROM population JOIN age_total USING(code,year) JOIN age_japanese USING(code,year) JOIN age_foreign USING(code,year)
+[07:55:01 +37.48s] JOIN age_foreign 結果 62件 未一致累計 0件
+[07:55:01 +37.52s] SQL> SELECT count(*) FROM population JOIN age_total USING(code,year) JOIN age_japanese USING(code,year) JOIN age_foreign USING(code,year) JOIN geography USING(code,year)
+[07:55:01 +37.73s] JOIN geography 結果 62件 未一致累計 0件
+[07:55:01 +37.78s] SQL> 
+CREATE VIEW merged AS SELECT p.*,a.young,a.working_age,a.senior,
+j.young+j.working_age+j.senior AS japanese_population,
+f.young+f.working_age+f.senior AS foreign_population,
+round(100.0*a.senior/p.population,2) AS senior_pct,
+g.area_km2,g.persons_per_household
+FROM population p JOIN age_total a USING(code,year)
+JOIN age_japanese j USING(code,year)
+JOIN age_foreign f USING(code,year)
+JOIN geography g USING(code,year)
+[07:55:02 +37.98s] === 5/7 人口・結合結果の検算とCSV出力 ===
+[07:55:02 +38.02s] SELECT code,city,population,young+working_age+senior,japanese_population+foreign_population,male+female FROM merged ORDER BY code;
+[07:55:02 +38.06s] SELECT count(*),sum(population) FROM merged WHERE population=young+working_age+senior AND population=japanese_population+foreign_population AND population=male+female;
+[07:55:02 +38.11s] SELECT * FROM merged ORDER BY code;
+[07:55:03 +39.36s] Y  実行
+[07:55:03 +39.39s] SQL> SELECT code,city,population,young+working_age+senior,japanese_population+foreign_population,male+female FROM merged ORDER BY code
+[07:55:03 +39.44s] 検算 13101 千代田区 人口=69139 年齢計=69139 国籍区分計=69139 男女計=69139 OK
+[07:55:03 +39.48s] 検算 13102 中央区 人口=191015 年齢計=191015 国籍区分計=191015 男女計=191015 OK
+[07:55:03 +39.52s] 検算 13103 港区 人口=269877 年齢計=269877 国籍区分計=269877 男女計=269877 OK
+[07:55:03 +39.56s] 検算 13104 新宿区 人口=355125 年齢計=355125 国籍区分計=355125 男女計=355125 OK
+[07:55:03 +39.59s] 検算 13105 文京区 人口=236981 年齢計=236981 国籍区分計=236981 男女計=236981 OK
+[07:55:03 +39.62s] 検算 13106 台東区 人口=217512 年齢計=217512 国籍区分計=217512 男女計=217512 OK
+[07:55:03 +39.67s] 検算 13107 墨田区 人口=288833 年齢計=288833 国籍区分計=288833 男女計=288833 OK
+[07:55:03 +39.72s] 検算 13108 江東区 人口=543193 年齢計=543193 国籍区分計=543193 男女計=543193 OK
+[07:55:03 +39.75s] 検算 13109 品川区 人口=415644 年齢計=415644 国籍区分計=415644 男女計=415644 OK
+[07:55:03 +39.80s] 検算 13110 目黒区 人口=282607 年齢計=282607 国籍区分計=282607 男女計=282607 OK
+[07:55:03 +39.83s] 検算 13111 大田区 人口=745048 年齢計=745048 国籍区分計=745048 男女計=745048 OK
+[07:55:04 +39.86s] 検算 13112 世田谷区 人口=928666 年齢計=928666 国籍区分計=928666 男女計=928666 OK
+[07:55:04 +39.91s] 検算 13113 渋谷区 人口=230880 年齢計=230880 国籍区分計=230880 男女計=230880 OK
+[07:55:04 +39.95s] 検算 13114 中野区 人口=343794 年齢計=343794 国籍区分計=343794 男女計=343794 OK
+[07:55:04 +39.98s] 検算 13115 杉並区 人口=582636 年齢計=582636 国籍区分計=582636 男女計=582636 OK
+[07:55:04 +40.03s] 検算 13116 豊島区 人口=296129 年齢計=296129 国籍区分計=296129 男女計=296129 OK
+[07:55:04 +40.06s] 検算 13117 北区 人口=367432 年齢計=367432 国籍区分計=367432 男女計=367432 OK
+[07:55:04 +40.09s] 検算 13118 荒川区 人口=224784 年齢計=224784 国籍区分計=224784 男女計=224784 OK
+[07:55:04 +40.14s] 検算 13119 板橋区 人口=583528 年齢計=583528 国籍区分計=583528 男女計=583528 OK
+[07:55:04 +40.17s] 検算 13120 練馬区 人口=750559 年齢計=750559 国籍区分計=750559 男女計=750559 OK
+[07:55:04 +40.22s] 検算 13121 足立区 人口=703369 年齢計=703369 国籍区分計=703369 男女計=703369 OK
+[07:55:04 +40.27s] 検算 13122 葛飾区 人口=472558 年齢計=472558 国籍区分計=472558 男女計=472558 OK
+[07:55:04 +40.30s] 検算 13123 江戸川区 人口=697414 年齢計=697414 国籍区分計=697414 男女計=697414 OK
+[07:55:04 +40.34s] 検算 13201 八王子市 人口=558755 年齢計=558755 国籍区分計=558755 男女計=558755 OK
+[07:55:04 +40.39s] 検算 13202 立川市 人口=187440 年齢計=187440 国籍区分計=187440 男女計=187440 OK
+[07:55:04 +40.42s] 検算 13203 武蔵野市 人口=147958 年齢計=147958 国籍区分計=147958 男女計=147958 OK
+[07:55:04 +40.48s] 検算 13204 三鷹市 人口=191083 年齢計=191083 国籍区分計=191083 男女計=191083 OK
+[07:55:04 +40.53s] 検算 13205 青梅市 人口=128569 年齢計=128569 国籍区分計=128569 男女計=128569 OK
+[07:55:04 +40.58s] 検算 13206 府中市 人口=262162 年齢計=262162 国籍区分計=262162 男女計=262162 OK
+[07:55:04 +40.61s] 検算 13207 昭島市 人口=116049 年齢計=116049 国籍区分計=116049 男女計=116049 OK
+[07:55:04 +40.66s] 検算 13208 調布市 人口=241074 年齢計=241074 国籍区分計=241074 男女計=241074 OK
+[07:55:04 +40.69s] 検算 13209 町田市 人口=430428 年齢計=430428 国籍区分計=430428 男女計=430428 OK
+[07:55:04 +40.75s] 検算 13210 小金井市 人口=125970 年齢計=125970 国籍区分計=125970 男女計=125970 OK
+[07:55:04 +40.80s] 検算 13211 小平市 人口=197404 年齢計=197404 国籍区分計=197404 男女計=197404 OK
+[07:55:04 +40.84s] 検算 13212 日野市 人口=189194 年齢計=189194 国籍区分計=189194 男女計=189194 OK
+[07:55:05 +40.89s] 検算 13213 東村山市 人口=152136 年齢計=152136 国籍区分計=152136 男女計=152136 OK
+[07:55:05 +40.92s] 検算 13214 国分寺市 人口=130076 年齢計=130076 国籍区分計=130076 男女計=130076 OK
+[07:55:05 +40.98s] 検算 13215 国立市 人口=76460 年齢計=76460 国籍区分計=76460 男女計=76460 OK
+[07:55:05 +41.02s] 検算 13218 福生市 人口=56896 年齢計=56896 国籍区分計=56896 男女計=56896 OK
+[07:55:05 +41.06s] 検算 13219 狛江市 人口=82258 年齢計=82258 国籍区分計=82258 男女計=82258 OK
+[07:55:05 +41.09s] 検算 13220 東大和市 人口=84989 年齢計=84989 国籍区分計=84989 男女計=84989 OK
+[07:55:05 +41.14s] 検算 13221 清瀬市 人口=75682 年齢計=75682 国籍区分計=75682 男女計=75682 OK
+[07:55:05 +41.19s] 検算 13222 東久留米市 人口=116570 年齢計=116570 国籍区分計=116570 男女計=116570 OK
+[07:55:05 +41.23s] 検算 13223 武蔵村山市 人口=70564 年齢計=70564 国籍区分計=70564 男女計=70564 OK
+[07:55:05 +41.27s] 検算 13224 多摩市 人口=148248 年齢計=148248 国籍区分計=148248 男女計=148248 OK
+[07:55:05 +41.31s] 検算 13225 稲城市 人口=94461 年齢計=94461 国籍区分計=94461 男女計=94461 OK
+[07:55:05 +41.34s] 検算 13227 羽村市 人口=53955 年齢計=53955 国籍区分計=53955 男女計=53955 OK
+[07:55:05 +41.38s] 検算 13228 あきる野市 人口=78559 年齢計=78559 国籍区分計=78559 男女計=78559 OK
+[07:55:05 +41.42s] 検算 13229 西東京市 人口=207227 年齢計=207227 国籍区分計=207227 男女計=207227 OK
+[07:55:05 +41.45s] 検算 13303 瑞穂町 人口=31968 年齢計=31968 国籍区分計=31968 男女計=31968 OK
+[07:55:05 +41.50s] 検算 13305 日の出町 人口=15796 年齢計=15796 国籍区分計=15796 男女計=15796 OK
+[07:55:05 +41.55s] 検算 13307 檜原村 人口=1902 年齢計=1902 国籍区分計=1902 男女計=1902 OK
+[07:55:05 +41.58s] 検算 13308 奥多摩町 人口=4369 年齢計=4369 国籍区分計=4369 男女計=4369 OK
+[07:55:05 +41.61s] 検算 13361 大島町 人口=6589 年齢計=6589 国籍区分計=6589 男女計=6589 OK
+[07:55:05 +41.66s] 検算 13362 利島村 人口=303 年齢計=303 国籍区分計=303 男女計=303 OK
+[07:55:05 +41.69s] 検算 13363 新島村 人口=2336 年齢計=2336 国籍区分計=2336 男女計=2336 OK
+[07:55:05 +41.73s] 検算 13364 神津島村 人口=1710 年齢計=1710 国籍区分計=1710 男女計=1710 OK
+[07:55:05 +41.78s] 検算 13381 三宅村 人口=2133 年齢計=2133 国籍区分計=2133 男女計=2133 OK
+[07:55:05 +41.81s] 検算 13382 御蔵島村 人口=288 年齢計=288 国籍区分計=288 男女計=288 OK
+[07:55:05 +41.84s] 検算 13401 八丈町 人口=6652 年齢計=6652 国籍区分計=6652 男女計=6652 OK
+[07:55:06 +41.89s] 検算 13402 青ヶ島村 人口=155 年齢計=155 国籍区分計=155 男女計=155 OK
+[07:55:06 +41.92s] 検算 13421 小笠原村 人口=2461 年齢計=2461 国籍区分計=2461 男女計=2461 OK
+[07:55:06 +41.97s] SQL> SELECT count(*),sum(population) FROM merged WHERE population=young+working_age+senior AND population=japanese_population+foreign_population AND population=male+female
+[07:55:06 +42.02s] 検算一致 62/62件  一致分の人口計 14077552人  期待値 14077552人
+[07:55:06 +42.05s] SQL> SELECT * FROM merged ORDER BY code
+[07:55:06 +42.09s] CSV出力 10/62件
+[07:55:06 +42.12s] CSV出力 20/62件
+[07:55:06 +42.19s] CSV出力 30/62件
+[07:55:06 +42.22s] CSV出力 40/62件
+[07:55:06 +42.27s] CSV出力 50/62件
+[07:55:06 +42.31s] CSV出力 60/62件
+[07:55:06 +42.36s] CSV出力 62/62件
+[07:55:06 +42.50s] === 6/7 tokyo_merged.db に実テーブルと一意索引を作成 ===
+[07:55:06 +42.55s] ATTACH DATABASE 'D:\cit\db2026\Tokyo2026-aqr0rg1a\tokyo.db' AS src;
+[07:55:06 +42.59s] CREATE TABLE main.merged AS SELECT * FROM src.merged ORDER BY code;
+[07:55:06 +42.62s] CREATE UNIQUE INDEX merged_key ON merged(code,year);
+[07:55:08 +43.89s] Y  実行
+[07:55:08 +43.92s] SQL> ATTACH DATABASE 'D:\cit\db2026\Tokyo2026-aqr0rg1a\tokyo.db' AS src
+[07:55:08 +43.97s] SQL> CREATE TABLE main.merged AS SELECT * FROM src.merged ORDER BY code
+[07:55:08 +44.28s] SQL> CREATE UNIQUE INDEX merged_key ON merged(code,year)
+[07:55:08 +44.52s] === 7/7 両DBの定義・整合性・先頭5行・全行一致を確認し保存（結合後DBはmergedのみ） ===
+[07:55:08 +44.56s] SELECT sql FROM sqlite_master
+            WHERE sql IS NOT NULL AND name NOT GLOB 'sqlite_*'
+            ORDER BY CASE type WHEN 'table' THEN 1 WHEN 'view' THEN 2
+            WHEN 'index' THEN 3 ELSE 4 END, name;
+[07:55:08 +44.62s] PRAGMA integrity_check;
+[07:55:08 +44.66s] SELECT type,name FROM sqlite_master WHERE type IN ('table','view') ORDER BY type,name;
+[07:55:08 +44.70s] PRAGMA table_info(population);
+[07:55:08 +44.73s] SELECT count(*) FROM population;
+[07:55:08 +44.80s] SELECT * FROM population ORDER BY code LIMIT 5;
+[07:55:08 +44.83s] PRAGMA table_info(age_total);
+[07:55:09 +44.92s] SELECT count(*) FROM age_total;
+[07:55:09 +44.97s] SELECT * FROM age_total ORDER BY code LIMIT 5;
+[07:55:09 +45.00s] PRAGMA table_info(age_japanese);
+[07:55:09 +45.22s] SELECT count(*) FROM age_japanese;
+[07:55:09 +45.27s] SELECT * FROM age_japanese ORDER BY code LIMIT 5;
+[07:55:09 +45.31s] PRAGMA table_info(age_foreign);
+[07:55:09 +45.34s] SELECT count(*) FROM age_foreign;
+[07:55:09 +45.39s] SELECT * FROM age_foreign ORDER BY code LIMIT 5;
+[07:55:09 +45.42s] PRAGMA table_info(geography);
+[07:55:09 +45.47s] SELECT count(*) FROM geography;
+[07:55:09 +45.52s] SELECT * FROM geography ORDER BY code LIMIT 5;
+[07:55:09 +45.55s] PRAGMA table_info(merged);
+[07:55:09 +45.59s] SELECT count(*) FROM merged;
+[07:55:09 +45.62s] SELECT * FROM merged ORDER BY code LIMIT 5;
+[07:55:09 +45.67s] SELECT * FROM merged ORDER BY code;
+[07:55:10 +46.73s] Y  実行
+[07:55:10 +46.78s] SQL> 
+            SELECT sql FROM sqlite_master
+            WHERE sql IS NOT NULL AND name NOT GLOB 'sqlite_*'
+            ORDER BY CASE type WHEN 'table' THEN 1 WHEN 'view' THEN 2
+            WHEN 'index' THEN 3 ELSE 4 END, name
+[07:55:10 +46.84s] === D:\cit\db2026\Tokyo2026-aqr0rg1a\tokyo.db | .schema | 6 definitions ===
+[07:55:11 +46.91s] CREATE TABLE age_foreign(code TEXT,year INTEGER,city TEXT,young INTEGER,working_age INTEGER,senior INTEGER,PRIMARY KEY(code,year));
+[07:55:11 +46.94s] CREATE TABLE age_japanese(code TEXT,year INTEGER,city TEXT,young INTEGER,working_age INTEGER,senior INTEGER,PRIMARY KEY(code,year));
+[07:55:11 +46.98s] CREATE TABLE age_total(code TEXT,year INTEGER,city TEXT,young INTEGER,working_age INTEGER,senior INTEGER,PRIMARY KEY(code,year));
+[07:55:11 +47.02s] CREATE TABLE geography(code TEXT,year INTEGER,city TEXT,area_km2 REAL,persons_per_household REAL,PRIMARY KEY(code,year));
+[07:55:11 +47.06s] CREATE TABLE population(code TEXT,year INTEGER,city TEXT,households INTEGER,population INTEGER,male INTEGER,female INTEGER,density REAL,PRIMARY KEY(code,year));
+[07:55:11 +47.11s] CREATE VIEW merged AS SELECT p.*,a.young,a.working_age,a.senior,
+j.young+j.working_age+j.senior AS japanese_population,
+f.young+f.working_age+f.senior AS foreign_population,
+round(100.0*a.senior/p.population,2) AS senior_pct,
+g.area_km2,g.persons_per_household
+FROM population p JOIN age_total a USING(code,year)
+JOIN age_japanese j USING(code,year)
+JOIN age_foreign f USING(code,year)
+JOIN geography g USING(code,year);
+[07:55:11 +47.14s] Saved: D:\cit\db2026\Tokyo2026-aqr0rg1a\tokyo_schema.sql
+[07:55:11 +47.19s] SQL> PRAGMA integrity_check
+[07:55:11 +47.22s] === tokyo.db | 45056 bytes | integrity_check=ok ===
+[07:55:11 +47.25s] SQL> SELECT type,name FROM sqlite_master WHERE type IN ('table','view') ORDER BY type,name
+[07:55:11 +47.30s] SQL> PRAGMA table_info(age_foreign)
+[07:55:11 +47.34s] SQL> SELECT count(*) FROM age_foreign
+[07:55:11 +47.39s] table age_foreign | 62行 6列
+[07:55:11 +47.42s] code | year | city | young | working_age | senior
+[07:55:11 +47.45s] SQL> SELECT * FROM age_foreign ORDER BY code LIMIT 5
+[07:55:11 +47.50s] 13101 | 2026 | 千代田区 | 332 | 3788 | 224
+[07:55:11 +47.53s] 13102 | 2026 | 中央区 | 1477 | 11403 | 714
+[07:55:11 +47.59s] 13103 | 2026 | 港区 | 2924 | 19436 | 1541
+[07:55:11 +47.64s] 13104 | 2026 | 新宿区 | 2938 | 46326 | 2093
+[07:55:11 +47.69s] 13105 | 2026 | 文京区 | 1332 | 15143 | 619
+[07:55:11 +47.72s] SQL> PRAGMA table_info(age_japanese)
+[07:55:11 +47.78s] SQL> SELECT count(*) FROM age_japanese
+[07:55:11 +47.81s] table age_japanese | 62行 6列
+[07:55:12 +47.86s] code | year | city | young | working_age | senior
+[07:55:12 +47.91s] SQL> SELECT * FROM age_japanese ORDER BY code LIMIT 5
+[07:55:12 +47.95s] 13101 | 2026 | 千代田区 | 8604 | 44844 | 11347
+[07:55:12 +47.98s] 13102 | 2026 | 中央区 | 24615 | 126320 | 26486
+[07:55:12 +48.05s] 13103 | 2026 | 港区 | 33112 | 167477 | 45387
+[07:55:12 +48.08s] 13104 | 2026 | 新宿区 | 26371 | 212879 | 64518
+[07:55:12 +48.12s] 13105 | 2026 | 文京区 | 28083 | 148469 | 43335
+[07:55:12 +48.16s] SQL> PRAGMA table_info(age_total)
+[07:55:12 +48.20s] SQL> SELECT count(*) FROM age_total
+[07:55:12 +48.25s] table age_total | 62行 6列
+[07:55:12 +48.30s] code | year | city | young | working_age | senior
+[07:55:12 +48.33s] SQL> SELECT * FROM age_total ORDER BY code LIMIT 5
+[07:55:12 +48.38s] 13101 | 2026 | 千代田区 | 8936 | 48632 | 11571
+[07:55:12 +48.41s] 13102 | 2026 | 中央区 | 26092 | 137723 | 27200
+[07:55:12 +48.45s] 13103 | 2026 | 港区 | 36036 | 186913 | 46928
+[07:55:12 +48.48s] 13104 | 2026 | 新宿区 | 29309 | 259205 | 66611
+[07:55:12 +48.53s] 13105 | 2026 | 文京区 | 29415 | 163612 | 43954
+[07:55:12 +48.58s] SQL> PRAGMA table_info(geography)
+[07:55:12 +48.61s] SQL> SELECT count(*) FROM geography
+[07:55:12 +48.66s] table geography | 62行 5列
+[07:55:12 +48.70s] code | year | city | area_km2 | persons_per_household
+[07:55:12 +48.73s] SQL> SELECT * FROM geography ORDER BY code LIMIT 5
+[07:55:12 +48.77s] 13101 | 2026 | 千代田区 | 11.66 | 1.74
+[07:55:12 +48.81s] 13102 | 2026 | 中央区 | 10.21 | 1.76
+[07:55:13 +48.86s] 13103 | 2026 | 港区 | 20.36 | 1.74
+[07:55:13 +48.91s] 13104 | 2026 | 新宿区 | 18.22 | 1.52
+[07:55:13 +48.94s] 13105 | 2026 | 文京区 | 11.29 | 1.79
+[07:55:13 +48.97s] SQL> PRAGMA table_info(population)
+[07:55:13 +49.02s] SQL> SELECT count(*) FROM population
+[07:55:13 +49.05s] table population | 62行 8列
+[07:55:13 +49.09s] code | year | city | households | population | male | female | density
+[07:55:13 +49.14s] SQL> SELECT * FROM population ORDER BY code LIMIT 5
+[07:55:13 +49.19s] 13101 | 2026 | 千代田区 | 39737 | 69139 | 34548 | 34591 | 5930.0
+[07:55:13 +49.22s] 13102 | 2026 | 中央区 | 108424 | 191015 | 91326 | 99689 | 18709.0
+[07:55:13 +49.27s] 13103 | 2026 | 港区 | 155262 | 269877 | 127056 | 142821 | 13255.0
+[07:55:13 +49.28s] 13104 | 2026 | 新宿区 | 234374 | 355125 | 178409 | 176716 | 19491.0
+[07:55:13 +49.33s] 13105 | 2026 | 文京区 | 132456 | 236981 | 112768 | 124213 | 20990.0
+[07:55:13 +49.38s] SQL> PRAGMA table_info(merged)
+[07:55:13 +49.42s] SQL> SELECT count(*) FROM merged
+[07:55:13 +49.47s] view merged | 62行 16列
+[07:55:13 +49.52s] code | year | city | households | population | male | female | density | young | working_age | senior | japanese_population | foreign_population | senior_pct | area_km2 | persons_per_household
+[07:55:13 +49.55s] SQL> SELECT * FROM merged ORDER BY code LIMIT 5
+[07:55:13 +49.59s] 13101 | 2026 | 千代田区 | 39737 | 69139 | 34548 | 34591 | 5930.0 | 8936 | 48632 | 11571 | 64795 | 4344 | 16.74 | 11.66 | 1.74
+[07:55:13 +49.64s] 13102 | 2026 | 中央区 | 108424 | 191015 | 91326 | 99689 | 18709.0 | 26092 | 137723 | 27200 | 177421 | 13594 | 14.24 | 10.21 | 1.76
+[07:55:14 +49.86s] 13103 | 2026 | 港区 | 155262 | 269877 | 127056 | 142821 | 13255.0 | 36036 | 186913 | 46928 | 245976 | 23901 | 17.39 | 20.36 | 1.74
+[07:55:14 +49.91s] 13104 | 2026 | 新宿区 | 234374 | 355125 | 178409 | 176716 | 19491.0 | 29309 | 259205 | 66611 | 303768 | 51357 | 18.76 | 18.22 | 1.52
+[07:55:14 +49.95s] 13105 | 2026 | 文京区 | 132456 | 236981 | 112768 | 124213 | 20990.0 | 29415 | 163612 | 43954 | 219887 | 17094 | 18.55 | 11.29 | 1.79
+[07:55:14 +49.98s] SQL> SELECT * FROM merged ORDER BY code
+[07:55:14 +50.03s] SQL> 
+            SELECT sql FROM sqlite_master
+            WHERE sql IS NOT NULL AND name NOT GLOB 'sqlite_*'
+            ORDER BY CASE type WHEN 'table' THEN 1 WHEN 'view' THEN 2
+            WHEN 'index' THEN 3 ELSE 4 END, name
+[07:55:14 +50.16s] === D:\cit\db2026\Tokyo2026-aqr0rg1a\tokyo_merged.db | .schema | 2 definitions ===
+[07:55:14 +50.20s] CREATE TABLE merged(
+  code TEXT,
+  year INT,
+  city TEXT,
+  households INT,
+  population INT,
+  male INT,
+  female INT,
+  density REAL,
+  young INT,
+  working_age INT,
+  senior INT,
+  japanese_population,
+  foreign_population,
+  senior_pct,
+  area_km2 REAL,
+  persons_per_household REAL
+);
+[07:55:14 +50.25s] CREATE UNIQUE INDEX merged_key ON merged(code,year);
+[07:55:14 +50.28s] Saved: D:\cit\db2026\Tokyo2026-aqr0rg1a\tokyo_merged_schema.sql
+[07:55:14 +50.33s] SQL> PRAGMA integrity_check
+[07:55:14 +50.38s] === tokyo_merged.db | 20480 bytes | integrity_check=ok ===
+[07:55:14 +50.42s] SQL> SELECT type,name FROM sqlite_master WHERE type IN ('table','view') ORDER BY type,name
+[07:55:14 +50.47s] SQL> PRAGMA table_info(merged)
+[07:55:14 +50.52s] SQL> SELECT count(*) FROM merged
+[07:55:14 +50.55s] table merged | 62行 16列
+[07:55:14 +50.59s] code | year | city | households | population | male | female | density | young | working_age | senior | japanese_population | foreign_population | senior_pct | area_km2 | persons_per_household
+[07:55:14 +50.66s] SQL> SELECT * FROM merged ORDER BY code LIMIT 5
+[07:55:14 +50.69s] 13101 | 2026 | 千代田区 | 39737 | 69139 | 34548 | 34591 | 5930.0 | 8936 | 48632 | 11571 | 64795 | 4344 | 16.74 | 11.66 | 1.74
+[07:55:14 +50.73s] 13102 | 2026 | 中央区 | 108424 | 191015 | 91326 | 99689 | 18709.0 | 26092 | 137723 | 27200 | 177421 | 13594 | 14.24 | 10.21 | 1.76
+[07:55:14 +50.77s] 13103 | 2026 | 港区 | 155262 | 269877 | 127056 | 142821 | 13255.0 | 36036 | 186913 | 46928 | 245976 | 23901 | 17.39 | 20.36 | 1.74
+[07:55:14 +50.83s] 13104 | 2026 | 新宿区 | 234374 | 355125 | 178409 | 176716 | 19491.0 | 29309 | 259205 | 66611 | 303768 | 51357 | 18.76 | 18.22 | 1.52
+[07:55:15 +50.86s] 13105 | 2026 | 文京区 | 132456 | 236981 | 112768 | 124213 | 20990.0 | 29415 | 163612 | 43954 | 219887 | 17094 | 18.55 | 11.29 | 1.79
+[07:55:15 +50.92s] SQL> SELECT * FROM merged ORDER BY code
+[07:55:15 +50.95s] 元DBの結合ビューと結合後DBの実テーブルが全行一致
+[07:55:15 +51.05s] 保存完了 tokyo.db 45056 bytes
+[07:55:15 +51.08s] 保存完了 tokyo_merged.db 20480 bytes
+[07:55:15 +51.14s] 保存完了 25-DB-Info.txt 5472 bytes
+[07:55:15 +51.19s] 保存完了 tokyo_merged.csv 6399 bytes
+[07:55:15 +51.22s] 保存完了 sources.txt 600 bytes
+[07:55:15 +51.27s] 正常終了 62件  ログ D:\cit\db2026\Tokyo2026-aqr0rg1a\progress.log
+-- 実行SQL一覧  合計 364件
+
+-- 2/7 tokyo.db に5テーブルを作成 | tokyo.db
+-- [0001]
+BEGIN;
+-- [0002]
+CREATE TABLE population(code TEXT,year INTEGER,city TEXT,households INTEGER,population INTEGER,male INTEGER,female INTEGER,density REAL,PRIMARY KEY(code,year));
+-- [0003]
+CREATE TABLE age_total(code TEXT,year INTEGER,city TEXT,young INTEGER,working_age INTEGER,senior INTEGER,PRIMARY KEY(code,year));
+-- [0004]
+CREATE TABLE age_japanese(code TEXT,year INTEGER,city TEXT,young INTEGER,working_age INTEGER,senior INTEGER,PRIMARY KEY(code,year));
+-- [0005]
+CREATE TABLE age_foreign(code TEXT,year INTEGER,city TEXT,young INTEGER,working_age INTEGER,senior INTEGER,PRIMARY KEY(code,year));
+-- [0006]
+CREATE TABLE geography(code TEXT,year INTEGER,city TEXT,area_km2 REAL,persons_per_household REAL,PRIMARY KEY(code,year));
+-- [0007]
+COMMIT;
+
+-- 3/7 各表62件を登録・件数確認（? の値は実行ログに表示） | tokyo.db
+-- [0008]
+BEGIN;
+-- [0009]
+INSERT INTO population VALUES ('13101',2026,'千代田区',39737.0,69139.0,34548.0,34591.0,5930.0);
+-- [0010]
+INSERT INTO population VALUES ('13102',2026,'中央区',108424.0,191015.0,91326.0,99689.0,18709.0);
+-- [0011]
+INSERT INTO population VALUES ('13103',2026,'港区',155262.0,269877.0,127056.0,142821.0,13255.0);
+-- [0012]
+INSERT INTO population VALUES ('13104',2026,'新宿区',234374.0,355125.0,178409.0,176716.0,19491.0);
+-- [0013]
+INSERT INTO population VALUES ('13105',2026,'文京区',132456.0,236981.0,112768.0,124213.0,20990.0);
+-- [0014]
+INSERT INTO population VALUES ('13106',2026,'台東区',138606.0,217512.0,110430.0,107082.0,21515.0);
+-- [0015]
+INSERT INTO population VALUES ('13107',2026,'墨田区',171985.0,288833.0,142049.0,146784.0,20976.0);
+-- [0016]
+INSERT INTO population VALUES ('13108',2026,'江東区',297147.0,543193.0,266318.0,276875.0,12635.0);
+-- [0017]
+INSERT INTO population VALUES ('13109',2026,'品川区',240687.0,415644.0,203897.0,211747.0,18190.0);
+-- [0018]
+INSERT INTO population VALUES ('13110',2026,'目黒区',162902.0,282607.0,133398.0,149209.0,19264.0);
+-- [0019]
+INSERT INTO population VALUES ('13111',2026,'大田区',424146.0,745048.0,370248.0,374800.0,12044.0);
+-- [0020]
+INSERT INTO population VALUES ('13112',2026,'世田谷区',508002.0,928666.0,439436.0,489230.0,15998.0);
+-- [0021]
+INSERT INTO population VALUES ('13113',2026,'渋谷区',143708.0,230880.0,110615.0,120265.0,15280.0);
+-- [0022]
+INSERT INTO population VALUES ('13114',2026,'中野区',220969.0,343794.0,174085.0,169709.0,22052.0);
+-- [0023]
+INSERT INTO population VALUES ('13115',2026,'杉並区',339208.0,582636.0,280413.0,302223.0,17106.0);
+-- [0024]
+INSERT INTO population VALUES ('13116',2026,'豊島区',189882.0,296129.0,148214.0,147915.0,22762.0);
+-- [0025]
+INSERT INTO population VALUES ('13117',2026,'北区',216145.0,367432.0,182604.0,184828.0,17828.0);
+-- [0026]
+INSERT INTO population VALUES ('13118',2026,'荒川区',128146.0,224784.0,111626.0,113158.0,22124.0);
+-- [0027]
+INSERT INTO population VALUES ('13119',2026,'板橋区',340146.0,583528.0,285119.0,298409.0,18111.0);
+-- [0028]
+INSERT INTO population VALUES ('13120',2026,'練馬区',400678.0,750559.0,362652.0,387907.0,15611.0);
+-- [0029]
+INSERT INTO population VALUES ('13121',2026,'足立区',386004.0,703369.0,351463.0,351906.0,13209.0);
+-- [0030]
+INSERT INTO population VALUES ('13122',2026,'葛飾区',256910.0,472558.0,235322.0,237236.0,13579.0);
+-- [0031]
+INSERT INTO population VALUES ('13123',2026,'江戸川区',365465.0,697414.0,350255.0,347159.0,13976.0);
+-- [0032]
+INSERT INTO population VALUES ('13201',2026,'八王子市',288292.0,558755.0,278890.0,279865.0,2998.0);
+-- [0033]
+INSERT INTO population VALUES ('13202',2026,'立川市',98970.0,187440.0,92741.0,94699.0,7695.0);
+-- [0034]
+INSERT INTO population VALUES ('13203',2026,'武蔵野市',79598.0,147958.0,70812.0,77146.0,13475.0);
+-- [0035]
+INSERT INTO population VALUES ('13204',2026,'三鷹市',98541.0,191083.0,92873.0,98210.0,11637.0);
+-- [0036]
+INSERT INTO population VALUES ('13205',2026,'青梅市',66686.0,128569.0,64688.0,63881.0,1244.0);
+-- [0037]
+INSERT INTO population VALUES ('13206',2026,'府中市',133195.0,262162.0,130950.0,131212.0,8908.0);
+-- [0038]
+INSERT INTO population VALUES ('13207',2026,'昭島市',58698.0,116049.0,57705.0,58344.0,6693.0);
+-- [0039]
+INSERT INTO population VALUES ('13208',2026,'調布市',126527.0,241074.0,117083.0,123991.0,11171.0);
+-- [0040]
+INSERT INTO population VALUES ('13209',2026,'町田市',210593.0,430428.0,210063.0,220365.0,6016.0);
+-- [0041]
+INSERT INTO population VALUES ('13210',2026,'小金井市',64177.0,125970.0,62002.0,63968.0,11148.0);
+-- [0042]
+INSERT INTO population VALUES ('13211',2026,'小平市',98139.0,197404.0,96539.0,100865.0,9625.0);
+-- [0043]
+INSERT INTO population VALUES ('13212',2026,'日野市',95611.0,189194.0,94526.0,94668.0,6867.0);
+-- [0044]
+INSERT INTO population VALUES ('13213',2026,'東村山市',76992.0,152136.0,73987.0,78149.0,8876.0);
+-- [0045]
+INSERT INTO population VALUES ('13214',2026,'国分寺市',65376.0,130076.0,63812.0,66264.0,11350.0);
+-- [0046]
+INSERT INTO population VALUES ('13215',2026,'国立市',40356.0,76460.0,37156.0,39304.0,9382.0);
+-- [0047]
+INSERT INTO population VALUES ('13218',2026,'福生市',31802.0,56896.0,28695.0,28201.0,5600.0);
+-- [0048]
+INSERT INTO population VALUES ('13219',2026,'狛江市',43622.0,82258.0,39790.0,42468.0,12873.0);
+-- [0049]
+INSERT INTO population VALUES ('13220',2026,'東大和市',41516.0,84989.0,41575.0,43414.0,6333.0);
+-- [0050]
+INSERT INTO population VALUES ('13221',2026,'清瀬市',38150.0,75682.0,36456.0,39226.0,7398.0);
+-- [0051]
+INSERT INTO population VALUES ('13222',2026,'東久留米市',57520.0,116570.0,56433.0,60137.0,9050.0);
+-- [0052]
+INSERT INTO population VALUES ('13223',2026,'武蔵村山市',33566.0,70564.0,35082.0,35482.0,4606.0);
+-- [0053]
+INSERT INTO population VALUES ('13224',2026,'多摩市',76745.0,148248.0,72468.0,75780.0,7056.0);
+-- [0054]
+INSERT INTO population VALUES ('13225',2026,'稲城市',43900.0,94461.0,47101.0,47360.0,5257.0);
+-- [0055]
+INSERT INTO population VALUES ('13227',2026,'羽村市',26982.0,53955.0,27313.0,26642.0,5450.0);
+-- [0056]
+INSERT INTO population VALUES ('13228',2026,'あきる野市',37624.0,78559.0,39058.0,39501.0,1069.0);
+-- [0057]
+INSERT INTO population VALUES ('13229',2026,'西東京市',104176.0,207227.0,100543.0,106684.0,13157.0);
+-- [0058]
+INSERT INTO population VALUES ('13303',2026,'瑞穂町',15710.0,31968.0,16256.0,15712.0,1897.0);
+-- [0059]
+INSERT INTO population VALUES ('13305',2026,'日の出町',7515.0,15796.0,7766.0,8030.0,563.0);
+-- [0060]
+INSERT INTO population VALUES ('13307',2026,'檜原村',1096.0,1902.0,952.0,950.0,18.0);
+-- [0061]
+INSERT INTO population VALUES ('13308',2026,'奥多摩町',2447.0,4369.0,2174.0,2195.0,19.0);
+-- [0062]
+INSERT INTO population VALUES ('13361',2026,'大島町',4169.0,6589.0,3446.0,3143.0,73.0);
+-- [0063]
+INSERT INTO population VALUES ('13362',2026,'利島村',184.0,303.0,158.0,145.0,75.0);
+-- [0064]
+INSERT INTO population VALUES ('13363',2026,'新島村',1320.0,2336.0,1146.0,1190.0,85.0);
+-- [0065]
+INSERT INTO population VALUES ('13364',2026,'神津島村',915.0,1710.0,878.0,832.0,92.0);
+-- [0066]
+INSERT INTO population VALUES ('13381',2026,'三宅村',1421.0,2133.0,1194.0,939.0,39.0);
+-- [0067]
+INSERT INTO population VALUES ('13382',2026,'御蔵島村',167.0,288.0,156.0,132.0,14.0);
+-- [0068]
+INSERT INTO population VALUES ('13401',2026,'八丈町',4062.0,6652.0,3334.0,3318.0,92.0);
+-- [0069]
+INSERT INTO population VALUES ('13402',2026,'青ヶ島村',111.0,155.0,93.0,62.0,26.0);
+-- [0070]
+INSERT INTO population VALUES ('13421',2026,'小笠原村',1485.0,2461.0,1390.0,1071.0,22.0);
+-- [0071]
+SELECT count(*) FROM population;
+-- [0072]
+INSERT INTO age_total VALUES ('13101',2026,'千代田区',8936.0,48632.0,11571.0);
+-- [0073]
+INSERT INTO age_total VALUES ('13102',2026,'中央区',26092.0,137723.0,27200.0);
+-- [0074]
+INSERT INTO age_total VALUES ('13103',2026,'港区',36036.0,186913.0,46928.0);
+-- [0075]
+INSERT INTO age_total VALUES ('13104',2026,'新宿区',29309.0,259205.0,66611.0);
+-- [0076]
+INSERT INTO age_total VALUES ('13105',2026,'文京区',29415.0,163612.0,43954.0);
+-- [0077]
+INSERT INTO age_total VALUES ('13106',2026,'台東区',17512.0,155744.0,44256.0);
+-- [0078]
+INSERT INTO age_total VALUES ('13107',2026,'墨田区',27087.0,202728.0,59018.0);
+-- [0079]
+INSERT INTO age_total VALUES ('13108',2026,'江東区',63403.0,367196.0,112594.0);
+-- [0080]
+INSERT INTO age_total VALUES ('13109',2026,'品川区',46624.0,288487.0,80533.0);
+-- [0081]
+INSERT INTO age_total VALUES ('13110',2026,'目黒区',29960.0,197091.0,55556.0);
+-- [0082]
+INSERT INTO age_total VALUES ('13111',2026,'大田区',73325.0,507505.0,164218.0);
+-- [0083]
+INSERT INTO age_total VALUES ('13112',2026,'世田谷区',102079.0,634278.0,192309.0);
+-- [0084]
+INSERT INTO age_total VALUES ('13113',2026,'渋谷区',23162.0,164397.0,43321.0);
+-- [0085]
+INSERT INTO age_total VALUES ('13114',2026,'中野区',29751.0,247307.0,66736.0);
+-- [0086]
+INSERT INTO age_total VALUES ('13115',2026,'杉並区',58926.0,401985.0,121725.0);
+-- [0087]
+INSERT INTO age_total VALUES ('13116',2026,'豊島区',25738.0,214410.0,55981.0);
+-- [0088]
+INSERT INTO age_total VALUES ('13117',2026,'北区',37140.0,246750.0,83542.0);
+-- [0089]
+INSERT INTO age_total VALUES ('13118',2026,'荒川区',23081.0,153155.0,48548.0);
+-- [0090]
+INSERT INTO age_total VALUES ('13119',2026,'板橋区',56864.0,395155.0,131509.0);
+-- [0091]
+INSERT INTO age_total VALUES ('13120',2026,'練馬区',83589.0,501992.0,164978.0);
+-- [0092]
+INSERT INTO age_total VALUES ('13121',2026,'足立区',70427.0,464677.0,168265.0);
+-- [0093]
+INSERT INTO age_total VALUES ('13122',2026,'葛飾区',49708.0,309518.0,113332.0);
+-- [0094]
+INSERT INTO age_total VALUES ('13123',2026,'江戸川区',78009.0,472361.0,147044.0);
+-- [0095]
+INSERT INTO age_total VALUES ('13201',2026,'八王子市',55729.0,345985.0,157041.0);
+-- [0096]
+INSERT INTO age_total VALUES ('13202',2026,'立川市',20793.0,120160.0,46487.0);
+-- [0097]
+INSERT INTO age_total VALUES ('13203',2026,'武蔵野市',16825.0,97122.0,34011.0);
+-- [0098]
+INSERT INTO age_total VALUES ('13204',2026,'三鷹市',22647.0,125763.0,42673.0);
+-- [0099]
+INSERT INTO age_total VALUES ('13205',2026,'青梅市',11522.0,75019.0,42028.0);
+-- [0100]
+INSERT INTO age_total VALUES ('13206',2026,'府中市',30424.0,172118.0,59620.0);
+-- [0101]
+INSERT INTO age_total VALUES ('13207',2026,'昭島市',13575.0,71913.0,30561.0);
+-- [0102]
+INSERT INTO age_total VALUES ('13208',2026,'調布市',27948.0,160206.0,52920.0);
+-- [0103]
+INSERT INTO age_total VALUES ('13209',2026,'町田市',47995.0,264497.0,117936.0);
+-- [0104]
+INSERT INTO age_total VALUES ('13210',2026,'小金井市',15650.0,82771.0,27549.0);
+-- [0105]
+INSERT INTO age_total VALUES ('13211',2026,'小平市',24408.0,125498.0,47498.0);
+-- [0106]
+INSERT INTO age_total VALUES ('13212',2026,'日野市',21928.0,120516.0,46750.0);
+-- [0107]
+INSERT INTO age_total VALUES ('13213',2026,'東村山市',16686.0,94048.0,41402.0);
+-- [0108]
+INSERT INTO age_total VALUES ('13214',2026,'国分寺市',16133.0,84888.0,29055.0);
+-- [0109]
+INSERT INTO age_total VALUES ('13215',2026,'国立市',8122.0,49327.0,19011.0);
+-- [0110]
+INSERT INTO age_total VALUES ('13218',2026,'福生市',5318.0,35909.0,15669.0);
+-- [0111]
+INSERT INTO age_total VALUES ('13219',2026,'狛江市',9416.0,52895.0,19947.0);
+-- [0112]
+INSERT INTO age_total VALUES ('13220',2026,'東大和市',9745.0,51582.0,23662.0);
+-- [0113]
+INSERT INTO age_total VALUES ('13221',2026,'清瀬市',8462.0,46296.0,20924.0);
+-- [0114]
+INSERT INTO age_total VALUES ('13222',2026,'東久留米市',13464.0,69335.0,33771.0);
+-- [0115]
+INSERT INTO age_total VALUES ('13223',2026,'武蔵村山市',8132.0,43322.0,19110.0);
+-- [0116]
+INSERT INTO age_total VALUES ('13224',2026,'多摩市',14856.0,89788.0,43604.0);
+-- [0117]
+INSERT INTO age_total VALUES ('13225',2026,'稲城市',12562.0,60833.0,21066.0);
+-- [0118]
+INSERT INTO age_total VALUES ('13227',2026,'羽村市',5685.0,33622.0,14648.0);
+-- [0119]
+INSERT INTO age_total VALUES ('13228',2026,'あきる野市',8407.0,45930.0,24222.0);
+-- [0120]
+INSERT INTO age_total VALUES ('13229',2026,'西東京市',23886.0,132201.0,51140.0);
+-- [0121]
+INSERT INTO age_total VALUES ('13303',2026,'瑞穂町',3163.0,19146.0,9659.0);
+-- [0122]
+INSERT INTO age_total VALUES ('13305',2026,'日の出町',1801.0,8196.0,5799.0);
+-- [0123]
+INSERT INTO age_total VALUES ('13307',2026,'檜原村',126.0,750.0,1026.0);
+-- [0124]
+INSERT INTO age_total VALUES ('13308',2026,'奥多摩町',283.0,1740.0,2346.0);
+-- [0125]
+INSERT INTO age_total VALUES ('13361',2026,'大島町',578.0,3466.0,2545.0);
+-- [0126]
+INSERT INTO age_total VALUES ('13362',2026,'利島村',33.0,199.0,71.0);
+-- [0127]
+INSERT INTO age_total VALUES ('13363',2026,'新島村',221.0,1169.0,946.0);
+-- [0128]
+INSERT INTO age_total VALUES ('13364',2026,'神津島村',227.0,884.0,599.0);
+-- [0129]
+INSERT INTO age_total VALUES ('13381',2026,'三宅村',199.0,1087.0,847.0);
+-- [0130]
+INSERT INTO age_total VALUES ('13382',2026,'御蔵島村',44.0,185.0,59.0);
+-- [0131]
+INSERT INTO age_total VALUES ('13401',2026,'八丈町',707.0,3294.0,2651.0);
+-- [0132]
+INSERT INTO age_total VALUES ('13402',2026,'青ヶ島村',15.0,104.0,36.0);
+-- [0133]
+INSERT INTO age_total VALUES ('13421',2026,'小笠原村',337.0,1703.0,421.0);
+-- [0134]
+SELECT count(*) FROM age_total;
+-- [0135]
+INSERT INTO age_japanese VALUES ('13101',2026,'千代田区',8604.0,44844.0,11347.0);
+-- [0136]
+INSERT INTO age_japanese VALUES ('13102',2026,'中央区',24615.0,126320.0,26486.0);
+-- [0137]
+INSERT INTO age_japanese VALUES ('13103',2026,'港区',33112.0,167477.0,45387.0);
+-- [0138]
+INSERT INTO age_japanese VALUES ('13104',2026,'新宿区',26371.0,212879.0,64518.0);
+-- [0139]
+INSERT INTO age_japanese VALUES ('13105',2026,'文京区',28083.0,148469.0,43335.0);
+-- [0140]
+INSERT INTO age_japanese VALUES ('13106',2026,'台東区',16448.0,136510.0,43208.0);
+-- [0141]
+INSERT INTO age_japanese VALUES ('13107',2026,'墨田区',25986.0,186809.0,58232.0);
+-- [0142]
+INSERT INTO age_japanese VALUES ('13108',2026,'江東区',58383.0,332958.0,110465.0);
+-- [0143]
+INSERT INTO age_japanese VALUES ('13109',2026,'品川区',45304.0,272869.0,79483.0);
+-- [0144]
+INSERT INTO age_japanese VALUES ('13110',2026,'目黒区',29128.0,186401.0,54818.0);
+-- [0145]
+INSERT INTO age_japanese VALUES ('13111',2026,'大田区',70495.0,477605.0,162432.0);
+-- [0146]
+INSERT INTO age_japanese VALUES ('13112',2026,'世田谷区',100159.0,607053.0,190682.0);
+-- [0147]
+INSERT INTO age_japanese VALUES ('13113',2026,'渋谷区',22301.0,152741.0,42558.0);
+-- [0148]
+INSERT INTO age_japanese VALUES ('13114',2026,'中野区',28442.0,222238.0,65969.0);
+-- [0149]
+INSERT INTO age_japanese VALUES ('13115',2026,'杉並区',57619.0,378979.0,120763.0);
+-- [0150]
+INSERT INTO age_japanese VALUES ('13116',2026,'豊島区',23981.0,178609.0,54955.0);
+-- [0151]
+INSERT INTO age_japanese VALUES ('13117',2026,'北区',34177.0,215597.0,82362.0);
+-- [0152]
+INSERT INTO age_japanese VALUES ('13118',2026,'荒川区',21260.0,131112.0,46836.0);
+-- [0153]
+INSERT INTO age_japanese VALUES ('13119',2026,'板橋区',53794.0,358660.0,129914.0);
+-- [0154]
+INSERT INTO age_japanese VALUES ('13120',2026,'練馬区',81362.0,475954.0,163581.0);
+-- [0155]
+INSERT INTO age_japanese VALUES ('13121',2026,'足立区',65334.0,424716.0,165029.0);
+-- [0156]
+INSERT INTO age_japanese VALUES ('13122',2026,'葛飾区',46124.0,282069.0,111824.0);
+-- [0157]
+INSERT INTO age_japanese VALUES ('13123',2026,'江戸川区',71009.0,428510.0,145124.0);
+-- [0158]
+INSERT INTO age_japanese VALUES ('13201',2026,'八王子市',54430.0,329458.0,156155.0);
+-- [0159]
+INSERT INTO age_japanese VALUES ('13202',2026,'立川市',20316.0,114514.0,46019.0);
+-- [0160]
+INSERT INTO age_japanese VALUES ('13203',2026,'武蔵野市',16470.0,93365.0,33796.0);
+-- [0161]
+INSERT INTO age_japanese VALUES ('13204',2026,'三鷹市',22293.0,121212.0,42359.0);
+-- [0162]
+INSERT INTO age_japanese VALUES ('13205',2026,'青梅市',11272.0,72038.0,41799.0);
+-- [0163]
+INSERT INTO age_japanese VALUES ('13206',2026,'府中市',29886.0,166107.0,59247.0);
+-- [0164]
+INSERT INTO age_japanese VALUES ('13207',2026,'昭島市',13268.0,68607.0,30240.0);
+-- [0165]
+INSERT INTO age_japanese VALUES ('13208',2026,'調布市',27576.0,154844.0,52437.0);
+-- [0166]
+INSERT INTO age_japanese VALUES ('13209',2026,'町田市',46832.0,255295.0,117355.0);
+-- [0167]
+INSERT INTO age_japanese VALUES ('13210',2026,'小金井市',15261.0,79159.0,27415.0);
+-- [0168]
+INSERT INTO age_japanese VALUES ('13211',2026,'小平市',23912.0,119440.0,47175.0);
+-- [0169]
+INSERT INTO age_japanese VALUES ('13212',2026,'日野市',21609.0,116530.0,46538.0);
+-- [0170]
+INSERT INTO age_japanese VALUES ('13213',2026,'東村山市',16244.0,90050.0,41179.0);
+-- [0171]
+INSERT INTO age_japanese VALUES ('13214',2026,'国分寺市',15801.0,81776.0,28896.0);
+-- [0172]
+INSERT INTO age_japanese VALUES ('13215',2026,'国立市',7942.0,47457.0,18878.0);
+-- [0173]
+INSERT INTO age_japanese VALUES ('13218',2026,'福生市',4888.0,31496.0,15412.0);
+-- [0174]
+INSERT INTO age_japanese VALUES ('13219',2026,'狛江市',9299.0,51173.0,19864.0);
+-- [0175]
+INSERT INTO age_japanese VALUES ('13220',2026,'東大和市',9642.0,50303.0,23493.0);
+-- [0176]
+INSERT INTO age_japanese VALUES ('13221',2026,'清瀬市',8307.0,44654.0,20787.0);
+-- [0177]
+INSERT INTO age_japanese VALUES ('13222',2026,'東久留米市',13101.0,66634.0,33570.0);
+-- [0178]
+INSERT INTO age_japanese VALUES ('13223',2026,'武蔵村山市',7933.0,41343.0,18954.0);
+-- [0179]
+INSERT INTO age_japanese VALUES ('13224',2026,'多摩市',14592.0,86260.0,43362.0);
+-- [0180]
+INSERT INTO age_japanese VALUES ('13225',2026,'稲城市',12327.0,58977.0,20934.0);
+-- [0181]
+INSERT INTO age_japanese VALUES ('13227',2026,'羽村市',5516.0,31697.0,14497.0);
+-- [0182]
+INSERT INTO age_japanese VALUES ('13228',2026,'あきる野市',8306.0,44486.0,24110.0);
+-- [0183]
+INSERT INTO age_japanese VALUES ('13229',2026,'西東京市',23240.0,125958.0,50772.0);
+-- [0184]
+INSERT INTO age_japanese VALUES ('13303',2026,'瑞穂町',3078.0,18063.0,9585.0);
+-- [0185]
+INSERT INTO age_japanese VALUES ('13305',2026,'日の出町',1788.0,8043.0,5790.0);
+-- [0186]
+INSERT INTO age_japanese VALUES ('13307',2026,'檜原村',124.0,740.0,1023.0);
+-- [0187]
+INSERT INTO age_japanese VALUES ('13308',2026,'奥多摩町',280.0,1659.0,2342.0);
+-- [0188]
+INSERT INTO age_japanese VALUES ('13361',2026,'大島町',576.0,3323.0,2540.0);
+-- [0189]
+INSERT INTO age_japanese VALUES ('13362',2026,'利島村',33.0,189.0,70.0);
+-- [0190]
+INSERT INTO age_japanese VALUES ('13363',2026,'新島村',221.0,1152.0,943.0);
+-- [0191]
+INSERT INTO age_japanese VALUES ('13364',2026,'神津島村',227.0,871.0,599.0);
+-- [0192]
+INSERT INTO age_japanese VALUES ('13381',2026,'三宅村',199.0,1046.0,844.0);
+-- [0193]
+INSERT INTO age_japanese VALUES ('13382',2026,'御蔵島村',44.0,181.0,59.0);
+-- [0194]
+INSERT INTO age_japanese VALUES ('13401',2026,'八丈町',705.0,3200.0,2626.0);
+-- [0195]
+INSERT INTO age_japanese VALUES ('13402',2026,'青ヶ島村',15.0,104.0,36.0);
+-- [0196]
+INSERT INTO age_japanese VALUES ('13421',2026,'小笠原村',337.0,1664.0,415.0);
+-- [0197]
+SELECT count(*) FROM age_japanese;
+-- [0198]
+INSERT INTO age_foreign VALUES ('13101',2026,'千代田区',332.0,3788.0,224.0);
+-- [0199]
+INSERT INTO age_foreign VALUES ('13102',2026,'中央区',1477.0,11403.0,714.0);
+-- [0200]
+INSERT INTO age_foreign VALUES ('13103',2026,'港区',2924.0,19436.0,1541.0);
+-- [0201]
+INSERT INTO age_foreign VALUES ('13104',2026,'新宿区',2938.0,46326.0,2093.0);
+-- [0202]
+INSERT INTO age_foreign VALUES ('13105',2026,'文京区',1332.0,15143.0,619.0);
+-- [0203]
+INSERT INTO age_foreign VALUES ('13106',2026,'台東区',1064.0,19234.0,1048.0);
+-- [0204]
+INSERT INTO age_foreign VALUES ('13107',2026,'墨田区',1101.0,15919.0,786.0);
+-- [0205]
+INSERT INTO age_foreign VALUES ('13108',2026,'江東区',5020.0,34238.0,2129.0);
+-- [0206]
+INSERT INTO age_foreign VALUES ('13109',2026,'品川区',1320.0,15618.0,1050.0);
+-- [0207]
+INSERT INTO age_foreign VALUES ('13110',2026,'目黒区',832.0,10690.0,738.0);
+-- [0208]
+INSERT INTO age_foreign VALUES ('13111',2026,'大田区',2830.0,29900.0,1786.0);
+-- [0209]
+INSERT INTO age_foreign VALUES ('13112',2026,'世田谷区',1920.0,27225.0,1627.0);
+-- [0210]
+INSERT INTO age_foreign VALUES ('13113',2026,'渋谷区',861.0,11656.0,763.0);
+-- [0211]
+INSERT INTO age_foreign VALUES ('13114',2026,'中野区',1309.0,25069.0,767.0);
+-- [0212]
+INSERT INTO age_foreign VALUES ('13115',2026,'杉並区',1307.0,23006.0,962.0);
+-- [0213]
+INSERT INTO age_foreign VALUES ('13116',2026,'豊島区',1757.0,35801.0,1026.0);
+-- [0214]
+INSERT INTO age_foreign VALUES ('13117',2026,'北区',2963.0,31153.0,1180.0);
+-- [0215]
+INSERT INTO age_foreign VALUES ('13118',2026,'荒川区',1821.0,22043.0,1712.0);
+-- [0216]
+INSERT INTO age_foreign VALUES ('13119',2026,'板橋区',3070.0,36495.0,1595.0);
+-- [0217]
+INSERT INTO age_foreign VALUES ('13120',2026,'練馬区',2227.0,26038.0,1397.0);
+-- [0218]
+INSERT INTO age_foreign VALUES ('13121',2026,'足立区',5093.0,39961.0,3236.0);
+-- [0219]
+INSERT INTO age_foreign VALUES ('13122',2026,'葛飾区',3584.0,27449.0,1508.0);
+-- [0220]
+INSERT INTO age_foreign VALUES ('13123',2026,'江戸川区',7000.0,43851.0,1920.0);
+-- [0221]
+INSERT INTO age_foreign VALUES ('13201',2026,'八王子市',1299.0,16527.0,886.0);
+-- [0222]
+INSERT INTO age_foreign VALUES ('13202',2026,'立川市',477.0,5646.0,468.0);
+-- [0223]
+INSERT INTO age_foreign VALUES ('13203',2026,'武蔵野市',355.0,3757.0,215.0);
+-- [0224]
+INSERT INTO age_foreign VALUES ('13204',2026,'三鷹市',354.0,4551.0,314.0);
+-- [0225]
+INSERT INTO age_foreign VALUES ('13205',2026,'青梅市',250.0,2981.0,229.0);
+-- [0226]
+INSERT INTO age_foreign VALUES ('13206',2026,'府中市',538.0,6011.0,373.0);
+-- [0227]
+INSERT INTO age_foreign VALUES ('13207',2026,'昭島市',307.0,3306.0,321.0);
+-- [0228]
+INSERT INTO age_foreign VALUES ('13208',2026,'調布市',372.0,5362.0,483.0);
+-- [0229]
+INSERT INTO age_foreign VALUES ('13209',2026,'町田市',1163.0,9202.0,581.0);
+-- [0230]
+INSERT INTO age_foreign VALUES ('13210',2026,'小金井市',389.0,3612.0,134.0);
+-- [0231]
+INSERT INTO age_foreign VALUES ('13211',2026,'小平市',496.0,6058.0,323.0);
+-- [0232]
+INSERT INTO age_foreign VALUES ('13212',2026,'日野市',319.0,3986.0,212.0);
+-- [0233]
+INSERT INTO age_foreign VALUES ('13213',2026,'東村山市',442.0,3998.0,223.0);
+-- [0234]
+INSERT INTO age_foreign VALUES ('13214',2026,'国分寺市',332.0,3112.0,159.0);
+-- [0235]
+INSERT INTO age_foreign VALUES ('13215',2026,'国立市',180.0,1870.0,133.0);
+-- [0236]
+INSERT INTO age_foreign VALUES ('13218',2026,'福生市',430.0,4413.0,257.0);
+-- [0237]
+INSERT INTO age_foreign VALUES ('13219',2026,'狛江市',117.0,1722.0,83.0);
+-- [0238]
+INSERT INTO age_foreign VALUES ('13220',2026,'東大和市',103.0,1279.0,169.0);
+-- [0239]
+INSERT INTO age_foreign VALUES ('13221',2026,'清瀬市',155.0,1642.0,137.0);
+-- [0240]
+INSERT INTO age_foreign VALUES ('13222',2026,'東久留米市',363.0,2701.0,201.0);
+-- [0241]
+INSERT INTO age_foreign VALUES ('13223',2026,'武蔵村山市',199.0,1979.0,156.0);
+-- [0242]
+INSERT INTO age_foreign VALUES ('13224',2026,'多摩市',264.0,3528.0,242.0);
+-- [0243]
+INSERT INTO age_foreign VALUES ('13225',2026,'稲城市',235.0,1856.0,132.0);
+-- [0244]
+INSERT INTO age_foreign VALUES ('13227',2026,'羽村市',169.0,1925.0,151.0);
+-- [0245]
+INSERT INTO age_foreign VALUES ('13228',2026,'あきる野市',101.0,1444.0,112.0);
+-- [0246]
+INSERT INTO age_foreign VALUES ('13229',2026,'西東京市',646.0,6243.0,368.0);
+-- [0247]
+INSERT INTO age_foreign VALUES ('13303',2026,'瑞穂町',85.0,1083.0,74.0);
+-- [0248]
+INSERT INTO age_foreign VALUES ('13305',2026,'日の出町',13.0,153.0,9.0);
+-- [0249]
+INSERT INTO age_foreign VALUES ('13307',2026,'檜原村',2.0,10.0,3.0);
+-- [0250]
+INSERT INTO age_foreign VALUES ('13308',2026,'奥多摩町',3.0,81.0,4.0);
+-- [0251]
+INSERT INTO age_foreign VALUES ('13361',2026,'大島町',2.0,143.0,5.0);
+-- [0252]
+INSERT INTO age_foreign VALUES ('13362',2026,'利島村',0,10.0,1.0);
+-- [0253]
+INSERT INTO age_foreign VALUES ('13363',2026,'新島村',0,17.0,3.0);
+-- [0254]
+INSERT INTO age_foreign VALUES ('13364',2026,'神津島村',0,13.0,0);
+-- [0255]
+INSERT INTO age_foreign VALUES ('13381',2026,'三宅村',0,41.0,3.0);
+-- [0256]
+INSERT INTO age_foreign VALUES ('13382',2026,'御蔵島村',0,4.0,0);
+-- [0257]
+INSERT INTO age_foreign VALUES ('13401',2026,'八丈町',2.0,94.0,25.0);
+-- [0258]
+INSERT INTO age_foreign VALUES ('13402',2026,'青ヶ島村',0,0,0);
+-- [0259]
+INSERT INTO age_foreign VALUES ('13421',2026,'小笠原村',0,39.0,6.0);
+-- [0260]
+SELECT count(*) FROM age_foreign;
+-- [0261]
+INSERT INTO geography VALUES ('13101',2026,'千代田区',11.66,1.74);
+-- [0262]
+INSERT INTO geography VALUES ('13102',2026,'中央区',10.21,1.76);
+-- [0263]
+INSERT INTO geography VALUES ('13103',2026,'港区',20.36,1.74);
+-- [0264]
+INSERT INTO geography VALUES ('13104',2026,'新宿区',18.22,1.52);
+-- [0265]
+INSERT INTO geography VALUES ('13105',2026,'文京区',11.29,1.79);
+-- [0266]
+INSERT INTO geography VALUES ('13106',2026,'台東区',10.11,1.57);
+-- [0267]
+INSERT INTO geography VALUES ('13107',2026,'墨田区',13.77,1.68);
+-- [0268]
+INSERT INTO geography VALUES ('13108',2026,'江東区',42.99,1.83);
+-- [0269]
+INSERT INTO geography VALUES ('13109',2026,'品川区',22.85,1.73);
+-- [0270]
+INSERT INTO geography VALUES ('13110',2026,'目黒区',14.67,1.73);
+-- [0271]
+INSERT INTO geography VALUES ('13111',2026,'大田区',61.86,1.76);
+-- [0272]
+INSERT INTO geography VALUES ('13112',2026,'世田谷区',58.05,1.83);
+-- [0273]
+INSERT INTO geography VALUES ('13113',2026,'渋谷区',15.11,1.61);
+-- [0274]
+INSERT INTO geography VALUES ('13114',2026,'中野区',15.59,1.56);
+-- [0275]
+INSERT INTO geography VALUES ('13115',2026,'杉並区',34.06,1.72);
+-- [0276]
+INSERT INTO geography VALUES ('13116',2026,'豊島区',13.01,1.56);
+-- [0277]
+INSERT INTO geography VALUES ('13117',2026,'北区',20.61,1.7);
+-- [0278]
+INSERT INTO geography VALUES ('13118',2026,'荒川区',10.16,1.75);
+-- [0279]
+INSERT INTO geography VALUES ('13119',2026,'板橋区',32.22,1.72);
+-- [0280]
+INSERT INTO geography VALUES ('13120',2026,'練馬区',48.08,1.87);
+-- [0281]
+INSERT INTO geography VALUES ('13121',2026,'足立区',53.25,1.82);
+-- [0282]
+INSERT INTO geography VALUES ('13122',2026,'葛飾区',34.8,1.84);
+-- [0283]
+INSERT INTO geography VALUES ('13123',2026,'江戸川区',49.9,1.91);
+-- [0284]
+INSERT INTO geography VALUES ('13201',2026,'八王子市',186.38,1.94);
+-- [0285]
+INSERT INTO geography VALUES ('13202',2026,'立川市',24.36,1.89);
+-- [0286]
+INSERT INTO geography VALUES ('13203',2026,'武蔵野市',10.98,1.86);
+-- [0287]
+INSERT INTO geography VALUES ('13204',2026,'三鷹市',16.42,1.94);
+-- [0288]
+INSERT INTO geography VALUES ('13205',2026,'青梅市',103.31,1.93);
+-- [0289]
+INSERT INTO geography VALUES ('13206',2026,'府中市',29.43,1.97);
+-- [0290]
+INSERT INTO geography VALUES ('13207',2026,'昭島市',17.34,1.98);
+-- [0291]
+INSERT INTO geography VALUES ('13208',2026,'調布市',21.58,1.91);
+-- [0292]
+INSERT INTO geography VALUES ('13209',2026,'町田市',71.55,2.04);
+-- [0293]
+INSERT INTO geography VALUES ('13210',2026,'小金井市',11.3,1.96);
+-- [0294]
+INSERT INTO geography VALUES ('13211',2026,'小平市',20.51,2.01);
+-- [0295]
+INSERT INTO geography VALUES ('13212',2026,'日野市',27.55,1.98);
+-- [0296]
+INSERT INTO geography VALUES ('13213',2026,'東村山市',17.14,1.98);
+-- [0297]
+INSERT INTO geography VALUES ('13214',2026,'国分寺市',11.46,1.99);
+-- [0298]
+INSERT INTO geography VALUES ('13215',2026,'国立市',8.15,1.89);
+-- [0299]
+INSERT INTO geography VALUES ('13218',2026,'福生市',10.16,1.79);
+-- [0300]
+INSERT INTO geography VALUES ('13219',2026,'狛江市',6.39,1.89);
+-- [0301]
+INSERT INTO geography VALUES ('13220',2026,'東大和市',13.42,2.05);
+-- [0302]
+INSERT INTO geography VALUES ('13221',2026,'清瀬市',10.23,1.98);
+-- [0303]
+INSERT INTO geography VALUES ('13222',2026,'東久留米市',12.88,2.03);
+-- [0304]
+INSERT INTO geography VALUES ('13223',2026,'武蔵村山市',15.32,2.1);
+-- [0305]
+INSERT INTO geography VALUES ('13224',2026,'多摩市',21.01,1.93);
+-- [0306]
+INSERT INTO geography VALUES ('13225',2026,'稲城市',17.97,2.15);
+-- [0307]
+INSERT INTO geography VALUES ('13227',2026,'羽村市',9.9,2.0);
+-- [0308]
+INSERT INTO geography VALUES ('13228',2026,'あきる野市',73.47,2.09);
+-- [0309]
+INSERT INTO geography VALUES ('13229',2026,'西東京市',15.75,1.99);
+-- [0310]
+INSERT INTO geography VALUES ('13303',2026,'瑞穂町',16.85,2.03);
+-- [0311]
+INSERT INTO geography VALUES ('13305',2026,'日の出町',28.07,2.1);
+-- [0312]
+INSERT INTO geography VALUES ('13307',2026,'檜原村',105.41,1.74);
+-- [0313]
+INSERT INTO geography VALUES ('13308',2026,'奥多摩町',225.53,1.79);
+-- [0314]
+INSERT INTO geography VALUES ('13361',2026,'大島町',90.76,1.58);
+-- [0315]
+INSERT INTO geography VALUES ('13362',2026,'利島村',4.04,1.65);
+-- [0316]
+INSERT INTO geography VALUES ('13363',2026,'新島村',27.54,1.77);
+-- [0317]
+INSERT INTO geography VALUES ('13364',2026,'神津島村',18.58,1.87);
+-- [0318]
+INSERT INTO geography VALUES ('13381',2026,'三宅村',55.26,1.5);
+-- [0319]
+INSERT INTO geography VALUES ('13382',2026,'御蔵島村',20.39,1.72);
+-- [0320]
+INSERT INTO geography VALUES ('13401',2026,'八丈町',72.24,1.64);
+-- [0321]
+INSERT INTO geography VALUES ('13402',2026,'青ヶ島村',5.95,1.4);
+-- [0322]
+INSERT INTO geography VALUES ('13421',2026,'小笠原村',113.04,1.66);
+-- [0323]
+SELECT count(*) FROM geography;
+-- [0324]
+COMMIT;
+
+-- 4/7 地域コード・年でJOINし、mergedビューを作成 | tokyo.db
+-- [0325]
+SELECT count(*) FROM population JOIN age_total USING(code,year);
+-- [0326]
+SELECT count(*) FROM population JOIN age_total USING(code,year) JOIN age_japanese USING(code,year);
+-- [0327]
+SELECT count(*) FROM population JOIN age_total USING(code,year) JOIN age_japanese USING(code,year) JOIN age_foreign USING(code,year);
+-- [0328]
+SELECT count(*) FROM population JOIN age_total USING(code,year) JOIN age_japanese USING(code,year) JOIN age_foreign USING(code,year) JOIN geography USING(code,year);
+-- [0329]
+CREATE VIEW merged AS SELECT p.*,a.young,a.working_age,a.senior,
+j.young+j.working_age+j.senior AS japanese_population,
+f.young+f.working_age+f.senior AS foreign_population,
+round(100.0*a.senior/p.population,2) AS senior_pct,
+g.area_km2,g.persons_per_household
+FROM population p JOIN age_total a USING(code,year)
+JOIN age_japanese j USING(code,year)
+JOIN age_foreign f USING(code,year)
+JOIN geography g USING(code,year);
+
+-- 5/7 人口・結合結果の検算とCSV出力 | tokyo.db
+-- [0330]
+SELECT code,city,population,young+working_age+senior,japanese_population+foreign_population,male+female FROM merged ORDER BY code;
+-- [0331]
+SELECT count(*),sum(population) FROM merged WHERE population=young+working_age+senior AND population=japanese_population+foreign_population AND population=male+female;
+-- [0332]
+SELECT * FROM merged ORDER BY code;
+
+-- 6/7 tokyo_merged.db に実テーブルと一意索引を作成 | tokyo_merged.db
+-- [0333]
+ATTACH DATABASE 'D:\cit\db2026\Tokyo2026-aqr0rg1a\tokyo.db' AS src;
+-- [0334]
+CREATE TABLE main.merged AS SELECT * FROM src.merged ORDER BY code;
+-- [0335]
+CREATE UNIQUE INDEX merged_key ON merged(code,year);
+
+-- 7/7 両DBの定義・整合性・先頭5行・全行一致を確認し保存（結合後DBはmergedのみ） | tokyo.db
+-- [0336]
+SELECT sql FROM sqlite_master
+            WHERE sql IS NOT NULL AND name NOT GLOB 'sqlite_*'
+            ORDER BY CASE type WHEN 'table' THEN 1 WHEN 'view' THEN 2
+            WHEN 'index' THEN 3 ELSE 4 END, name;
+-- [0337]
+PRAGMA integrity_check;
+-- [0338]
+SELECT type,name FROM sqlite_master WHERE type IN ('table','view') ORDER BY type,name;
+-- [0339]
+PRAGMA table_info(age_foreign);
+-- [0340]
+SELECT count(*) FROM age_foreign;
+-- [0341]
+SELECT * FROM age_foreign ORDER BY code LIMIT 5;
+-- [0342]
+PRAGMA table_info(age_japanese);
+-- [0343]
+SELECT count(*) FROM age_japanese;
+-- [0344]
+SELECT * FROM age_japanese ORDER BY code LIMIT 5;
+-- [0345]
+PRAGMA table_info(age_total);
+-- [0346]
+SELECT count(*) FROM age_total;
+-- [0347]
+SELECT * FROM age_total ORDER BY code LIMIT 5;
+-- [0348]
+PRAGMA table_info(geography);
+-- [0349]
+SELECT count(*) FROM geography;
+-- [0350]
+SELECT * FROM geography ORDER BY code LIMIT 5;
+-- [0351]
+PRAGMA table_info(population);
+-- [0352]
+SELECT count(*) FROM population;
+-- [0353]
+SELECT * FROM population ORDER BY code LIMIT 5;
+-- [0354]
+PRAGMA table_info(merged);
+-- [0355]
+SELECT count(*) FROM merged;
+-- [0356]
+SELECT * FROM merged ORDER BY code LIMIT 5;
+-- [0357]
+SELECT * FROM merged ORDER BY code;
+
+-- 7/7 両DBの定義・整合性・先頭5行・全行一致を確認し保存（結合後DBはmergedのみ） | tokyo_merged.db
+-- [0358]
+SELECT sql FROM sqlite_master
+            WHERE sql IS NOT NULL AND name NOT GLOB 'sqlite_*'
+            ORDER BY CASE type WHEN 'table' THEN 1 WHEN 'view' THEN 2
+            WHEN 'index' THEN 3 ELSE 4 END, name;
+-- [0359]
+PRAGMA integrity_check;
+-- [0360]
+SELECT type,name FROM sqlite_master WHERE type IN ('table','view') ORDER BY type,name;
+-- [0361]
+PRAGMA table_info(merged);
+-- [0362]
+SELECT count(*) FROM merged;
+-- [0363]
+SELECT * FROM merged ORDER BY code LIMIT 5;
+-- [0364]
+SELECT * FROM merged ORDER BY code;
+-- BEGIN; 2件 / CREATE 8件 / COMMIT; 2件 / INSERT 310件 / SELECT 32件 / ATTACH 1件 / PRAGMA 9件
+-- JOINを含む実行SQL一覧  5文
+
+-- [0325] tokyo.db | 結合件数の確認 | JOIN句 1個
+SELECT count(*) FROM population
+JOIN age_total USING(code,year);
+
+-- [0326] tokyo.db | 結合件数の確認 | JOIN句 2個
+SELECT count(*) FROM population
+JOIN age_total USING(code,year)
+JOIN age_japanese USING(code,year);
+
+-- [0327] tokyo.db | 結合件数の確認 | JOIN句 3個
+SELECT count(*) FROM population
+JOIN age_total USING(code,year)
+JOIN age_japanese USING(code,year)
+JOIN age_foreign USING(code,year);
+
+-- [0328] tokyo.db | 結合件数の確認 | JOIN句 4個
+SELECT count(*) FROM population
+JOIN age_total USING(code,year)
+JOIN age_japanese USING(code,year)
+JOIN age_foreign USING(code,year)
+JOIN geography USING(code,year);
+
+-- [0329] tokyo.db | ビュー定義 | JOIN句 4個
+CREATE VIEW merged AS SELECT p.*,a.young,a.working_age,a.senior,
+j.young+j.working_age+j.senior AS japanese_population,
+f.young+f.working_age+f.senior AS foreign_population,
+round(100.0*a.senior/p.population,2) AS senior_pct,
+g.area_km2,g.persons_per_household
+FROM population p
+JOIN age_total a USING(code,year)
+JOIN age_japanese j USING(code,year)
+JOIN age_foreign f USING(code,year)
+JOIN geography g USING(code,year);
+=== SQL 10 | tokyo_merged.db | examples only (not executed) ===
+-- 01 人口上位10自治体で都人口の何％を占めるか
+SELECT city, population,
+       ROUND(100.0 * SUM(population) OVER (ORDER BY population DESC, code)
+             / SUM(population) OVER (), 2) AS cumulative_pct
+FROM merged ORDER BY population DESC, code LIMIT 10;
+
+-- 02 人口順位より人口密度順位が大きく上がる自治体はどこか
+WITH r AS (
+  SELECT city, density, RANK() OVER (ORDER BY population DESC) AS pop_rank,
+         RANK() OVER (ORDER BY density DESC) AS density_rank
+  FROM merged
+)
+SELECT *, pop_rank - density_rank AS rank_gain
+FROM r ORDER BY rank_gain DESC, city LIMIT 5;
+
+-- 03 23区と区外で年少人口と高齢者の割合はどう違うか
+SELECT CASE WHEN code BETWEEN '13101' AND '13123' THEN '23区'
+            ELSE '区外' END AS region,
+       SUM(population) AS people,
+       ROUND(100.0*SUM(young)/SUM(population),2) AS young_pct,
+       ROUND(100.0*SUM(senior)/SUM(population),2) AS senior_pct
+FROM merged GROUP BY region;
+
+-- 04 高齢化率の自治体単純平均と都全体の率はどれだけ違うか
+SELECT ROUND(AVG(100.0*senior/population),2) AS municipal_mean_pct,
+       ROUND(100.0*SUM(senior)/SUM(population),2) AS tokyo_pct
+FROM merged;
+
+-- 05 年少人口100人当たりの高齢者が最も少ない自治体はどこか
+SELECT city, young, senior, ROUND(100.0*senior/young,1) AS seniors_per_100
+FROM merged WHERE young>0 ORDER BY 1.0*senior/young, code LIMIT 5;
+
+-- 06 外国人人口の割合が都全体より何ポイント高いか
+WITH t AS (SELECT 100.0*SUM(foreign_population)/SUM(population) AS pct FROM merged)
+SELECT city, foreign_population,
+       ROUND(100.0*foreign_population/population,2) AS foreign_pct,
+       ROUND(100.0*foreign_population/population-t.pct,2) AS gap_pt
+FROM merged CROSS JOIN t ORDER BY gap_pt DESC, code LIMIT 5;
+
+-- 07 23区で1世帯当たり人員が最も少ない区と多い区はどこか
+WITH w AS (SELECT city, persons_per_household AS size FROM merged
+           WHERE code BETWEEN '13101' AND '13123')
+SELECT * FROM w WHERE size IN ((SELECT MIN(size) FROM w),(SELECT MAX(size) FROM w))
+ORDER BY size, city;
+
+-- 08 人口が近いのに人口密度が大きく違う自治体の組はどこか
+-- 大きい方の人口が小さい方の1.05倍以内の組を自己結合で抽出
+SELECT a.city AS city_a, b.city AS city_b, a.population, b.population AS pop_b,
+       ROUND(MAX(a.density,b.density)/MIN(a.density,b.density),2) AS density_ratio
+FROM merged a JOIN merged b ON a.code<b.code AND a.year=b.year
+WHERE MAX(a.population,b.population)<=1.05*MIN(a.population,b.population)
+  AND MIN(a.density,b.density)>0
+ORDER BY density_ratio DESC, a.code, b.code LIMIT 5;
+
+-- 09 人口密度が低い順に4群に分けると高齢化率はどう変わるか
+WITH q AS (SELECT *, NTILE(4) OVER (ORDER BY density,code) AS grp FROM merged)
+SELECT grp, COUNT(*) AS cities, MIN(density) AS min_density, MAX(density) AS max_density,
+       ROUND(100.0*SUM(senior)/SUM(population),2) AS senior_pct
+FROM q GROUP BY grp ORDER BY grp;
+
+-- 10 新宿区に年齢構成が近い自治体はどこか
+-- 年齢3区分の構成比の差の絶対値を合計（ポイント）
+WITH p AS (SELECT code, city, 100.0*young/population AS y,
+           100.0*working_age/population AS w, 100.0*senior/population AS s FROM merged)
+SELECT a.city, ROUND(ABS(a.y-b.y)+ABS(a.w-b.w)+ABS(a.s-b.s),3) AS distance_pt
+FROM p a JOIN p b ON b.code='13104' AND a.code<>b.code
+ORDER BY distance_pt, a.code LIMIT 5;
+

@@ -1,0 +1,529 @@
+﻿[07:24:03 +0.00s] 開始 東京都 2026年1月1日 5表  保存先 D:\cit\db2026\Tokyo2026-fcccbff3
+[07:24:03 +0.08s] Python 3.11.9 SQLite 3.45.1
+[07:24:03 +0.16s] 取得 [1/5] population https://www.toukei.metro.tokyo.lg.jp/juukiy/2026/jy26qv0100.csv
+[07:24:03 +0.22s] 接続 試行 1/3
+[07:24:04 +0.75s] HTTP 200 予定 7257 bytes
+[07:24:04 +0.83s] population 受信 2048/7257 bytes
+[07:24:04 +0.92s] population 受信 4096/7257 bytes
+[07:24:04 +1.00s] population 受信 6144/7257 bytes
+[07:24:04 +1.08s] population 受信 7257/7257 bytes
+[07:24:04 +1.22s] population.csv 保存済み  列数 14  SQLiteテーブル作成済み
+[07:24:04 +1.31s] 採用列 地域コード | 地域 | 令和8年1月1日現在／世帯数(世帯) | 令和8年1月1日現在／人口／総数(人) | 令和8年1月1日現在／人口／男(人) | 令和8年1月1日現在／人口／女(人) | 人口密度1km2につき（令和8年）(人/km2)
+[07:24:04 +1.34s] 登録 population 01/62 CSV行4 13101 千代田区 households=39737 population=69139 male=34548 female=34591 density=5930
+[07:24:04 +1.41s] 登録 population 02/62 CSV行5 13102 中央区 households=108424 population=191015 male=91326 female=99689 density=18709
+[07:24:05 +1.45s] 登録 population 03/62 CSV行6 13103 港区 households=155262 population=269877 male=127056 female=142821 density=13255
+[07:24:05 +1.48s] 登録 population 04/62 CSV行7 13104 新宿区 households=234374 population=355125 male=178409 female=176716 density=19491
+[07:24:05 +1.53s] 登録 population 05/62 CSV行8 13105 文京区 households=132456 population=236981 male=112768 female=124213 density=20990
+[07:24:05 +1.56s] 登録 population 06/62 CSV行9 13106 台東区 households=138606 population=217512 male=110430 female=107082 density=21515
+[07:24:05 +1.62s] 登録 population 07/62 CSV行10 13107 墨田区 households=171985 population=288833 male=142049 female=146784 density=20976
+[07:24:05 +1.67s] 登録 population 08/62 CSV行11 13108 江東区 households=297147 population=543193 male=266318 female=276875 density=12635
+[07:24:05 +1.72s] 登録 population 09/62 CSV行12 13109 品川区 households=240687 population=415644 male=203897 female=211747 density=18190
+[07:24:05 +1.75s] 登録 population 10/62 CSV行13 13110 目黒区 households=162902 population=282607 male=133398 female=149209 density=19264
+[07:24:05 +1.80s] 登録 population 11/62 CSV行14 13111 大田区 households=424146 population=745048 male=370248 female=374800 density=12044
+[07:24:05 +1.84s] 登録 population 12/62 CSV行15 13112 世田谷区 households=508002 population=928666 male=439436 female=489230 density=15998
+[07:24:05 +1.89s] 登録 population 13/62 CSV行16 13113 渋谷区 households=143708 population=230880 male=110615 female=120265 density=15280
+[07:24:05 +1.94s] 登録 population 14/62 CSV行17 13114 中野区 households=220969 population=343794 male=174085 female=169709 density=22052
+[07:24:05 +1.98s] 登録 population 15/62 CSV行18 13115 杉並区 households=339208 population=582636 male=280413 female=302223 density=17106
+[07:24:05 +2.02s] 13116 自治体名の前後の空白を除去
+[07:24:05 +2.06s] 登録 population 16/62 CSV行19 13116 豊島区 households=189882 population=296129 male=148214 female=147915 density=22762
+[07:24:05 +2.09s] 登録 population 17/62 CSV行20 13117 北区 households=216145 population=367432 male=182604 female=184828 density=17828
+[07:24:05 +2.16s] 登録 population 18/62 CSV行21 13118 荒川区 households=128146 population=224784 male=111626 female=113158 density=22124
+[07:24:05 +2.20s] 登録 population 19/62 CSV行22 13119 板橋区 households=340146 population=583528 male=285119 female=298409 density=18111
+[07:24:05 +2.25s] 登録 population 20/62 CSV行23 13120 練馬区 households=400678 population=750559 male=362652 female=387907 density=15611
+[07:24:05 +2.28s] 登録 population 21/62 CSV行24 13121 足立区 households=386004 population=703369 male=351463 female=351906 density=13209
+[07:24:05 +2.33s] 登録 population 22/62 CSV行25 13122 葛飾区 households=256910 population=472558 male=235322 female=237236 density=13579
+[07:24:05 +2.38s] 登録 population 23/62 CSV行26 13123 江戸川区 households=365465 population=697414 male=350255 female=347159 density=13976
+[07:24:05 +2.42s] 登録 population 24/62 CSV行28 13201 八王子市 households=288292 population=558755 male=278890 female=279865 density=2998
+[07:24:06 +2.47s] 登録 population 25/62 CSV行29 13202 立川市 households=98970 population=187440 male=92741 female=94699 density=7695
+[07:24:06 +2.52s] 登録 population 26/62 CSV行30 13203 武蔵野市 households=79598 population=147958 male=70812 female=77146 density=13475
+[07:24:06 +2.55s] 登録 population 27/62 CSV行31 13204 三鷹市 households=98541 population=191083 male=92873 female=98210 density=11637
+[07:24:06 +2.59s] 登録 population 28/62 CSV行32 13205 青梅市 households=66686 population=128569 male=64688 female=63881 density=1244
+[07:24:06 +2.64s] 登録 population 29/62 CSV行33 13206 府中市 households=133195 population=262162 male=130950 female=131212 density=8908
+[07:24:06 +2.69s] 登録 population 30/62 CSV行34 13207 昭島市 households=58698 population=116049 male=57705 female=58344 density=6693
+[07:24:06 +2.95s] 登録 population 31/62 CSV行35 13208 調布市 households=126527 population=241074 male=117083 female=123991 density=11171
+[07:24:06 +2.98s] 登録 population 32/62 CSV行36 13209 町田市 households=210593 population=430428 male=210063 female=220365 density=6016
+[07:24:06 +3.02s] 登録 population 33/62 CSV行37 13210 小金井市 households=64177 population=125970 male=62002 female=63968 density=11148
+[07:24:06 +3.06s] 登録 population 34/62 CSV行38 13211 小平市 households=98139 population=197404 male=96539 female=100865 density=9625
+[07:24:06 +3.09s] 登録 population 35/62 CSV行39 13212 日野市 households=95611 population=189194 male=94526 female=94668 density=6867
+[07:24:06 +3.14s] 登録 population 36/62 CSV行40 13213 東村山市 households=76992 population=152136 male=73987 female=78149 density=8876
+[07:24:06 +3.19s] 登録 population 37/62 CSV行41 13214 国分寺市 households=65376 population=130076 male=63812 female=66264 density=11350
+[07:24:06 +3.22s] 登録 population 38/62 CSV行42 13215 国立市 households=40356 population=76460 male=37156 female=39304 density=9382
+[07:24:06 +3.25s] 登録 population 39/62 CSV行43 13218 福生市 households=31802 population=56896 male=28695 female=28201 density=5600
+[07:24:06 +3.30s] 登録 population 40/62 CSV行44 13219 狛江市 households=43622 population=82258 male=39790 female=42468 density=12873
+[07:24:06 +3.33s] 登録 population 41/62 CSV行45 13220 東大和市 households=41516 population=84989 male=41575 female=43414 density=6333
+[07:24:06 +3.36s] 登録 population 42/62 CSV行46 13221 清瀬市 households=38150 population=75682 male=36456 female=39226 density=7398
+[07:24:06 +3.41s] 登録 population 43/62 CSV行47 13222 東久留米市 households=57520 population=116570 male=56433 female=60137 density=9050
+[07:24:07 +3.45s] 登録 population 44/62 CSV行48 13223 武蔵村山市 households=33566 population=70564 male=35082 female=35482 density=4606
+[07:24:07 +3.48s] 登録 population 45/62 CSV行49 13224 多摩市 households=76745 population=148248 male=72468 female=75780 density=7056
+[07:24:07 +3.53s] 登録 population 46/62 CSV行50 13225 稲城市 households=43900 population=94461 male=47101 female=47360 density=5257
+[07:24:07 +3.56s] 登録 population 47/62 CSV行51 13227 羽村市 households=26982 population=53955 male=27313 female=26642 density=5450
+[07:24:07 +3.61s] 登録 population 48/62 CSV行52 13228 あきる野市 households=37624 population=78559 male=39058 female=39501 density=1069
+[07:24:07 +3.64s] 登録 population 49/62 CSV行53 13229 西東京市 households=104176 population=207227 male=100543 female=106684 density=13157
+[07:24:07 +3.70s] 登録 population 50/62 CSV行56 13303 瑞穂町 households=15710 population=31968 male=16256 female=15712 density=1897
+[07:24:07 +3.73s] 登録 population 51/62 CSV行57 13305 日の出町 households=7515 population=15796 male=7766 female=8030 density=563
+[07:24:07 +3.77s] 登録 population 52/62 CSV行58 13307 檜原村 households=1096 population=1902 male=952 female=950 density=18
+[07:24:07 +3.81s] 登録 population 53/62 CSV行59 13308 奥多摩町 households=2447 population=4369 male=2174 female=2195 density=19
+[07:24:07 +3.84s] 登録 population 54/62 CSV行62 13361 大島町 households=4169 population=6589 male=3446 female=3143 density=73
+[07:24:07 +3.89s] 登録 population 55/62 CSV行63 13362 利島村 households=184 population=303 male=158 female=145 density=75
+[07:24:07 +3.92s] 登録 population 56/62 CSV行64 13363 新島村 households=1320 population=2336 male=1146 female=1190 density=85
+[07:24:07 +3.97s] 登録 population 57/62 CSV行65 13364 神津島村 households=915 population=1710 male=878 female=832 density=92
+[07:24:07 +4.00s] 登録 population 58/62 CSV行67 13381 三宅村 households=1421 population=2133 male=1194 female=939 density=39
+[07:24:07 +4.05s] 登録 population 59/62 CSV行68 13382 御蔵島村 households=167 population=288 male=156 female=132 density=14
+[07:24:07 +4.08s] 登録 population 60/62 CSV行70 13401 八丈町 households=4062 population=6652 male=3334 female=3318 density=92
+[07:24:07 +4.12s] 登録 population 61/62 CSV行71 13402 青ヶ島村 households=111 population=155 male=93 female=62 density=26
+[07:24:07 +4.16s] 登録 population 62/62 CSV行73 13421 小笠原村 households=1485 population=2461 male=1390 female=1071 density=22
+[07:24:07 +4.20s] population 登録 62件  集計行・注記等の除外 15行  ハイフンを0に変換 0セル
+[07:24:07 +4.23s] 取得 [2/5] age_total https://www.toukei.metro.tokyo.lg.jp/juukiy/2026/jy26qv0301.csv
+[07:24:07 +4.28s] 接続 試行 1/3
+[07:24:08 +4.48s] HTTP 200 予定 5899 bytes
+[07:24:08 +4.52s] age_total 受信 2048/5899 bytes
+[07:24:08 +4.55s] age_total 受信 4096/5899 bytes
+[07:24:08 +4.59s] age_total 受信 5899/5899 bytes
+[07:24:08 +4.67s] age_total.csv 保存済み  列数 12  SQLiteテーブル作成済み
+[07:24:08 +4.70s] 採用列 地域コード | 地域 | 年少人口(0～14歳)／総数(人) | 生産年齢人口(15～64歳)／総数(人) | 老年人口(65歳以上)／総数(人)
+[07:24:08 +4.73s] 登録 age_total 01/62 CSV行4 13101 千代田区 young=8936 working_age=48632 senior=11571
+[07:24:08 +4.80s] 登録 age_total 02/62 CSV行5 13102 中央区 young=26092 working_age=137723 senior=27200
+[07:24:08 +4.83s] 登録 age_total 03/62 CSV行6 13103 港区 young=36036 working_age=186913 senior=46928
+[07:24:08 +4.88s] 登録 age_total 04/62 CSV行7 13104 新宿区 young=29309 working_age=259205 senior=66611
+[07:24:08 +4.91s] 登録 age_total 05/62 CSV行8 13105 文京区 young=29415 working_age=163612 senior=43954
+[07:24:08 +4.95s] 登録 age_total 06/62 CSV行9 13106 台東区 young=17512 working_age=155744 senior=44256
+[07:24:08 +4.98s] 登録 age_total 07/62 CSV行10 13107 墨田区 young=27087 working_age=202728 senior=59018
+[07:24:08 +5.03s] 登録 age_total 08/62 CSV行11 13108 江東区 young=63403 working_age=367196 senior=112594
+[07:24:08 +5.06s] 登録 age_total 09/62 CSV行12 13109 品川区 young=46624 working_age=288487 senior=80533
+[07:24:08 +5.09s] 登録 age_total 10/62 CSV行13 13110 目黒区 young=29960 working_age=197091 senior=55556
+[07:24:08 +5.14s] 登録 age_total 11/62 CSV行14 13111 大田区 young=73325 working_age=507505 senior=164218
+[07:24:08 +5.17s] 登録 age_total 12/62 CSV行15 13112 世田谷区 young=102079 working_age=634278 senior=192309
+[07:24:08 +5.22s] 登録 age_total 13/62 CSV行16 13113 渋谷区 young=23162 working_age=164397 senior=43321
+[07:24:08 +5.25s] 登録 age_total 14/62 CSV行17 13114 中野区 young=29751 working_age=247307 senior=66736
+[07:24:08 +5.30s] 登録 age_total 15/62 CSV行18 13115 杉並区 young=58926 working_age=401985 senior=121725
+[07:24:08 +5.34s] 登録 age_total 16/62 CSV行19 13116 豊島区 young=25738 working_age=214410 senior=55981
+[07:24:08 +5.39s] 登録 age_total 17/62 CSV行20 13117 北区 young=37140 working_age=246750 senior=83542
+[07:24:08 +5.42s] 登録 age_total 18/62 CSV行21 13118 荒川区 young=23081 working_age=153155 senior=48548
+[07:24:09 +5.47s] 登録 age_total 19/62 CSV行22 13119 板橋区 young=56864 working_age=395155 senior=131509
+[07:24:09 +5.50s] 登録 age_total 20/62 CSV行23 13120 練馬区 young=83589 working_age=501992 senior=164978
+[07:24:09 +5.55s] 登録 age_total 21/62 CSV行24 13121 足立区 young=70427 working_age=464677 senior=168265
+[07:24:09 +5.56s] 登録 age_total 22/62 CSV行25 13122 葛飾区 young=49708 working_age=309518 senior=113332
+[07:24:09 +5.61s] 登録 age_total 23/62 CSV行26 13123 江戸川区 young=78009 working_age=472361 senior=147044
+[07:24:09 +5.64s] 登録 age_total 24/62 CSV行28 13201 八王子市 young=55729 working_age=345985 senior=157041
+[07:24:09 +5.69s] 登録 age_total 25/62 CSV行29 13202 立川市 young=20793 working_age=120160 senior=46487
+[07:24:09 +5.73s] 登録 age_total 26/62 CSV行30 13203 武蔵野市 young=16825 working_age=97122 senior=34011
+[07:24:09 +5.77s] 登録 age_total 27/62 CSV行31 13204 三鷹市 young=22647 working_age=125763 senior=42673
+[07:24:09 +5.80s] 登録 age_total 28/62 CSV行32 13205 青梅市 young=11522 working_age=75019 senior=42028
+[07:24:09 +5.84s] 登録 age_total 29/62 CSV行33 13206 府中市 young=30424 working_age=172118 senior=59620
+[07:24:09 +5.88s] 登録 age_total 30/62 CSV行34 13207 昭島市 young=13575 working_age=71913 senior=30561
+[07:24:09 +5.92s] 登録 age_total 31/62 CSV行35 13208 調布市 young=27948 working_age=160206 senior=52920
+[07:24:09 +5.98s] 登録 age_total 32/62 CSV行36 13209 町田市 young=47995 working_age=264497 senior=117936
+[07:24:09 +6.02s] 登録 age_total 33/62 CSV行37 13210 小金井市 young=15650 working_age=82771 senior=27549
+[07:24:09 +6.06s] 登録 age_total 34/62 CSV行38 13211 小平市 young=24408 working_age=125498 senior=47498
+[07:24:09 +6.09s] 登録 age_total 35/62 CSV行39 13212 日野市 young=21928 working_age=120516 senior=46750
+[07:24:09 +6.12s] 登録 age_total 36/62 CSV行40 13213 東村山市 young=16686 working_age=94048 senior=41402
+[07:24:09 +6.17s] 登録 age_total 37/62 CSV行41 13214 国分寺市 young=16133 working_age=84888 senior=29055
+[07:24:09 +6.22s] 登録 age_total 38/62 CSV行42 13215 国立市 young=8122 working_age=49327 senior=19011
+[07:24:09 +6.25s] 登録 age_total 39/62 CSV行43 13218 福生市 young=5318 working_age=35909 senior=15669
+[07:24:09 +6.30s] 登録 age_total 40/62 CSV行44 13219 狛江市 young=9416 working_age=52895 senior=19947
+[07:24:09 +6.33s] 登録 age_total 41/62 CSV行45 13220 東大和市 young=9745 working_age=51582 senior=23662
+[07:24:09 +6.36s] 登録 age_total 42/62 CSV行46 13221 清瀬市 young=8462 working_age=46296 senior=20924
+[07:24:09 +6.41s] 登録 age_total 43/62 CSV行47 13222 東久留米市 young=13464 working_age=69335 senior=33771
+[07:24:10 +6.45s] 登録 age_total 44/62 CSV行48 13223 武蔵村山市 young=8132 working_age=43322 senior=19110
+[07:24:10 +6.48s] 登録 age_total 45/62 CSV行49 13224 多摩市 young=14856 working_age=89788 senior=43604
+[07:24:10 +6.53s] 登録 age_total 46/62 CSV行50 13225 稲城市 young=12562 working_age=60833 senior=21066
+[07:24:10 +6.56s] 登録 age_total 47/62 CSV行51 13227 羽村市 young=5685 working_age=33622 senior=14648
+[07:24:10 +6.61s] 登録 age_total 48/62 CSV行52 13228 あきる野市 young=8407 working_age=45930 senior=24222
+[07:24:10 +6.64s] 登録 age_total 49/62 CSV行53 13229 西東京市 young=23886 working_age=132201 senior=51140
+[07:24:10 +6.69s] 登録 age_total 50/62 CSV行56 13303 瑞穂町 young=3163 working_age=19146 senior=9659
+[07:24:10 +6.73s] 登録 age_total 51/62 CSV行57 13305 日の出町 young=1801 working_age=8196 senior=5799
+[07:24:10 +6.77s] 登録 age_total 52/62 CSV行58 13307 檜原村 young=126 working_age=750 senior=1026
+[07:24:10 +6.81s] 登録 age_total 53/62 CSV行59 13308 奥多摩町 young=283 working_age=1740 senior=2346
+[07:24:10 +6.84s] 登録 age_total 54/62 CSV行62 13361 大島町 young=578 working_age=3466 senior=2545
+[07:24:10 +6.89s] 登録 age_total 55/62 CSV行63 13362 利島村 young=33 working_age=199 senior=71
+[07:24:10 +6.95s] 登録 age_total 56/62 CSV行64 13363 新島村 young=221 working_age=1169 senior=946
+[07:24:10 +6.98s] 登録 age_total 57/62 CSV行65 13364 神津島村 young=227 working_age=884 senior=599
+[07:24:10 +7.02s] 登録 age_total 58/62 CSV行67 13381 三宅村 young=199 working_age=1087 senior=847
+[07:24:10 +7.06s] 登録 age_total 59/62 CSV行68 13382 御蔵島村 young=44 working_age=185 senior=59
+[07:24:10 +7.09s] 登録 age_total 60/62 CSV行70 13401 八丈町 young=707 working_age=3294 senior=2651
+[07:24:10 +7.14s] 登録 age_total 61/62 CSV行71 13402 青ヶ島村 young=15 working_age=104 senior=36
+[07:24:10 +7.17s] 登録 age_total 62/62 CSV行73 13421 小笠原村 young=337 working_age=1703 senior=421
+[07:24:10 +7.23s] age_total 登録 62件  集計行・注記等の除外 15行  ハイフンを0に変換 0セル
+[07:24:10 +7.28s] 取得 [3/5] age_japanese https://www.toukei.metro.tokyo.lg.jp/juukiy/2026/jy26qv0302.csv
+[07:24:10 +7.33s] 接続 試行 1/3
+[07:24:11 +7.52s] HTTP 200 予定 5887 bytes
+[07:24:11 +7.56s] age_japanese 受信 2048/5887 bytes
+[07:24:11 +7.59s] age_japanese 受信 4096/5887 bytes
+[07:24:11 +7.62s] age_japanese 受信 5887/5887 bytes
+[07:24:11 +7.70s] age_japanese.csv 保存済み  列数 12  SQLiteテーブル作成済み
+[07:24:11 +7.75s] 採用列 地域コード | 地域 | 年少人口(0～14歳)／総数(人) | 生産年齢人口(15～64歳)／総数(人) | 老年人口(65歳以上)／総数(人)
+[07:24:11 +7.80s] 登録 age_japanese 01/62 CSV行4 13101 千代田区 young=8604 working_age=44844 senior=11347
+[07:24:11 +7.83s] 登録 age_japanese 02/62 CSV行5 13102 中央区 young=24615 working_age=126320 senior=26486
+[07:24:11 +7.88s] 登録 age_japanese 03/62 CSV行6 13103 港区 young=33112 working_age=167477 senior=45387
+[07:24:11 +7.91s] 登録 age_japanese 04/62 CSV行7 13104 新宿区 young=26371 working_age=212879 senior=64518
+[07:24:11 +7.95s] 登録 age_japanese 05/62 CSV行8 13105 文京区 young=28083 working_age=148469 senior=43335
+[07:24:11 +8.19s] 登録 age_japanese 06/62 CSV行9 13106 台東区 young=16448 working_age=136510 senior=43208
+[07:24:11 +8.25s] 登録 age_japanese 07/62 CSV行10 13107 墨田区 young=25986 working_age=186809 senior=58232
+[07:24:11 +8.30s] 登録 age_japanese 08/62 CSV行11 13108 江東区 young=58383 working_age=332958 senior=110465
+[07:24:11 +8.34s] 登録 age_japanese 09/62 CSV行12 13109 品川区 young=45304 working_age=272869 senior=79483
+[07:24:11 +8.38s] 登録 age_japanese 10/62 CSV行13 13110 目黒区 young=29128 working_age=186401 senior=54818
+[07:24:12 +8.44s] 登録 age_japanese 11/62 CSV行14 13111 大田区 young=70495 working_age=477605 senior=162432
+[07:24:12 +8.47s] 登録 age_japanese 12/62 CSV行15 13112 世田谷区 young=100159 working_age=607053 senior=190682
+[07:24:12 +8.52s] 登録 age_japanese 13/62 CSV行16 13113 渋谷区 young=22301 working_age=152741 senior=42558
+[07:24:12 +8.56s] 登録 age_japanese 14/62 CSV行17 13114 中野区 young=28442 working_age=222238 senior=65969
+[07:24:12 +8.59s] 登録 age_japanese 15/62 CSV行18 13115 杉並区 young=57619 working_age=378979 senior=120763
+[07:24:12 +8.64s] 登録 age_japanese 16/62 CSV行19 13116 豊島区 young=23981 working_age=178609 senior=54955
+[07:24:12 +8.69s] 登録 age_japanese 17/62 CSV行20 13117 北区 young=34177 working_age=215597 senior=82362
+[07:24:12 +8.73s] 登録 age_japanese 18/62 CSV行21 13118 荒川区 young=21260 working_age=131112 senior=46836
+[07:24:12 +8.78s] 登録 age_japanese 19/62 CSV行22 13119 板橋区 young=53794 working_age=358660 senior=129914
+[07:24:12 +8.83s] 登録 age_japanese 20/62 CSV行23 13120 練馬区 young=81362 working_age=475954 senior=163581
+[07:24:12 +8.86s] 登録 age_japanese 21/62 CSV行24 13121 足立区 young=65334 working_age=424716 senior=165029
+[07:24:12 +8.91s] 登録 age_japanese 22/62 CSV行25 13122 葛飾区 young=46124 working_age=282069 senior=111824
+[07:24:12 +8.95s] 登録 age_japanese 23/62 CSV行26 13123 江戸川区 young=71009 working_age=428510 senior=145124
+[07:24:12 +9.00s] 登録 age_japanese 24/62 CSV行28 13201 八王子市 young=54430 working_age=329458 senior=156155
+[07:24:12 +9.05s] 登録 age_japanese 25/62 CSV行29 13202 立川市 young=20316 working_age=114514 senior=46019
+[07:24:12 +9.09s] 登録 age_japanese 26/62 CSV行30 13203 武蔵野市 young=16470 working_age=93365 senior=33796
+[07:24:12 +9.12s] 登録 age_japanese 27/62 CSV行31 13204 三鷹市 young=22293 working_age=121212 senior=42359
+[07:24:12 +9.17s] 登録 age_japanese 28/62 CSV行32 13205 青梅市 young=11272 working_age=72038 senior=41799
+[07:24:12 +9.22s] 登録 age_japanese 29/62 CSV行33 13206 府中市 young=29886 working_age=166107 senior=59247
+[07:24:12 +9.27s] 登録 age_japanese 30/62 CSV行34 13207 昭島市 young=13268 working_age=68607 senior=30240
+[07:24:12 +9.31s] 登録 age_japanese 31/62 CSV行35 13208 調布市 young=27576 working_age=154844 senior=52437
+[07:24:12 +9.34s] 登録 age_japanese 32/62 CSV行36 13209 町田市 young=46832 working_age=255295 senior=117355
+[07:24:12 +9.39s] 登録 age_japanese 33/62 CSV行37 13210 小金井市 young=15261 working_age=79159 senior=27415
+[07:24:13 +9.44s] 登録 age_japanese 34/62 CSV行38 13211 小平市 young=23912 working_age=119440 senior=47175
+[07:24:13 +9.47s] 登録 age_japanese 35/62 CSV行39 13212 日野市 young=21609 working_age=116530 senior=46538
+[07:24:13 +9.53s] 登録 age_japanese 36/62 CSV行40 13213 東村山市 young=16244 working_age=90050 senior=41179
+[07:24:13 +9.58s] 登録 age_japanese 37/62 CSV行41 13214 国分寺市 young=15801 working_age=81776 senior=28896
+[07:24:13 +9.61s] 登録 age_japanese 38/62 CSV行42 13215 国立市 young=7942 working_age=47457 senior=18878
+[07:24:13 +9.64s] 登録 age_japanese 39/62 CSV行43 13218 福生市 young=4888 working_age=31496 senior=15412
+[07:24:13 +9.69s] 登録 age_japanese 40/62 CSV行44 13219 狛江市 young=9299 working_age=51173 senior=19864
+[07:24:13 +9.73s] 登録 age_japanese 41/62 CSV行45 13220 東大和市 young=9642 working_age=50303 senior=23493
+[07:24:13 +9.80s] 登録 age_japanese 42/62 CSV行46 13221 清瀬市 young=8307 working_age=44654 senior=20787
+[07:24:13 +9.83s] 登録 age_japanese 43/62 CSV行47 13222 東久留米市 young=13101 working_age=66634 senior=33570
+[07:24:13 +9.86s] 登録 age_japanese 44/62 CSV行48 13223 武蔵村山市 young=7933 working_age=41343 senior=18954
+[07:24:13 +9.91s] 登録 age_japanese 45/62 CSV行49 13224 多摩市 young=14592 working_age=86260 senior=43362
+[07:24:13 +9.94s] 登録 age_japanese 46/62 CSV行50 13225 稲城市 young=12327 working_age=58977 senior=20934
+[07:24:13 +9.97s] 登録 age_japanese 47/62 CSV行51 13227 羽村市 young=5516 working_age=31697 senior=14497
+[07:24:13 +10.03s] 登録 age_japanese 48/62 CSV行52 13228 あきる野市 young=8306 working_age=44486 senior=24110
+[07:24:13 +10.06s] 登録 age_japanese 49/62 CSV行53 13229 西東京市 young=23240 working_age=125958 senior=50772
+[07:24:13 +10.09s] 登録 age_japanese 50/62 CSV行56 13303 瑞穂町 young=3078 working_age=18063 senior=9585
+[07:24:13 +10.14s] 登録 age_japanese 51/62 CSV行57 13305 日の出町 young=1788 working_age=8043 senior=5790
+[07:24:13 +10.17s] 登録 age_japanese 52/62 CSV行58 13307 檜原村 young=124 working_age=740 senior=1023
+[07:24:13 +10.20s] 登録 age_japanese 53/62 CSV行59 13308 奥多摩町 young=280 working_age=1659 senior=2342
+[07:24:13 +10.25s] 登録 age_japanese 54/62 CSV行62 13361 大島町 young=576 working_age=3323 senior=2540
+[07:24:13 +10.30s] 登録 age_japanese 55/62 CSV行63 13362 利島村 young=33 working_age=189 senior=70
+[07:24:13 +10.33s] 登録 age_japanese 56/62 CSV行64 13363 新島村 young=221 working_age=1152 senior=943
+[07:24:13 +10.38s] 登録 age_japanese 57/62 CSV行65 13364 神津島村 young=227 working_age=871 senior=599
+[07:24:13 +10.41s] 登録 age_japanese 58/62 CSV行67 13381 三宅村 young=199 working_age=1046 senior=844
+[07:24:14 +10.44s] 登録 age_japanese 59/62 CSV行68 13382 御蔵島村 young=44 working_age=181 senior=59
+[07:24:14 +10.48s] 登録 age_japanese 60/62 CSV行70 13401 八丈町 young=705 working_age=3200 senior=2626
+[07:24:14 +10.53s] 登録 age_japanese 61/62 CSV行71 13402 青ヶ島村 young=15 working_age=104 senior=36
+[07:24:14 +10.56s] 登録 age_japanese 62/62 CSV行73 13421 小笠原村 young=337 working_age=1664 senior=415
+[07:24:14 +10.61s] age_japanese 登録 62件  集計行・注記等の除外 15行  ハイフンを0に変換 0セル
+[07:24:14 +10.64s] 取得 [4/5] age_foreign https://www.toukei.metro.tokyo.lg.jp/juukiy/2026/jy26qv0303.csv
+[07:24:14 +10.67s] 接続 試行 1/3
+[07:24:14 +10.89s] HTTP 200 予定 4831 bytes
+[07:24:14 +10.92s] age_foreign 受信 2048/4831 bytes
+[07:24:14 +10.95s] age_foreign 受信 4096/4831 bytes
+[07:24:14 +11.00s] age_foreign 受信 4831/4831 bytes
+[07:24:14 +11.08s] age_foreign.csv 保存済み  列数 12  SQLiteテーブル作成済み
+[07:24:14 +11.12s] 採用列 地域コード | 地域 | 年少人口(0～14歳)／総数(人) | 生産年齢人口(15～64歳)／総数(人) | 老年人口(65歳以上)／総数(人)
+[07:24:14 +11.17s] 登録 age_foreign 01/62 CSV行4 13101 千代田区 young=332 working_age=3788 senior=224
+[07:24:14 +11.20s] 登録 age_foreign 02/62 CSV行5 13102 中央区 young=1477 working_age=11403 senior=714
+[07:24:14 +11.25s] 登録 age_foreign 03/62 CSV行6 13103 港区 young=2924 working_age=19436 senior=1541
+[07:24:14 +11.30s] 登録 age_foreign 04/62 CSV行7 13104 新宿区 young=2938 working_age=46326 senior=2093
+[07:24:14 +11.33s] 登録 age_foreign 05/62 CSV行8 13105 文京区 young=1332 working_age=15143 senior=619
+[07:24:14 +11.38s] 登録 age_foreign 06/62 CSV行9 13106 台東区 young=1064 working_age=19234 senior=1048
+[07:24:14 +11.42s] 登録 age_foreign 07/62 CSV行10 13107 墨田区 young=1101 working_age=15919 senior=786
+[07:24:15 +11.47s] 登録 age_foreign 08/62 CSV行11 13108 江東区 young=5020 working_age=34238 senior=2129
+[07:24:15 +11.50s] 登録 age_foreign 09/62 CSV行12 13109 品川区 young=1320 working_age=15618 senior=1050
+[07:24:15 +11.56s] 登録 age_foreign 10/62 CSV行13 13110 目黒区 young=832 working_age=10690 senior=738
+[07:24:15 +11.59s] 登録 age_foreign 11/62 CSV行14 13111 大田区 young=2830 working_age=29900 senior=1786
+[07:24:15 +11.81s] 登録 age_foreign 12/62 CSV行15 13112 世田谷区 young=1920 working_age=27225 senior=1627
+[07:24:15 +11.86s] 登録 age_foreign 13/62 CSV行16 13113 渋谷区 young=861 working_age=11656 senior=763
+[07:24:15 +11.91s] 登録 age_foreign 14/62 CSV行17 13114 中野区 young=1309 working_age=25069 senior=767
+[07:24:15 +11.94s] 登録 age_foreign 15/62 CSV行18 13115 杉並区 young=1307 working_age=23006 senior=962
+[07:24:15 +11.98s] 登録 age_foreign 16/62 CSV行19 13116 豊島区 young=1757 working_age=35801 senior=1026
+[07:24:15 +12.02s] 登録 age_foreign 17/62 CSV行20 13117 北区 young=2963 working_age=31153 senior=1180
+[07:24:15 +12.08s] 登録 age_foreign 18/62 CSV行21 13118 荒川区 young=1821 working_age=22043 senior=1712
+[07:24:15 +12.12s] 登録 age_foreign 19/62 CSV行22 13119 板橋区 young=3070 working_age=36495 senior=1595
+[07:24:15 +12.17s] 登録 age_foreign 20/62 CSV行23 13120 練馬区 young=2227 working_age=26038 senior=1397
+[07:24:15 +12.20s] 登録 age_foreign 21/62 CSV行24 13121 足立区 young=5093 working_age=39961 senior=3236
+[07:24:15 +12.25s] 登録 age_foreign 22/62 CSV行25 13122 葛飾区 young=3584 working_age=27449 senior=1508
+[07:24:15 +12.31s] 登録 age_foreign 23/62 CSV行26 13123 江戸川区 young=7000 working_age=43851 senior=1920
+[07:24:15 +12.34s] 登録 age_foreign 24/62 CSV行28 13201 八王子市 young=1299 working_age=16527 senior=886
+[07:24:15 +12.39s] 登録 age_foreign 25/62 CSV行29 13202 立川市 young=477 working_age=5646 senior=468
+[07:24:15 +12.42s] 登録 age_foreign 26/62 CSV行30 13203 武蔵野市 young=355 working_age=3757 senior=215
+[07:24:16 +12.47s] 登録 age_foreign 27/62 CSV行31 13204 三鷹市 young=354 working_age=4551 senior=314
+[07:24:16 +12.52s] 登録 age_foreign 28/62 CSV行32 13205 青梅市 young=250 working_age=2981 senior=229
+[07:24:16 +12.56s] 登録 age_foreign 29/62 CSV行33 13206 府中市 young=538 working_age=6011 senior=373
+[07:24:16 +12.61s] 登録 age_foreign 30/62 CSV行34 13207 昭島市 young=307 working_age=3306 senior=321
+[07:24:16 +12.64s] 登録 age_foreign 31/62 CSV行35 13208 調布市 young=372 working_age=5362 senior=483
+[07:24:16 +12.67s] 登録 age_foreign 32/62 CSV行36 13209 町田市 young=1163 working_age=9202 senior=581
+[07:24:16 +12.72s] 登録 age_foreign 33/62 CSV行37 13210 小金井市 young=389 working_age=3612 senior=134
+[07:24:16 +12.75s] 登録 age_foreign 34/62 CSV行38 13211 小平市 young=496 working_age=6058 senior=323
+[07:24:16 +12.78s] 登録 age_foreign 35/62 CSV行39 13212 日野市 young=319 working_age=3986 senior=212
+[07:24:16 +12.83s] 登録 age_foreign 36/62 CSV行40 13213 東村山市 young=442 working_age=3998 senior=223
+[07:24:16 +12.88s] 登録 age_foreign 37/62 CSV行41 13214 国分寺市 young=332 working_age=3112 senior=159
+[07:24:16 +12.92s] 登録 age_foreign 38/62 CSV行42 13215 国立市 young=180 working_age=1870 senior=133
+[07:24:16 +12.97s] 登録 age_foreign 39/62 CSV行43 13218 福生市 young=430 working_age=4413 senior=257
+[07:24:16 +13.02s] 登録 age_foreign 40/62 CSV行44 13219 狛江市 young=117 working_age=1722 senior=83
+[07:24:16 +13.06s] 登録 age_foreign 41/62 CSV行45 13220 東大和市 young=103 working_age=1279 senior=169
+[07:24:16 +13.11s] 登録 age_foreign 42/62 CSV行46 13221 清瀬市 young=155 working_age=1642 senior=137
+[07:24:16 +13.16s] 登録 age_foreign 43/62 CSV行47 13222 東久留米市 young=363 working_age=2701 senior=201
+[07:24:16 +13.19s] 登録 age_foreign 44/62 CSV行48 13223 武蔵村山市 young=199 working_age=1979 senior=156
+[07:24:16 +13.23s] 登録 age_foreign 45/62 CSV行49 13224 多摩市 young=264 working_age=3528 senior=242
+[07:24:16 +13.27s] 登録 age_foreign 46/62 CSV行50 13225 稲城市 young=235 working_age=1856 senior=132
+[07:24:16 +13.31s] 登録 age_foreign 47/62 CSV行51 13227 羽村市 young=169 working_age=1925 senior=151
+[07:24:16 +13.42s] 登録 age_foreign 48/62 CSV行52 13228 あきる野市 young=101 working_age=1444 senior=112
+[07:24:17 +13.47s] 登録 age_foreign 49/62 CSV行53 13229 西東京市 young=646 working_age=6243 senior=368
+[07:24:17 +13.50s] 登録 age_foreign 50/62 CSV行56 13303 瑞穂町 young=85 working_age=1083 senior=74
+[07:24:17 +13.53s] 登録 age_foreign 51/62 CSV行57 13305 日の出町 young=13 working_age=153 senior=9
+[07:24:17 +13.59s] 登録 age_foreign 52/62 CSV行58 13307 檜原村 young=2 working_age=10 senior=3
+[07:24:17 +13.64s] 登録 age_foreign 53/62 CSV行59 13308 奥多摩町 young=3 working_age=81 senior=4
+[07:24:17 +13.67s] 登録 age_foreign 54/62 CSV行62 13361 大島町 young=2 working_age=143 senior=5
+[07:24:17 +13.72s] 登録 age_foreign 55/62 CSV行63 13362 利島村 young=0 working_age=10 senior=1
+[07:24:17 +13.75s] 登録 age_foreign 56/62 CSV行64 13363 新島村 young=0 working_age=17 senior=3
+[07:24:17 +13.80s] 登録 age_foreign 57/62 CSV行65 13364 神津島村 young=0 working_age=13 senior=0
+[07:24:17 +13.86s] 登録 age_foreign 58/62 CSV行67 13381 三宅村 young=0 working_age=41 senior=3
+[07:24:17 +13.91s] 登録 age_foreign 59/62 CSV行68 13382 御蔵島村 young=0 working_age=4 senior=0
+[07:24:17 +13.95s] 登録 age_foreign 60/62 CSV行70 13401 八丈町 young=2 working_age=94 senior=25
+[07:24:17 +13.98s] 登録 age_foreign 61/62 CSV行71 13402 青ヶ島村 young=0 working_age=0 senior=0
+[07:24:17 +14.03s] 登録 age_foreign 62/62 CSV行73 13421 小笠原村 young=0 working_age=39 senior=6
+[07:24:17 +14.09s] age_foreign 登録 62件  集計行・注記等の除外 15行  ハイフンを0に変換 11セル
+[07:24:17 +14.12s] 取得 [5/5] geography https://www.toukei.metro.tokyo.lg.jp/juukiy/2026/jy26qv0400.csv
+[07:24:17 +14.17s] 接続 試行 1/3
+[07:24:17 +14.41s] HTTP 200 予定 3749 bytes
+[07:24:18 +14.44s] geography 受信 2048/3749 bytes
+[07:24:18 +14.50s] geography 受信 3749/3749 bytes
+[07:24:18 +14.58s] geography.csv 保存済み  列数 7  SQLiteテーブル作成済み
+[07:24:18 +14.64s] 採用列 地域コード | 地域 | 面積(km2) | 一世帯当たり人員(人)
+[07:24:18 +14.67s] 登録 geography 01/62 CSV行4 13101 千代田区 area_km2=11.66 persons_per_household=1.74
+[07:24:18 +14.72s] 登録 geography 02/62 CSV行5 13102 中央区 area_km2=10.21 persons_per_household=1.76
+[07:24:18 +14.75s] 登録 geography 03/62 CSV行6 13103 港区 area_km2=20.36 persons_per_household=1.74
+[07:24:18 +14.80s] 登録 geography 04/62 CSV行7 13104 新宿区 area_km2=18.22 persons_per_household=1.52
+[07:24:18 +14.86s] 登録 geography 05/62 CSV行8 13105 文京区 area_km2=11.29 persons_per_household=1.79
+[07:24:18 +14.91s] 登録 geography 06/62 CSV行9 13106 台東区 area_km2=10.11 persons_per_household=1.57
+[07:24:18 +14.94s] 登録 geography 07/62 CSV行10 13107 墨田区 area_km2=13.77 persons_per_household=1.68
+[07:24:18 +14.98s] 登録 geography 08/62 CSV行11 13108 江東区 area_km2=42.99 persons_per_household=1.83
+[07:24:18 +15.02s] 登録 geography 09/62 CSV行12 13109 品川区 area_km2=22.85 persons_per_household=1.73
+[07:24:18 +15.06s] 登録 geography 10/62 CSV行13 13110 目黒区 area_km2=14.67 persons_per_household=1.73
+[07:24:18 +15.12s] 登録 geography 11/62 CSV行14 13111 大田区 area_km2=61.86 persons_per_household=1.76
+[07:24:18 +15.17s] 登録 geography 12/62 CSV行15 13112 世田谷区 area_km2=58.05 persons_per_household=1.83
+[07:24:18 +15.22s] 登録 geography 13/62 CSV行16 13113 渋谷区 area_km2=15.11 persons_per_household=1.61
+[07:24:18 +15.27s] 登録 geography 14/62 CSV行17 13114 中野区 area_km2=15.59 persons_per_household=1.56
+[07:24:18 +15.31s] 登録 geography 15/62 CSV行18 13115 杉並区 area_km2=34.06 persons_per_household=1.72
+[07:24:18 +15.36s] 登録 geography 16/62 CSV行19 13116 豊島区 area_km2=13.01 persons_per_household=1.56
+[07:24:18 +15.41s] 登録 geography 17/62 CSV行20 13117 北区 area_km2=20.61 persons_per_household=1.7
+[07:24:19 +15.44s] 登録 geography 18/62 CSV行21 13118 荒川区 area_km2=10.16 persons_per_household=1.75
+[07:24:19 +15.50s] 登録 geography 19/62 CSV行22 13119 板橋区 area_km2=32.22 persons_per_household=1.72
+[07:24:19 +15.55s] 登録 geography 20/62 CSV行23 13120 練馬区 area_km2=48.08 persons_per_household=1.87
+[07:24:19 +15.58s] 登録 geography 21/62 CSV行24 13121 足立区 area_km2=53.25 persons_per_household=1.82
+[07:24:19 +15.62s] 登録 geography 22/62 CSV行25 13122 葛飾区 area_km2=34.8 persons_per_household=1.84
+[07:24:19 +15.67s] 登録 geography 23/62 CSV行26 13123 江戸川区 area_km2=49.9 persons_per_household=1.91
+[07:24:19 +15.70s] 登録 geography 24/62 CSV行28 13201 八王子市 area_km2=186.38 persons_per_household=1.94
+[07:24:19 +15.75s] 登録 geography 25/62 CSV行29 13202 立川市 area_km2=24.36 persons_per_household=1.89
+[07:24:19 +15.80s] 登録 geography 26/62 CSV行30 13203 武蔵野市 area_km2=10.98 persons_per_household=1.86
+[07:24:19 +15.84s] 登録 geography 27/62 CSV行31 13204 三鷹市 area_km2=16.42 persons_per_household=1.94
+[07:24:19 +15.88s] 登録 geography 28/62 CSV行32 13205 青梅市 area_km2=103.31 persons_per_household=1.93
+[07:24:19 +15.94s] 登録 geography 29/62 CSV行33 13206 府中市 area_km2=29.43 persons_per_household=1.97
+[07:24:19 +15.97s] 登録 geography 30/62 CSV行34 13207 昭島市 area_km2=17.34 persons_per_household=1.98
+[07:24:19 +16.02s] 登録 geography 31/62 CSV行35 13208 調布市 area_km2=21.58 persons_per_household=1.91
+[07:24:19 +16.06s] 登録 geography 32/62 CSV行36 13209 町田市 area_km2=71.55 persons_per_household=2.04
+[07:24:19 +16.09s] 登録 geography 33/62 CSV行37 13210 小金井市 area_km2=11.3 persons_per_household=1.96
+[07:24:19 +16.14s] 登録 geography 34/62 CSV行38 13211 小平市 area_km2=20.51 persons_per_household=2.01
+[07:24:19 +16.19s] 登録 geography 35/62 CSV行39 13212 日野市 area_km2=27.55 persons_per_household=1.98
+[07:24:19 +16.23s] 登録 geography 36/62 CSV行40 13213 東村山市 area_km2=17.14 persons_per_household=1.98
+[07:24:19 +16.27s] 登録 geography 37/62 CSV行41 13214 国分寺市 area_km2=11.46 persons_per_household=1.99
+[07:24:19 +16.33s] 登録 geography 38/62 CSV行42 13215 国立市 area_km2=8.15 persons_per_household=1.89
+[07:24:19 +16.36s] 登録 geography 39/62 CSV行43 13218 福生市 area_km2=10.16 persons_per_household=1.79
+[07:24:19 +16.41s] 登録 geography 40/62 CSV行44 13219 狛江市 area_km2=6.39 persons_per_household=1.89
+[07:24:20 +16.45s] 登録 geography 41/62 CSV行45 13220 東大和市 area_km2=13.42 persons_per_household=2.05
+[07:24:20 +16.48s] 登録 geography 42/62 CSV行46 13221 清瀬市 area_km2=10.23 persons_per_household=1.98
+[07:24:20 +16.53s] 登録 geography 43/62 CSV行47 13222 東久留米市 area_km2=12.88 persons_per_household=2.03
+[07:24:20 +16.58s] 登録 geography 44/62 CSV行48 13223 武蔵村山市 area_km2=15.32 persons_per_household=2.1
+[07:24:20 +16.64s] 登録 geography 45/62 CSV行49 13224 多摩市 area_km2=21.01 persons_per_household=1.93
+[07:24:20 +16.67s] 登録 geography 46/62 CSV行50 13225 稲城市 area_km2=17.97 persons_per_household=2.15
+[07:24:20 +16.70s] 登録 geography 47/62 CSV行51 13227 羽村市 area_km2=9.9 persons_per_household=2
+[07:24:20 +16.75s] 登録 geography 48/62 CSV行52 13228 あきる野市 area_km2=73.47 persons_per_household=2.09
+[07:24:20 +16.78s] 登録 geography 49/62 CSV行53 13229 西東京市 area_km2=15.75 persons_per_household=1.99
+[07:24:20 +16.83s] 登録 geography 50/62 CSV行56 13303 瑞穂町 area_km2=16.85 persons_per_household=2.03
+[07:24:20 +16.86s] 登録 geography 51/62 CSV行57 13305 日の出町 area_km2=28.07 persons_per_household=2.1
+[07:24:20 +16.91s] 登録 geography 52/62 CSV行58 13307 檜原村 area_km2=105.41 persons_per_household=1.74
+[07:24:20 +16.94s] 登録 geography 53/62 CSV行59 13308 奥多摩町 area_km2=225.53 persons_per_household=1.79
+[07:24:20 +16.98s] 登録 geography 54/62 CSV行62 13361 大島町 area_km2=90.76 persons_per_household=1.58
+[07:24:20 +17.02s] 登録 geography 55/62 CSV行63 13362 利島村 area_km2=4.04 persons_per_household=1.65
+[07:24:20 +17.09s] 登録 geography 56/62 CSV行64 13363 新島村 area_km2=27.54 persons_per_household=1.77
+[07:24:20 +17.14s] 登録 geography 57/62 CSV行65 13364 神津島村 area_km2=18.58 persons_per_household=1.87
+[07:24:20 +17.34s] 登録 geography 58/62 CSV行67 13381 三宅村 area_km2=55.26 persons_per_household=1.5
+[07:24:20 +17.41s] 登録 geography 59/62 CSV行68 13382 御蔵島村 area_km2=20.39 persons_per_household=1.72
+[07:24:21 +17.45s] 登録 geography 60/62 CSV行70 13401 八丈町 area_km2=72.24 persons_per_household=1.64
+[07:24:21 +17.50s] 登録 geography 61/62 CSV行71 13402 青ヶ島村 area_km2=5.95 persons_per_household=1.4
+[07:24:21 +17.53s] 登録 geography 62/62 CSV行73 13421 小笠原村 area_km2=113.04 persons_per_household=1.66
+[07:24:21 +17.58s] geography 登録 62件  集計行・注記等の除外 15行  ハイフンを0に変換 0セル
+[07:24:21 +17.62s] 結合開始 キー code, year
+[07:24:21 +17.67s] JOIN age_total 結果 62件 未一致累計 0件
+[07:24:21 +17.72s] JOIN age_japanese 結果 62件 未一致累計 0件
+[07:24:21 +17.77s] JOIN age_foreign 結果 62件 未一致累計 0件
+[07:24:21 +17.80s] JOIN geography 結果 62件 未一致累計 0件
+[07:24:21 +17.84s] 検算 13101 千代田区 人口=69139 年齢計=69139 国籍区分計=69139 男女計=69139 OK
+[07:24:21 +17.89s] 検算 13102 中央区 人口=191015 年齢計=191015 国籍区分計=191015 男女計=191015 OK
+[07:24:21 +17.94s] 検算 13103 港区 人口=269877 年齢計=269877 国籍区分計=269877 男女計=269877 OK
+[07:24:21 +17.97s] 検算 13104 新宿区 人口=355125 年齢計=355125 国籍区分計=355125 男女計=355125 OK
+[07:24:21 +18.02s] 検算 13105 文京区 人口=236981 年齢計=236981 国籍区分計=236981 男女計=236981 OK
+[07:24:21 +18.06s] 検算 13106 台東区 人口=217512 年齢計=217512 国籍区分計=217512 男女計=217512 OK
+[07:24:21 +18.11s] 検算 13107 墨田区 人口=288833 年齢計=288833 国籍区分計=288833 男女計=288833 OK
+[07:24:21 +18.16s] 検算 13108 江東区 人口=543193 年齢計=543193 国籍区分計=543193 男女計=543193 OK
+[07:24:21 +18.20s] 検算 13109 品川区 人口=415644 年齢計=415644 国籍区分計=415644 男女計=415644 OK
+[07:24:21 +18.25s] 検算 13110 目黒区 人口=282607 年齢計=282607 国籍区分計=282607 男女計=282607 OK
+[07:24:21 +18.28s] 検算 13111 大田区 人口=745048 年齢計=745048 国籍区分計=745048 男女計=745048 OK
+[07:24:21 +18.33s] 検算 13112 世田谷区 人口=928666 年齢計=928666 国籍区分計=928666 男女計=928666 OK
+[07:24:21 +18.38s] 検算 13113 渋谷区 人口=230880 年齢計=230880 国籍区分計=230880 男女計=230880 OK
+[07:24:21 +18.42s] 検算 13114 中野区 人口=343794 年齢計=343794 国籍区分計=343794 男女計=343794 OK
+[07:24:22 +18.45s] 検算 13115 杉並区 人口=582636 年齢計=582636 国籍区分計=582636 男女計=582636 OK
+[07:24:22 +18.50s] 検算 13116 豊島区 人口=296129 年齢計=296129 国籍区分計=296129 男女計=296129 OK
+[07:24:22 +18.55s] 検算 13117 北区 人口=367432 年齢計=367432 国籍区分計=367432 男女計=367432 OK
+[07:24:22 +18.59s] 検算 13118 荒川区 人口=224784 年齢計=224784 国籍区分計=224784 男女計=224784 OK
+[07:24:22 +18.62s] 検算 13119 板橋区 人口=583528 年齢計=583528 国籍区分計=583528 男女計=583528 OK
+[07:24:22 +18.67s] 検算 13120 練馬区 人口=750559 年齢計=750559 国籍区分計=750559 男女計=750559 OK
+[07:24:22 +18.72s] 検算 13121 足立区 人口=703369 年齢計=703369 国籍区分計=703369 男女計=703369 OK
+[07:24:22 +18.77s] 検算 13122 葛飾区 人口=472558 年齢計=472558 国籍区分計=472558 男女計=472558 OK
+[07:24:22 +18.80s] 検算 13123 江戸川区 人口=697414 年齢計=697414 国籍区分計=697414 男女計=697414 OK
+[07:24:22 +18.86s] 検算 13201 八王子市 人口=558755 年齢計=558755 国籍区分計=558755 男女計=558755 OK
+[07:24:22 +18.89s] 検算 13202 立川市 人口=187440 年齢計=187440 国籍区分計=187440 男女計=187440 OK
+[07:24:22 +18.95s] 検算 13203 武蔵野市 人口=147958 年齢計=147958 国籍区分計=147958 男女計=147958 OK
+[07:24:22 +19.05s] 検算 13204 三鷹市 人口=191083 年齢計=191083 国籍区分計=191083 男女計=191083 OK
+[07:24:22 +19.08s] 検算 13205 青梅市 人口=128569 年齢計=128569 国籍区分計=128569 男女計=128569 OK
+[07:24:22 +19.12s] 検算 13206 府中市 人口=262162 年齢計=262162 国籍区分計=262162 男女計=262162 OK
+[07:24:22 +19.16s] 検算 13207 昭島市 人口=116049 年齢計=116049 国籍区分計=116049 男女計=116049 OK
+[07:24:22 +19.22s] 検算 13208 調布市 人口=241074 年齢計=241074 国籍区分計=241074 男女計=241074 OK
+[07:24:22 +19.27s] 検算 13209 町田市 人口=430428 年齢計=430428 国籍区分計=430428 男女計=430428 OK
+[07:24:22 +19.30s] 検算 13210 小金井市 人口=125970 年齢計=125970 国籍区分計=125970 男女計=125970 OK
+[07:24:22 +19.33s] 検算 13211 小平市 人口=197404 年齢計=197404 国籍区分計=197404 男女計=197404 OK
+[07:24:22 +19.38s] 検算 13212 日野市 人口=189194 年齢計=189194 国籍区分計=189194 男女計=189194 OK
+[07:24:22 +19.41s] 検算 13213 東村山市 人口=152136 年齢計=152136 国籍区分計=152136 男女計=152136 OK
+[07:24:23 +19.45s] 検算 13214 国分寺市 人口=130076 年齢計=130076 国籍区分計=130076 男女計=130076 OK
+[07:24:23 +19.50s] 検算 13215 国立市 人口=76460 年齢計=76460 国籍区分計=76460 男女計=76460 OK
+[07:24:23 +19.53s] 検算 13218 福生市 人口=56896 年齢計=56896 国籍区分計=56896 男女計=56896 OK
+[07:24:23 +19.56s] 検算 13219 狛江市 人口=82258 年齢計=82258 国籍区分計=82258 男女計=82258 OK
+[07:24:23 +19.61s] 検算 13220 東大和市 人口=84989 年齢計=84989 国籍区分計=84989 男女計=84989 OK
+[07:24:23 +19.64s] 検算 13221 清瀬市 人口=75682 年齢計=75682 国籍区分計=75682 男女計=75682 OK
+[07:24:23 +19.67s] 検算 13222 東久留米市 人口=116570 年齢計=116570 国籍区分計=116570 男女計=116570 OK
+[07:24:23 +19.72s] 検算 13223 武蔵村山市 人口=70564 年齢計=70564 国籍区分計=70564 男女計=70564 OK
+[07:24:23 +19.77s] 検算 13224 多摩市 人口=148248 年齢計=148248 国籍区分計=148248 男女計=148248 OK
+[07:24:23 +19.80s] 検算 13225 稲城市 人口=94461 年齢計=94461 国籍区分計=94461 男女計=94461 OK
+[07:24:23 +19.84s] 検算 13227 羽村市 人口=53955 年齢計=53955 国籍区分計=53955 男女計=53955 OK
+[07:24:23 +19.89s] 検算 13228 あきる野市 人口=78559 年齢計=78559 国籍区分計=78559 男女計=78559 OK
+[07:24:23 +19.95s] 検算 13229 西東京市 人口=207227 年齢計=207227 国籍区分計=207227 男女計=207227 OK
+[07:24:23 +20.00s] 検算 13303 瑞穂町 人口=31968 年齢計=31968 国籍区分計=31968 男女計=31968 OK
+[07:24:23 +20.03s] 検算 13305 日の出町 人口=15796 年齢計=15796 国籍区分計=15796 男女計=15796 OK
+[07:24:23 +20.08s] 検算 13307 檜原村 人口=1902 年齢計=1902 国籍区分計=1902 男女計=1902 OK
+[07:24:23 +20.12s] 検算 13308 奥多摩町 人口=4369 年齢計=4369 国籍区分計=4369 男女計=4369 OK
+[07:24:23 +20.17s] 検算 13361 大島町 人口=6589 年齢計=6589 国籍区分計=6589 男女計=6589 OK
+[07:24:23 +20.22s] 検算 13362 利島村 人口=303 年齢計=303 国籍区分計=303 男女計=303 OK
+[07:24:23 +20.27s] 検算 13363 新島村 人口=2336 年齢計=2336 国籍区分計=2336 男女計=2336 OK
+[07:24:23 +20.30s] 検算 13364 神津島村 人口=1710 年齢計=1710 国籍区分計=1710 男女計=1710 OK
+[07:24:23 +20.34s] 検算 13381 三宅村 人口=2133 年齢計=2133 国籍区分計=2133 男女計=2133 OK
+[07:24:23 +20.39s] 検算 13382 御蔵島村 人口=288 年齢計=288 国籍区分計=288 男女計=288 OK
+[07:24:23 +20.42s] 検算 13401 八丈町 人口=6652 年齢計=6652 国籍区分計=6652 男女計=6652 OK
+[07:24:24 +20.48s] 検算 13402 青ヶ島村 人口=155 年齢計=155 国籍区分計=155 男女計=155 OK
+[07:24:24 +20.53s] 検算 13421 小笠原村 人口=2461 年齢計=2461 国籍区分計=2461 男女計=2461 OK
+[07:24:24 +20.56s] 検算一致 62/62件  一致分の人口計 14077552人  期待値 14077552人
+[07:24:24 +20.61s] SQLiteに保存中 tokyo.db
+[07:24:24 +21.14s] CSV出力 10/62件
+[07:24:24 +21.17s] CSV出力 20/62件
+[07:24:24 +21.23s] CSV出力 30/62件
+[07:24:24 +21.28s] CSV出力 40/62件
+[07:24:24 +21.33s] CSV出力 50/62件
+[07:24:24 +21.36s] CSV出力 60/62件
+[07:24:24 +21.39s] CSV出力 62/62件
+[07:24:25 +22.12s] === D:\cit\db2026\Tokyo2026-fcccbff3\tokyo.db | .schema | 6 definitions ===
+[07:24:25 +22.17s] CREATE TABLE age_foreign(code TEXT,year INTEGER,city TEXT,young INTEGER,working_age INTEGER,senior INTEGER,PRIMARY KEY(code,year));
+[07:24:25 +22.20s] CREATE TABLE age_japanese(code TEXT,year INTEGER,city TEXT,young INTEGER,working_age INTEGER,senior INTEGER,PRIMARY KEY(code,year));
+[07:24:25 +22.25s] CREATE TABLE age_total(code TEXT,year INTEGER,city TEXT,young INTEGER,working_age INTEGER,senior INTEGER,PRIMARY KEY(code,year));
+[07:24:25 +22.30s] CREATE TABLE geography(code TEXT,year INTEGER,city TEXT,area_km2 REAL,persons_per_household REAL,PRIMARY KEY(code,year));
+[07:24:25 +22.33s] CREATE TABLE population(code TEXT,year INTEGER,city TEXT,households INTEGER,population INTEGER,male INTEGER,female INTEGER,density REAL,PRIMARY KEY(code,year));
+[07:24:25 +22.36s] CREATE VIEW merged AS SELECT p.*,a.young,a.working_age,a.senior,
+j.young+j.working_age+j.senior AS japanese_population,
+f.young+f.working_age+f.senior AS foreign_population,
+round(100.0*a.senior/p.population,2) AS senior_pct,
+g.area_km2,g.persons_per_household
+FROM population p JOIN age_total a USING(code,year)
+JOIN age_japanese j USING(code,year)
+JOIN age_foreign f USING(code,year)
+JOIN geography g USING(code,year);
+[07:24:25 +22.41s] Saved: D:\cit\db2026\Tokyo2026-fcccbff3\tokyo_schema.sql
+[07:24:26 +22.44s] === tokyo.db | 45056 bytes | integrity_check=ok ===
+[07:24:26 +22.50s] table age_foreign | 62行 6列
+[07:24:26 +22.53s] code | year | city | young | working_age | senior
+[07:24:26 +22.58s] 13101 | 2026 | 千代田区 | 332 | 3788 | 224
+[07:24:26 +22.62s] 13102 | 2026 | 中央区 | 1477 | 11403 | 714
+[07:24:26 +22.66s] 13103 | 2026 | 港区 | 2924 | 19436 | 1541
+[07:24:26 +22.69s] 13104 | 2026 | 新宿区 | 2938 | 46326 | 2093
+[07:24:26 +22.72s] 13105 | 2026 | 文京区 | 1332 | 15143 | 619
+[07:24:26 +22.77s] table age_japanese | 62行 6列
+[07:24:26 +22.81s] code | year | city | young | working_age | senior
+[07:24:26 +22.84s] 13101 | 2026 | 千代田区 | 8604 | 44844 | 11347
+[07:24:26 +22.88s] 13102 | 2026 | 中央区 | 24615 | 126320 | 26486
+[07:24:26 +22.92s] 13103 | 2026 | 港区 | 33112 | 167477 | 45387
+[07:24:26 +22.95s] 13104 | 2026 | 新宿区 | 26371 | 212879 | 64518
+[07:24:26 +22.98s] 13105 | 2026 | 文京区 | 28083 | 148469 | 43335
+[07:24:26 +23.03s] table age_total | 62行 6列
+[07:24:26 +23.08s] code | year | city | young | working_age | senior
+[07:24:26 +23.11s] 13101 | 2026 | 千代田区 | 8936 | 48632 | 11571
+[07:24:26 +23.16s] 13102 | 2026 | 中央区 | 26092 | 137723 | 27200
+[07:24:26 +23.20s] 13103 | 2026 | 港区 | 36036 | 186913 | 46928
+[07:24:26 +23.23s] 13104 | 2026 | 新宿区 | 29309 | 259205 | 66611
+[07:24:26 +23.30s] 13105 | 2026 | 文京区 | 29415 | 163612 | 43954
+[07:24:26 +23.34s] table geography | 62行 5列
+[07:24:26 +23.38s] code | year | city | area_km2 | persons_per_household
+[07:24:26 +23.42s] 13101 | 2026 | 千代田区 | 11.66 | 1.74
+[07:24:27 +23.47s] 13102 | 2026 | 中央区 | 10.21 | 1.76
+[07:24:27 +23.50s] 13103 | 2026 | 港区 | 20.36 | 1.74
+[07:24:27 +23.56s] 13104 | 2026 | 新宿区 | 18.22 | 1.52
+[07:24:27 +23.61s] 13105 | 2026 | 文京区 | 11.29 | 1.79
+[07:24:27 +23.64s] table population | 62行 8列
+[07:24:27 +23.69s] code | year | city | households | population | male | female | density
+[07:24:27 +23.73s] 13101 | 2026 | 千代田区 | 39737 | 69139 | 34548 | 34591 | 5930.0
+[07:24:27 +23.78s] 13102 | 2026 | 中央区 | 108424 | 191015 | 91326 | 99689 | 18709.0
+[07:24:27 +23.83s] 13103 | 2026 | 港区 | 155262 | 269877 | 127056 | 142821 | 13255.0
+[07:24:27 +23.88s] 13104 | 2026 | 新宿区 | 234374 | 355125 | 178409 | 176716 | 19491.0
+[07:24:27 +23.91s] 13105 | 2026 | 文京区 | 132456 | 236981 | 112768 | 124213 | 20990.0
+[07:24:27 +23.95s] view merged | 62行 16列
+[07:24:27 +24.00s] code | year | city | households | population | male | female | density | young | working_age | senior | japanese_population | foreign_population | senior_pct | area_km2 | persons_per_household
+[07:24:27 +24.05s] 13101 | 2026 | 千代田区 | 39737 | 69139 | 34548 | 34591 | 5930.0 | 8936 | 48632 | 11571 | 64795 | 4344 | 16.74 | 11.66 | 1.74
+[07:24:27 +24.09s] 13102 | 2026 | 中央区 | 108424 | 191015 | 91326 | 99689 | 18709.0 | 26092 | 137723 | 27200 | 177421 | 13594 | 14.24 | 10.21 | 1.76
+[07:24:27 +24.12s] 13103 | 2026 | 港区 | 155262 | 269877 | 127056 | 142821 | 13255.0 | 36036 | 186913 | 46928 | 245976 | 23901 | 17.39 | 20.36 | 1.74
+[07:24:27 +24.17s] 13104 | 2026 | 新宿区 | 234374 | 355125 | 178409 | 176716 | 19491.0 | 29309 | 259205 | 66611 | 303768 | 51357 | 18.76 | 18.22 | 1.52
+[07:24:27 +24.22s] 13105 | 2026 | 文京区 | 132456 | 236981 | 112768 | 124213 | 20990.0 | 29415 | 163612 | 43954 | 219887 | 17094 | 18.55 | 11.29 | 1.79
+[07:24:27 +24.34s] === D:\cit\db2026\Tokyo2026-fcccbff3\tokyo_merged.db | .schema | 2 definitions ===
+[07:24:27 +24.39s] CREATE TABLE merged(
+  code TEXT,
+  year INT,
+  city TEXT,
+  households INT,
+  population INT,
+  male INT,
+  female INT,
+  density REAL,
+  young INT,
+  working_age INT,
+  senior INT,
+  japanese_population,
+  foreign_population,
+  senior_pct,
+  area_km2 REAL,
+  persons_per_household REAL
+);
+[07:24:28 +24.44s] CREATE UNIQUE INDEX merged_key ON merged(code,year);
+[07:24:28 +24.48s] Saved: D:\cit\db2026\Tokyo2026-fcccbff3\tokyo_merged_schema.sql
+[07:24:28 +24.53s] === tokyo_merged.db | 20480 bytes | integrity_check=ok ===
+[07:24:28 +24.58s] table merged | 62行 16列
+[07:24:28 +24.62s] code | year | city | households | population | male | female | density | young | working_age | senior | japanese_population | foreign_population | senior_pct | area_km2 | persons_per_household
+[07:24:28 +24.66s] 13101 | 2026 | 千代田区 | 39737 | 69139 | 34548 | 34591 | 5930.0 | 8936 | 48632 | 11571 | 64795 | 4344 | 16.74 | 11.66 | 1.74
+[07:24:28 +24.70s] 13102 | 2026 | 中央区 | 108424 | 191015 | 91326 | 99689 | 18709.0 | 26092 | 137723 | 27200 | 177421 | 13594 | 14.24 | 10.21 | 1.76
+[07:24:28 +24.73s] 13103 | 2026 | 港区 | 155262 | 269877 | 127056 | 142821 | 13255.0 | 36036 | 186913 | 46928 | 245976 | 23901 | 17.39 | 20.36 | 1.74
+[07:24:28 +24.78s] 13104 | 2026 | 新宿区 | 234374 | 355125 | 178409 | 176716 | 19491.0 | 29309 | 259205 | 66611 | 303768 | 51357 | 18.76 | 18.22 | 1.52
+[07:24:28 +24.83s] 13105 | 2026 | 文京区 | 132456 | 236981 | 112768 | 124213 | 20990.0 | 29415 | 163612 | 43954 | 219887 | 17094 | 18.55 | 11.29 | 1.79
+[07:24:28 +24.88s] 元DBの結合ビューと結合後DBの実テーブルが全行一致
+[07:24:28 +24.95s] 保存完了 tokyo.db 45056 bytes
+[07:24:28 +25.00s] 保存完了 tokyo_merged.db 20480 bytes
+[07:24:28 +25.06s] 保存完了 25-DB-Info.txt 5472 bytes
+[07:24:28 +25.09s] 保存完了 tokyo_merged.csv 6399 bytes
+[07:24:28 +25.14s] 保存完了 sources.txt 600 bytes
+[07:24:28 +25.17s] 正常終了 62件  ログ D:\cit\db2026\Tokyo2026-fcccbff3\progress.log

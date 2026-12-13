@@ -1,0 +1,758 @@
+﻿-- 実行SQL一覧  合計 364件
+
+-- 2/7 tokyo.db に5テーブルを作成 | tokyo.db
+-- [0001]
+BEGIN;
+-- [0002]
+CREATE TABLE population(code TEXT,year INTEGER,city TEXT,households INTEGER,population INTEGER,male INTEGER,female INTEGER,density REAL,PRIMARY KEY(code,year));
+-- [0003]
+CREATE TABLE age_total(code TEXT,year INTEGER,city TEXT,young INTEGER,working_age INTEGER,senior INTEGER,PRIMARY KEY(code,year));
+-- [0004]
+CREATE TABLE age_japanese(code TEXT,year INTEGER,city TEXT,young INTEGER,working_age INTEGER,senior INTEGER,PRIMARY KEY(code,year));
+-- [0005]
+CREATE TABLE age_foreign(code TEXT,year INTEGER,city TEXT,young INTEGER,working_age INTEGER,senior INTEGER,PRIMARY KEY(code,year));
+-- [0006]
+CREATE TABLE geography(code TEXT,year INTEGER,city TEXT,area_km2 REAL,persons_per_household REAL,PRIMARY KEY(code,year));
+-- [0007]
+COMMIT;
+
+-- 3/7 各表62件を登録・件数確認（? の値は実行ログに表示） | tokyo.db
+-- [0008]
+BEGIN;
+-- [0009]
+INSERT INTO population VALUES ('13101',2026,'千代田区',39737.0,69139.0,34548.0,34591.0,5930.0);
+-- [0010]
+INSERT INTO population VALUES ('13102',2026,'中央区',108424.0,191015.0,91326.0,99689.0,18709.0);
+-- [0011]
+INSERT INTO population VALUES ('13103',2026,'港区',155262.0,269877.0,127056.0,142821.0,13255.0);
+-- [0012]
+INSERT INTO population VALUES ('13104',2026,'新宿区',234374.0,355125.0,178409.0,176716.0,19491.0);
+-- [0013]
+INSERT INTO population VALUES ('13105',2026,'文京区',132456.0,236981.0,112768.0,124213.0,20990.0);
+-- [0014]
+INSERT INTO population VALUES ('13106',2026,'台東区',138606.0,217512.0,110430.0,107082.0,21515.0);
+-- [0015]
+INSERT INTO population VALUES ('13107',2026,'墨田区',171985.0,288833.0,142049.0,146784.0,20976.0);
+-- [0016]
+INSERT INTO population VALUES ('13108',2026,'江東区',297147.0,543193.0,266318.0,276875.0,12635.0);
+-- [0017]
+INSERT INTO population VALUES ('13109',2026,'品川区',240687.0,415644.0,203897.0,211747.0,18190.0);
+-- [0018]
+INSERT INTO population VALUES ('13110',2026,'目黒区',162902.0,282607.0,133398.0,149209.0,19264.0);
+-- [0019]
+INSERT INTO population VALUES ('13111',2026,'大田区',424146.0,745048.0,370248.0,374800.0,12044.0);
+-- [0020]
+INSERT INTO population VALUES ('13112',2026,'世田谷区',508002.0,928666.0,439436.0,489230.0,15998.0);
+-- [0021]
+INSERT INTO population VALUES ('13113',2026,'渋谷区',143708.0,230880.0,110615.0,120265.0,15280.0);
+-- [0022]
+INSERT INTO population VALUES ('13114',2026,'中野区',220969.0,343794.0,174085.0,169709.0,22052.0);
+-- [0023]
+INSERT INTO population VALUES ('13115',2026,'杉並区',339208.0,582636.0,280413.0,302223.0,17106.0);
+-- [0024]
+INSERT INTO population VALUES ('13116',2026,'豊島区',189882.0,296129.0,148214.0,147915.0,22762.0);
+-- [0025]
+INSERT INTO population VALUES ('13117',2026,'北区',216145.0,367432.0,182604.0,184828.0,17828.0);
+-- [0026]
+INSERT INTO population VALUES ('13118',2026,'荒川区',128146.0,224784.0,111626.0,113158.0,22124.0);
+-- [0027]
+INSERT INTO population VALUES ('13119',2026,'板橋区',340146.0,583528.0,285119.0,298409.0,18111.0);
+-- [0028]
+INSERT INTO population VALUES ('13120',2026,'練馬区',400678.0,750559.0,362652.0,387907.0,15611.0);
+-- [0029]
+INSERT INTO population VALUES ('13121',2026,'足立区',386004.0,703369.0,351463.0,351906.0,13209.0);
+-- [0030]
+INSERT INTO population VALUES ('13122',2026,'葛飾区',256910.0,472558.0,235322.0,237236.0,13579.0);
+-- [0031]
+INSERT INTO population VALUES ('13123',2026,'江戸川区',365465.0,697414.0,350255.0,347159.0,13976.0);
+-- [0032]
+INSERT INTO population VALUES ('13201',2026,'八王子市',288292.0,558755.0,278890.0,279865.0,2998.0);
+-- [0033]
+INSERT INTO population VALUES ('13202',2026,'立川市',98970.0,187440.0,92741.0,94699.0,7695.0);
+-- [0034]
+INSERT INTO population VALUES ('13203',2026,'武蔵野市',79598.0,147958.0,70812.0,77146.0,13475.0);
+-- [0035]
+INSERT INTO population VALUES ('13204',2026,'三鷹市',98541.0,191083.0,92873.0,98210.0,11637.0);
+-- [0036]
+INSERT INTO population VALUES ('13205',2026,'青梅市',66686.0,128569.0,64688.0,63881.0,1244.0);
+-- [0037]
+INSERT INTO population VALUES ('13206',2026,'府中市',133195.0,262162.0,130950.0,131212.0,8908.0);
+-- [0038]
+INSERT INTO population VALUES ('13207',2026,'昭島市',58698.0,116049.0,57705.0,58344.0,6693.0);
+-- [0039]
+INSERT INTO population VALUES ('13208',2026,'調布市',126527.0,241074.0,117083.0,123991.0,11171.0);
+-- [0040]
+INSERT INTO population VALUES ('13209',2026,'町田市',210593.0,430428.0,210063.0,220365.0,6016.0);
+-- [0041]
+INSERT INTO population VALUES ('13210',2026,'小金井市',64177.0,125970.0,62002.0,63968.0,11148.0);
+-- [0042]
+INSERT INTO population VALUES ('13211',2026,'小平市',98139.0,197404.0,96539.0,100865.0,9625.0);
+-- [0043]
+INSERT INTO population VALUES ('13212',2026,'日野市',95611.0,189194.0,94526.0,94668.0,6867.0);
+-- [0044]
+INSERT INTO population VALUES ('13213',2026,'東村山市',76992.0,152136.0,73987.0,78149.0,8876.0);
+-- [0045]
+INSERT INTO population VALUES ('13214',2026,'国分寺市',65376.0,130076.0,63812.0,66264.0,11350.0);
+-- [0046]
+INSERT INTO population VALUES ('13215',2026,'国立市',40356.0,76460.0,37156.0,39304.0,9382.0);
+-- [0047]
+INSERT INTO population VALUES ('13218',2026,'福生市',31802.0,56896.0,28695.0,28201.0,5600.0);
+-- [0048]
+INSERT INTO population VALUES ('13219',2026,'狛江市',43622.0,82258.0,39790.0,42468.0,12873.0);
+-- [0049]
+INSERT INTO population VALUES ('13220',2026,'東大和市',41516.0,84989.0,41575.0,43414.0,6333.0);
+-- [0050]
+INSERT INTO population VALUES ('13221',2026,'清瀬市',38150.0,75682.0,36456.0,39226.0,7398.0);
+-- [0051]
+INSERT INTO population VALUES ('13222',2026,'東久留米市',57520.0,116570.0,56433.0,60137.0,9050.0);
+-- [0052]
+INSERT INTO population VALUES ('13223',2026,'武蔵村山市',33566.0,70564.0,35082.0,35482.0,4606.0);
+-- [0053]
+INSERT INTO population VALUES ('13224',2026,'多摩市',76745.0,148248.0,72468.0,75780.0,7056.0);
+-- [0054]
+INSERT INTO population VALUES ('13225',2026,'稲城市',43900.0,94461.0,47101.0,47360.0,5257.0);
+-- [0055]
+INSERT INTO population VALUES ('13227',2026,'羽村市',26982.0,53955.0,27313.0,26642.0,5450.0);
+-- [0056]
+INSERT INTO population VALUES ('13228',2026,'あきる野市',37624.0,78559.0,39058.0,39501.0,1069.0);
+-- [0057]
+INSERT INTO population VALUES ('13229',2026,'西東京市',104176.0,207227.0,100543.0,106684.0,13157.0);
+-- [0058]
+INSERT INTO population VALUES ('13303',2026,'瑞穂町',15710.0,31968.0,16256.0,15712.0,1897.0);
+-- [0059]
+INSERT INTO population VALUES ('13305',2026,'日の出町',7515.0,15796.0,7766.0,8030.0,563.0);
+-- [0060]
+INSERT INTO population VALUES ('13307',2026,'檜原村',1096.0,1902.0,952.0,950.0,18.0);
+-- [0061]
+INSERT INTO population VALUES ('13308',2026,'奥多摩町',2447.0,4369.0,2174.0,2195.0,19.0);
+-- [0062]
+INSERT INTO population VALUES ('13361',2026,'大島町',4169.0,6589.0,3446.0,3143.0,73.0);
+-- [0063]
+INSERT INTO population VALUES ('13362',2026,'利島村',184.0,303.0,158.0,145.0,75.0);
+-- [0064]
+INSERT INTO population VALUES ('13363',2026,'新島村',1320.0,2336.0,1146.0,1190.0,85.0);
+-- [0065]
+INSERT INTO population VALUES ('13364',2026,'神津島村',915.0,1710.0,878.0,832.0,92.0);
+-- [0066]
+INSERT INTO population VALUES ('13381',2026,'三宅村',1421.0,2133.0,1194.0,939.0,39.0);
+-- [0067]
+INSERT INTO population VALUES ('13382',2026,'御蔵島村',167.0,288.0,156.0,132.0,14.0);
+-- [0068]
+INSERT INTO population VALUES ('13401',2026,'八丈町',4062.0,6652.0,3334.0,3318.0,92.0);
+-- [0069]
+INSERT INTO population VALUES ('13402',2026,'青ヶ島村',111.0,155.0,93.0,62.0,26.0);
+-- [0070]
+INSERT INTO population VALUES ('13421',2026,'小笠原村',1485.0,2461.0,1390.0,1071.0,22.0);
+-- [0071]
+SELECT count(*) FROM population;
+-- [0072]
+INSERT INTO age_total VALUES ('13101',2026,'千代田区',8936.0,48632.0,11571.0);
+-- [0073]
+INSERT INTO age_total VALUES ('13102',2026,'中央区',26092.0,137723.0,27200.0);
+-- [0074]
+INSERT INTO age_total VALUES ('13103',2026,'港区',36036.0,186913.0,46928.0);
+-- [0075]
+INSERT INTO age_total VALUES ('13104',2026,'新宿区',29309.0,259205.0,66611.0);
+-- [0076]
+INSERT INTO age_total VALUES ('13105',2026,'文京区',29415.0,163612.0,43954.0);
+-- [0077]
+INSERT INTO age_total VALUES ('13106',2026,'台東区',17512.0,155744.0,44256.0);
+-- [0078]
+INSERT INTO age_total VALUES ('13107',2026,'墨田区',27087.0,202728.0,59018.0);
+-- [0079]
+INSERT INTO age_total VALUES ('13108',2026,'江東区',63403.0,367196.0,112594.0);
+-- [0080]
+INSERT INTO age_total VALUES ('13109',2026,'品川区',46624.0,288487.0,80533.0);
+-- [0081]
+INSERT INTO age_total VALUES ('13110',2026,'目黒区',29960.0,197091.0,55556.0);
+-- [0082]
+INSERT INTO age_total VALUES ('13111',2026,'大田区',73325.0,507505.0,164218.0);
+-- [0083]
+INSERT INTO age_total VALUES ('13112',2026,'世田谷区',102079.0,634278.0,192309.0);
+-- [0084]
+INSERT INTO age_total VALUES ('13113',2026,'渋谷区',23162.0,164397.0,43321.0);
+-- [0085]
+INSERT INTO age_total VALUES ('13114',2026,'中野区',29751.0,247307.0,66736.0);
+-- [0086]
+INSERT INTO age_total VALUES ('13115',2026,'杉並区',58926.0,401985.0,121725.0);
+-- [0087]
+INSERT INTO age_total VALUES ('13116',2026,'豊島区',25738.0,214410.0,55981.0);
+-- [0088]
+INSERT INTO age_total VALUES ('13117',2026,'北区',37140.0,246750.0,83542.0);
+-- [0089]
+INSERT INTO age_total VALUES ('13118',2026,'荒川区',23081.0,153155.0,48548.0);
+-- [0090]
+INSERT INTO age_total VALUES ('13119',2026,'板橋区',56864.0,395155.0,131509.0);
+-- [0091]
+INSERT INTO age_total VALUES ('13120',2026,'練馬区',83589.0,501992.0,164978.0);
+-- [0092]
+INSERT INTO age_total VALUES ('13121',2026,'足立区',70427.0,464677.0,168265.0);
+-- [0093]
+INSERT INTO age_total VALUES ('13122',2026,'葛飾区',49708.0,309518.0,113332.0);
+-- [0094]
+INSERT INTO age_total VALUES ('13123',2026,'江戸川区',78009.0,472361.0,147044.0);
+-- [0095]
+INSERT INTO age_total VALUES ('13201',2026,'八王子市',55729.0,345985.0,157041.0);
+-- [0096]
+INSERT INTO age_total VALUES ('13202',2026,'立川市',20793.0,120160.0,46487.0);
+-- [0097]
+INSERT INTO age_total VALUES ('13203',2026,'武蔵野市',16825.0,97122.0,34011.0);
+-- [0098]
+INSERT INTO age_total VALUES ('13204',2026,'三鷹市',22647.0,125763.0,42673.0);
+-- [0099]
+INSERT INTO age_total VALUES ('13205',2026,'青梅市',11522.0,75019.0,42028.0);
+-- [0100]
+INSERT INTO age_total VALUES ('13206',2026,'府中市',30424.0,172118.0,59620.0);
+-- [0101]
+INSERT INTO age_total VALUES ('13207',2026,'昭島市',13575.0,71913.0,30561.0);
+-- [0102]
+INSERT INTO age_total VALUES ('13208',2026,'調布市',27948.0,160206.0,52920.0);
+-- [0103]
+INSERT INTO age_total VALUES ('13209',2026,'町田市',47995.0,264497.0,117936.0);
+-- [0104]
+INSERT INTO age_total VALUES ('13210',2026,'小金井市',15650.0,82771.0,27549.0);
+-- [0105]
+INSERT INTO age_total VALUES ('13211',2026,'小平市',24408.0,125498.0,47498.0);
+-- [0106]
+INSERT INTO age_total VALUES ('13212',2026,'日野市',21928.0,120516.0,46750.0);
+-- [0107]
+INSERT INTO age_total VALUES ('13213',2026,'東村山市',16686.0,94048.0,41402.0);
+-- [0108]
+INSERT INTO age_total VALUES ('13214',2026,'国分寺市',16133.0,84888.0,29055.0);
+-- [0109]
+INSERT INTO age_total VALUES ('13215',2026,'国立市',8122.0,49327.0,19011.0);
+-- [0110]
+INSERT INTO age_total VALUES ('13218',2026,'福生市',5318.0,35909.0,15669.0);
+-- [0111]
+INSERT INTO age_total VALUES ('13219',2026,'狛江市',9416.0,52895.0,19947.0);
+-- [0112]
+INSERT INTO age_total VALUES ('13220',2026,'東大和市',9745.0,51582.0,23662.0);
+-- [0113]
+INSERT INTO age_total VALUES ('13221',2026,'清瀬市',8462.0,46296.0,20924.0);
+-- [0114]
+INSERT INTO age_total VALUES ('13222',2026,'東久留米市',13464.0,69335.0,33771.0);
+-- [0115]
+INSERT INTO age_total VALUES ('13223',2026,'武蔵村山市',8132.0,43322.0,19110.0);
+-- [0116]
+INSERT INTO age_total VALUES ('13224',2026,'多摩市',14856.0,89788.0,43604.0);
+-- [0117]
+INSERT INTO age_total VALUES ('13225',2026,'稲城市',12562.0,60833.0,21066.0);
+-- [0118]
+INSERT INTO age_total VALUES ('13227',2026,'羽村市',5685.0,33622.0,14648.0);
+-- [0119]
+INSERT INTO age_total VALUES ('13228',2026,'あきる野市',8407.0,45930.0,24222.0);
+-- [0120]
+INSERT INTO age_total VALUES ('13229',2026,'西東京市',23886.0,132201.0,51140.0);
+-- [0121]
+INSERT INTO age_total VALUES ('13303',2026,'瑞穂町',3163.0,19146.0,9659.0);
+-- [0122]
+INSERT INTO age_total VALUES ('13305',2026,'日の出町',1801.0,8196.0,5799.0);
+-- [0123]
+INSERT INTO age_total VALUES ('13307',2026,'檜原村',126.0,750.0,1026.0);
+-- [0124]
+INSERT INTO age_total VALUES ('13308',2026,'奥多摩町',283.0,1740.0,2346.0);
+-- [0125]
+INSERT INTO age_total VALUES ('13361',2026,'大島町',578.0,3466.0,2545.0);
+-- [0126]
+INSERT INTO age_total VALUES ('13362',2026,'利島村',33.0,199.0,71.0);
+-- [0127]
+INSERT INTO age_total VALUES ('13363',2026,'新島村',221.0,1169.0,946.0);
+-- [0128]
+INSERT INTO age_total VALUES ('13364',2026,'神津島村',227.0,884.0,599.0);
+-- [0129]
+INSERT INTO age_total VALUES ('13381',2026,'三宅村',199.0,1087.0,847.0);
+-- [0130]
+INSERT INTO age_total VALUES ('13382',2026,'御蔵島村',44.0,185.0,59.0);
+-- [0131]
+INSERT INTO age_total VALUES ('13401',2026,'八丈町',707.0,3294.0,2651.0);
+-- [0132]
+INSERT INTO age_total VALUES ('13402',2026,'青ヶ島村',15.0,104.0,36.0);
+-- [0133]
+INSERT INTO age_total VALUES ('13421',2026,'小笠原村',337.0,1703.0,421.0);
+-- [0134]
+SELECT count(*) FROM age_total;
+-- [0135]
+INSERT INTO age_japanese VALUES ('13101',2026,'千代田区',8604.0,44844.0,11347.0);
+-- [0136]
+INSERT INTO age_japanese VALUES ('13102',2026,'中央区',24615.0,126320.0,26486.0);
+-- [0137]
+INSERT INTO age_japanese VALUES ('13103',2026,'港区',33112.0,167477.0,45387.0);
+-- [0138]
+INSERT INTO age_japanese VALUES ('13104',2026,'新宿区',26371.0,212879.0,64518.0);
+-- [0139]
+INSERT INTO age_japanese VALUES ('13105',2026,'文京区',28083.0,148469.0,43335.0);
+-- [0140]
+INSERT INTO age_japanese VALUES ('13106',2026,'台東区',16448.0,136510.0,43208.0);
+-- [0141]
+INSERT INTO age_japanese VALUES ('13107',2026,'墨田区',25986.0,186809.0,58232.0);
+-- [0142]
+INSERT INTO age_japanese VALUES ('13108',2026,'江東区',58383.0,332958.0,110465.0);
+-- [0143]
+INSERT INTO age_japanese VALUES ('13109',2026,'品川区',45304.0,272869.0,79483.0);
+-- [0144]
+INSERT INTO age_japanese VALUES ('13110',2026,'目黒区',29128.0,186401.0,54818.0);
+-- [0145]
+INSERT INTO age_japanese VALUES ('13111',2026,'大田区',70495.0,477605.0,162432.0);
+-- [0146]
+INSERT INTO age_japanese VALUES ('13112',2026,'世田谷区',100159.0,607053.0,190682.0);
+-- [0147]
+INSERT INTO age_japanese VALUES ('13113',2026,'渋谷区',22301.0,152741.0,42558.0);
+-- [0148]
+INSERT INTO age_japanese VALUES ('13114',2026,'中野区',28442.0,222238.0,65969.0);
+-- [0149]
+INSERT INTO age_japanese VALUES ('13115',2026,'杉並区',57619.0,378979.0,120763.0);
+-- [0150]
+INSERT INTO age_japanese VALUES ('13116',2026,'豊島区',23981.0,178609.0,54955.0);
+-- [0151]
+INSERT INTO age_japanese VALUES ('13117',2026,'北区',34177.0,215597.0,82362.0);
+-- [0152]
+INSERT INTO age_japanese VALUES ('13118',2026,'荒川区',21260.0,131112.0,46836.0);
+-- [0153]
+INSERT INTO age_japanese VALUES ('13119',2026,'板橋区',53794.0,358660.0,129914.0);
+-- [0154]
+INSERT INTO age_japanese VALUES ('13120',2026,'練馬区',81362.0,475954.0,163581.0);
+-- [0155]
+INSERT INTO age_japanese VALUES ('13121',2026,'足立区',65334.0,424716.0,165029.0);
+-- [0156]
+INSERT INTO age_japanese VALUES ('13122',2026,'葛飾区',46124.0,282069.0,111824.0);
+-- [0157]
+INSERT INTO age_japanese VALUES ('13123',2026,'江戸川区',71009.0,428510.0,145124.0);
+-- [0158]
+INSERT INTO age_japanese VALUES ('13201',2026,'八王子市',54430.0,329458.0,156155.0);
+-- [0159]
+INSERT INTO age_japanese VALUES ('13202',2026,'立川市',20316.0,114514.0,46019.0);
+-- [0160]
+INSERT INTO age_japanese VALUES ('13203',2026,'武蔵野市',16470.0,93365.0,33796.0);
+-- [0161]
+INSERT INTO age_japanese VALUES ('13204',2026,'三鷹市',22293.0,121212.0,42359.0);
+-- [0162]
+INSERT INTO age_japanese VALUES ('13205',2026,'青梅市',11272.0,72038.0,41799.0);
+-- [0163]
+INSERT INTO age_japanese VALUES ('13206',2026,'府中市',29886.0,166107.0,59247.0);
+-- [0164]
+INSERT INTO age_japanese VALUES ('13207',2026,'昭島市',13268.0,68607.0,30240.0);
+-- [0165]
+INSERT INTO age_japanese VALUES ('13208',2026,'調布市',27576.0,154844.0,52437.0);
+-- [0166]
+INSERT INTO age_japanese VALUES ('13209',2026,'町田市',46832.0,255295.0,117355.0);
+-- [0167]
+INSERT INTO age_japanese VALUES ('13210',2026,'小金井市',15261.0,79159.0,27415.0);
+-- [0168]
+INSERT INTO age_japanese VALUES ('13211',2026,'小平市',23912.0,119440.0,47175.0);
+-- [0169]
+INSERT INTO age_japanese VALUES ('13212',2026,'日野市',21609.0,116530.0,46538.0);
+-- [0170]
+INSERT INTO age_japanese VALUES ('13213',2026,'東村山市',16244.0,90050.0,41179.0);
+-- [0171]
+INSERT INTO age_japanese VALUES ('13214',2026,'国分寺市',15801.0,81776.0,28896.0);
+-- [0172]
+INSERT INTO age_japanese VALUES ('13215',2026,'国立市',7942.0,47457.0,18878.0);
+-- [0173]
+INSERT INTO age_japanese VALUES ('13218',2026,'福生市',4888.0,31496.0,15412.0);
+-- [0174]
+INSERT INTO age_japanese VALUES ('13219',2026,'狛江市',9299.0,51173.0,19864.0);
+-- [0175]
+INSERT INTO age_japanese VALUES ('13220',2026,'東大和市',9642.0,50303.0,23493.0);
+-- [0176]
+INSERT INTO age_japanese VALUES ('13221',2026,'清瀬市',8307.0,44654.0,20787.0);
+-- [0177]
+INSERT INTO age_japanese VALUES ('13222',2026,'東久留米市',13101.0,66634.0,33570.0);
+-- [0178]
+INSERT INTO age_japanese VALUES ('13223',2026,'武蔵村山市',7933.0,41343.0,18954.0);
+-- [0179]
+INSERT INTO age_japanese VALUES ('13224',2026,'多摩市',14592.0,86260.0,43362.0);
+-- [0180]
+INSERT INTO age_japanese VALUES ('13225',2026,'稲城市',12327.0,58977.0,20934.0);
+-- [0181]
+INSERT INTO age_japanese VALUES ('13227',2026,'羽村市',5516.0,31697.0,14497.0);
+-- [0182]
+INSERT INTO age_japanese VALUES ('13228',2026,'あきる野市',8306.0,44486.0,24110.0);
+-- [0183]
+INSERT INTO age_japanese VALUES ('13229',2026,'西東京市',23240.0,125958.0,50772.0);
+-- [0184]
+INSERT INTO age_japanese VALUES ('13303',2026,'瑞穂町',3078.0,18063.0,9585.0);
+-- [0185]
+INSERT INTO age_japanese VALUES ('13305',2026,'日の出町',1788.0,8043.0,5790.0);
+-- [0186]
+INSERT INTO age_japanese VALUES ('13307',2026,'檜原村',124.0,740.0,1023.0);
+-- [0187]
+INSERT INTO age_japanese VALUES ('13308',2026,'奥多摩町',280.0,1659.0,2342.0);
+-- [0188]
+INSERT INTO age_japanese VALUES ('13361',2026,'大島町',576.0,3323.0,2540.0);
+-- [0189]
+INSERT INTO age_japanese VALUES ('13362',2026,'利島村',33.0,189.0,70.0);
+-- [0190]
+INSERT INTO age_japanese VALUES ('13363',2026,'新島村',221.0,1152.0,943.0);
+-- [0191]
+INSERT INTO age_japanese VALUES ('13364',2026,'神津島村',227.0,871.0,599.0);
+-- [0192]
+INSERT INTO age_japanese VALUES ('13381',2026,'三宅村',199.0,1046.0,844.0);
+-- [0193]
+INSERT INTO age_japanese VALUES ('13382',2026,'御蔵島村',44.0,181.0,59.0);
+-- [0194]
+INSERT INTO age_japanese VALUES ('13401',2026,'八丈町',705.0,3200.0,2626.0);
+-- [0195]
+INSERT INTO age_japanese VALUES ('13402',2026,'青ヶ島村',15.0,104.0,36.0);
+-- [0196]
+INSERT INTO age_japanese VALUES ('13421',2026,'小笠原村',337.0,1664.0,415.0);
+-- [0197]
+SELECT count(*) FROM age_japanese;
+-- [0198]
+INSERT INTO age_foreign VALUES ('13101',2026,'千代田区',332.0,3788.0,224.0);
+-- [0199]
+INSERT INTO age_foreign VALUES ('13102',2026,'中央区',1477.0,11403.0,714.0);
+-- [0200]
+INSERT INTO age_foreign VALUES ('13103',2026,'港区',2924.0,19436.0,1541.0);
+-- [0201]
+INSERT INTO age_foreign VALUES ('13104',2026,'新宿区',2938.0,46326.0,2093.0);
+-- [0202]
+INSERT INTO age_foreign VALUES ('13105',2026,'文京区',1332.0,15143.0,619.0);
+-- [0203]
+INSERT INTO age_foreign VALUES ('13106',2026,'台東区',1064.0,19234.0,1048.0);
+-- [0204]
+INSERT INTO age_foreign VALUES ('13107',2026,'墨田区',1101.0,15919.0,786.0);
+-- [0205]
+INSERT INTO age_foreign VALUES ('13108',2026,'江東区',5020.0,34238.0,2129.0);
+-- [0206]
+INSERT INTO age_foreign VALUES ('13109',2026,'品川区',1320.0,15618.0,1050.0);
+-- [0207]
+INSERT INTO age_foreign VALUES ('13110',2026,'目黒区',832.0,10690.0,738.0);
+-- [0208]
+INSERT INTO age_foreign VALUES ('13111',2026,'大田区',2830.0,29900.0,1786.0);
+-- [0209]
+INSERT INTO age_foreign VALUES ('13112',2026,'世田谷区',1920.0,27225.0,1627.0);
+-- [0210]
+INSERT INTO age_foreign VALUES ('13113',2026,'渋谷区',861.0,11656.0,763.0);
+-- [0211]
+INSERT INTO age_foreign VALUES ('13114',2026,'中野区',1309.0,25069.0,767.0);
+-- [0212]
+INSERT INTO age_foreign VALUES ('13115',2026,'杉並区',1307.0,23006.0,962.0);
+-- [0213]
+INSERT INTO age_foreign VALUES ('13116',2026,'豊島区',1757.0,35801.0,1026.0);
+-- [0214]
+INSERT INTO age_foreign VALUES ('13117',2026,'北区',2963.0,31153.0,1180.0);
+-- [0215]
+INSERT INTO age_foreign VALUES ('13118',2026,'荒川区',1821.0,22043.0,1712.0);
+-- [0216]
+INSERT INTO age_foreign VALUES ('13119',2026,'板橋区',3070.0,36495.0,1595.0);
+-- [0217]
+INSERT INTO age_foreign VALUES ('13120',2026,'練馬区',2227.0,26038.0,1397.0);
+-- [0218]
+INSERT INTO age_foreign VALUES ('13121',2026,'足立区',5093.0,39961.0,3236.0);
+-- [0219]
+INSERT INTO age_foreign VALUES ('13122',2026,'葛飾区',3584.0,27449.0,1508.0);
+-- [0220]
+INSERT INTO age_foreign VALUES ('13123',2026,'江戸川区',7000.0,43851.0,1920.0);
+-- [0221]
+INSERT INTO age_foreign VALUES ('13201',2026,'八王子市',1299.0,16527.0,886.0);
+-- [0222]
+INSERT INTO age_foreign VALUES ('13202',2026,'立川市',477.0,5646.0,468.0);
+-- [0223]
+INSERT INTO age_foreign VALUES ('13203',2026,'武蔵野市',355.0,3757.0,215.0);
+-- [0224]
+INSERT INTO age_foreign VALUES ('13204',2026,'三鷹市',354.0,4551.0,314.0);
+-- [0225]
+INSERT INTO age_foreign VALUES ('13205',2026,'青梅市',250.0,2981.0,229.0);
+-- [0226]
+INSERT INTO age_foreign VALUES ('13206',2026,'府中市',538.0,6011.0,373.0);
+-- [0227]
+INSERT INTO age_foreign VALUES ('13207',2026,'昭島市',307.0,3306.0,321.0);
+-- [0228]
+INSERT INTO age_foreign VALUES ('13208',2026,'調布市',372.0,5362.0,483.0);
+-- [0229]
+INSERT INTO age_foreign VALUES ('13209',2026,'町田市',1163.0,9202.0,581.0);
+-- [0230]
+INSERT INTO age_foreign VALUES ('13210',2026,'小金井市',389.0,3612.0,134.0);
+-- [0231]
+INSERT INTO age_foreign VALUES ('13211',2026,'小平市',496.0,6058.0,323.0);
+-- [0232]
+INSERT INTO age_foreign VALUES ('13212',2026,'日野市',319.0,3986.0,212.0);
+-- [0233]
+INSERT INTO age_foreign VALUES ('13213',2026,'東村山市',442.0,3998.0,223.0);
+-- [0234]
+INSERT INTO age_foreign VALUES ('13214',2026,'国分寺市',332.0,3112.0,159.0);
+-- [0235]
+INSERT INTO age_foreign VALUES ('13215',2026,'国立市',180.0,1870.0,133.0);
+-- [0236]
+INSERT INTO age_foreign VALUES ('13218',2026,'福生市',430.0,4413.0,257.0);
+-- [0237]
+INSERT INTO age_foreign VALUES ('13219',2026,'狛江市',117.0,1722.0,83.0);
+-- [0238]
+INSERT INTO age_foreign VALUES ('13220',2026,'東大和市',103.0,1279.0,169.0);
+-- [0239]
+INSERT INTO age_foreign VALUES ('13221',2026,'清瀬市',155.0,1642.0,137.0);
+-- [0240]
+INSERT INTO age_foreign VALUES ('13222',2026,'東久留米市',363.0,2701.0,201.0);
+-- [0241]
+INSERT INTO age_foreign VALUES ('13223',2026,'武蔵村山市',199.0,1979.0,156.0);
+-- [0242]
+INSERT INTO age_foreign VALUES ('13224',2026,'多摩市',264.0,3528.0,242.0);
+-- [0243]
+INSERT INTO age_foreign VALUES ('13225',2026,'稲城市',235.0,1856.0,132.0);
+-- [0244]
+INSERT INTO age_foreign VALUES ('13227',2026,'羽村市',169.0,1925.0,151.0);
+-- [0245]
+INSERT INTO age_foreign VALUES ('13228',2026,'あきる野市',101.0,1444.0,112.0);
+-- [0246]
+INSERT INTO age_foreign VALUES ('13229',2026,'西東京市',646.0,6243.0,368.0);
+-- [0247]
+INSERT INTO age_foreign VALUES ('13303',2026,'瑞穂町',85.0,1083.0,74.0);
+-- [0248]
+INSERT INTO age_foreign VALUES ('13305',2026,'日の出町',13.0,153.0,9.0);
+-- [0249]
+INSERT INTO age_foreign VALUES ('13307',2026,'檜原村',2.0,10.0,3.0);
+-- [0250]
+INSERT INTO age_foreign VALUES ('13308',2026,'奥多摩町',3.0,81.0,4.0);
+-- [0251]
+INSERT INTO age_foreign VALUES ('13361',2026,'大島町',2.0,143.0,5.0);
+-- [0252]
+INSERT INTO age_foreign VALUES ('13362',2026,'利島村',0,10.0,1.0);
+-- [0253]
+INSERT INTO age_foreign VALUES ('13363',2026,'新島村',0,17.0,3.0);
+-- [0254]
+INSERT INTO age_foreign VALUES ('13364',2026,'神津島村',0,13.0,0);
+-- [0255]
+INSERT INTO age_foreign VALUES ('13381',2026,'三宅村',0,41.0,3.0);
+-- [0256]
+INSERT INTO age_foreign VALUES ('13382',2026,'御蔵島村',0,4.0,0);
+-- [0257]
+INSERT INTO age_foreign VALUES ('13401',2026,'八丈町',2.0,94.0,25.0);
+-- [0258]
+INSERT INTO age_foreign VALUES ('13402',2026,'青ヶ島村',0,0,0);
+-- [0259]
+INSERT INTO age_foreign VALUES ('13421',2026,'小笠原村',0,39.0,6.0);
+-- [0260]
+SELECT count(*) FROM age_foreign;
+-- [0261]
+INSERT INTO geography VALUES ('13101',2026,'千代田区',11.66,1.74);
+-- [0262]
+INSERT INTO geography VALUES ('13102',2026,'中央区',10.21,1.76);
+-- [0263]
+INSERT INTO geography VALUES ('13103',2026,'港区',20.36,1.74);
+-- [0264]
+INSERT INTO geography VALUES ('13104',2026,'新宿区',18.22,1.52);
+-- [0265]
+INSERT INTO geography VALUES ('13105',2026,'文京区',11.29,1.79);
+-- [0266]
+INSERT INTO geography VALUES ('13106',2026,'台東区',10.11,1.57);
+-- [0267]
+INSERT INTO geography VALUES ('13107',2026,'墨田区',13.77,1.68);
+-- [0268]
+INSERT INTO geography VALUES ('13108',2026,'江東区',42.99,1.83);
+-- [0269]
+INSERT INTO geography VALUES ('13109',2026,'品川区',22.85,1.73);
+-- [0270]
+INSERT INTO geography VALUES ('13110',2026,'目黒区',14.67,1.73);
+-- [0271]
+INSERT INTO geography VALUES ('13111',2026,'大田区',61.86,1.76);
+-- [0272]
+INSERT INTO geography VALUES ('13112',2026,'世田谷区',58.05,1.83);
+-- [0273]
+INSERT INTO geography VALUES ('13113',2026,'渋谷区',15.11,1.61);
+-- [0274]
+INSERT INTO geography VALUES ('13114',2026,'中野区',15.59,1.56);
+-- [0275]
+INSERT INTO geography VALUES ('13115',2026,'杉並区',34.06,1.72);
+-- [0276]
+INSERT INTO geography VALUES ('13116',2026,'豊島区',13.01,1.56);
+-- [0277]
+INSERT INTO geography VALUES ('13117',2026,'北区',20.61,1.7);
+-- [0278]
+INSERT INTO geography VALUES ('13118',2026,'荒川区',10.16,1.75);
+-- [0279]
+INSERT INTO geography VALUES ('13119',2026,'板橋区',32.22,1.72);
+-- [0280]
+INSERT INTO geography VALUES ('13120',2026,'練馬区',48.08,1.87);
+-- [0281]
+INSERT INTO geography VALUES ('13121',2026,'足立区',53.25,1.82);
+-- [0282]
+INSERT INTO geography VALUES ('13122',2026,'葛飾区',34.8,1.84);
+-- [0283]
+INSERT INTO geography VALUES ('13123',2026,'江戸川区',49.9,1.91);
+-- [0284]
+INSERT INTO geography VALUES ('13201',2026,'八王子市',186.38,1.94);
+-- [0285]
+INSERT INTO geography VALUES ('13202',2026,'立川市',24.36,1.89);
+-- [0286]
+INSERT INTO geography VALUES ('13203',2026,'武蔵野市',10.98,1.86);
+-- [0287]
+INSERT INTO geography VALUES ('13204',2026,'三鷹市',16.42,1.94);
+-- [0288]
+INSERT INTO geography VALUES ('13205',2026,'青梅市',103.31,1.93);
+-- [0289]
+INSERT INTO geography VALUES ('13206',2026,'府中市',29.43,1.97);
+-- [0290]
+INSERT INTO geography VALUES ('13207',2026,'昭島市',17.34,1.98);
+-- [0291]
+INSERT INTO geography VALUES ('13208',2026,'調布市',21.58,1.91);
+-- [0292]
+INSERT INTO geography VALUES ('13209',2026,'町田市',71.55,2.04);
+-- [0293]
+INSERT INTO geography VALUES ('13210',2026,'小金井市',11.3,1.96);
+-- [0294]
+INSERT INTO geography VALUES ('13211',2026,'小平市',20.51,2.01);
+-- [0295]
+INSERT INTO geography VALUES ('13212',2026,'日野市',27.55,1.98);
+-- [0296]
+INSERT INTO geography VALUES ('13213',2026,'東村山市',17.14,1.98);
+-- [0297]
+INSERT INTO geography VALUES ('13214',2026,'国分寺市',11.46,1.99);
+-- [0298]
+INSERT INTO geography VALUES ('13215',2026,'国立市',8.15,1.89);
+-- [0299]
+INSERT INTO geography VALUES ('13218',2026,'福生市',10.16,1.79);
+-- [0300]
+INSERT INTO geography VALUES ('13219',2026,'狛江市',6.39,1.89);
+-- [0301]
+INSERT INTO geography VALUES ('13220',2026,'東大和市',13.42,2.05);
+-- [0302]
+INSERT INTO geography VALUES ('13221',2026,'清瀬市',10.23,1.98);
+-- [0303]
+INSERT INTO geography VALUES ('13222',2026,'東久留米市',12.88,2.03);
+-- [0304]
+INSERT INTO geography VALUES ('13223',2026,'武蔵村山市',15.32,2.1);
+-- [0305]
+INSERT INTO geography VALUES ('13224',2026,'多摩市',21.01,1.93);
+-- [0306]
+INSERT INTO geography VALUES ('13225',2026,'稲城市',17.97,2.15);
+-- [0307]
+INSERT INTO geography VALUES ('13227',2026,'羽村市',9.9,2.0);
+-- [0308]
+INSERT INTO geography VALUES ('13228',2026,'あきる野市',73.47,2.09);
+-- [0309]
+INSERT INTO geography VALUES ('13229',2026,'西東京市',15.75,1.99);
+-- [0310]
+INSERT INTO geography VALUES ('13303',2026,'瑞穂町',16.85,2.03);
+-- [0311]
+INSERT INTO geography VALUES ('13305',2026,'日の出町',28.07,2.1);
+-- [0312]
+INSERT INTO geography VALUES ('13307',2026,'檜原村',105.41,1.74);
+-- [0313]
+INSERT INTO geography VALUES ('13308',2026,'奥多摩町',225.53,1.79);
+-- [0314]
+INSERT INTO geography VALUES ('13361',2026,'大島町',90.76,1.58);
+-- [0315]
+INSERT INTO geography VALUES ('13362',2026,'利島村',4.04,1.65);
+-- [0316]
+INSERT INTO geography VALUES ('13363',2026,'新島村',27.54,1.77);
+-- [0317]
+INSERT INTO geography VALUES ('13364',2026,'神津島村',18.58,1.87);
+-- [0318]
+INSERT INTO geography VALUES ('13381',2026,'三宅村',55.26,1.5);
+-- [0319]
+INSERT INTO geography VALUES ('13382',2026,'御蔵島村',20.39,1.72);
+-- [0320]
+INSERT INTO geography VALUES ('13401',2026,'八丈町',72.24,1.64);
+-- [0321]
+INSERT INTO geography VALUES ('13402',2026,'青ヶ島村',5.95,1.4);
+-- [0322]
+INSERT INTO geography VALUES ('13421',2026,'小笠原村',113.04,1.66);
+-- [0323]
+SELECT count(*) FROM geography;
+-- [0324]
+COMMIT;
+
+-- 4/7 地域コード・年でJOINし、mergedビューを作成 | tokyo.db
+-- [0325]
+SELECT count(*) FROM population JOIN age_total USING(code,year);
+-- [0326]
+SELECT count(*) FROM population JOIN age_total USING(code,year) JOIN age_japanese USING(code,year);
+-- [0327]
+SELECT count(*) FROM population JOIN age_total USING(code,year) JOIN age_japanese USING(code,year) JOIN age_foreign USING(code,year);
+-- [0328]
+SELECT count(*) FROM population JOIN age_total USING(code,year) JOIN age_japanese USING(code,year) JOIN age_foreign USING(code,year) JOIN geography USING(code,year);
+-- [0329]
+CREATE VIEW merged AS SELECT p.*,a.young,a.working_age,a.senior,
+j.young+j.working_age+j.senior AS japanese_population,
+f.young+f.working_age+f.senior AS foreign_population,
+round(100.0*a.senior/p.population,2) AS senior_pct,
+g.area_km2,g.persons_per_household
+FROM population p JOIN age_total a USING(code,year)
+JOIN age_japanese j USING(code,year)
+JOIN age_foreign f USING(code,year)
+JOIN geography g USING(code,year);
+
+-- 5/7 人口・結合結果の検算とCSV出力 | tokyo.db
+-- [0330]
+SELECT code,city,population,young+working_age+senior,japanese_population+foreign_population,male+female FROM merged ORDER BY code;
+-- [0331]
+SELECT count(*),sum(population) FROM merged WHERE population=young+working_age+senior AND population=japanese_population+foreign_population AND population=male+female;
+-- [0332]
+SELECT * FROM merged ORDER BY code;
+
+-- 6/7 tokyo_merged.db に実テーブルと一意索引を作成 | tokyo_merged.db
+-- [0333]
+ATTACH DATABASE 'D:\cit\db2026\Tokyo2026-th7cgciu\tokyo.db' AS src;
+-- [0334]
+CREATE TABLE main.merged AS SELECT * FROM src.merged ORDER BY code;
+-- [0335]
+CREATE UNIQUE INDEX merged_key ON merged(code,year);
+
+-- 7/7 両DBの定義・整合性・先頭5行・全行一致を確認し保存（結合後DBはmergedのみ） | tokyo.db
+-- [0336]
+SELECT sql FROM sqlite_master
+            WHERE sql IS NOT NULL AND name NOT GLOB 'sqlite_*'
+            ORDER BY CASE type WHEN 'table' THEN 1 WHEN 'view' THEN 2
+            WHEN 'index' THEN 3 ELSE 4 END, name;
+-- [0337]
+PRAGMA integrity_check;
+-- [0338]
+SELECT type,name FROM sqlite_master WHERE type IN ('table','view') ORDER BY type,name;
+-- [0339]
+PRAGMA table_info(age_foreign);
+-- [0340]
+SELECT count(*) FROM age_foreign;
+-- [0341]
+SELECT * FROM age_foreign ORDER BY code LIMIT 5;
+-- [0342]
+PRAGMA table_info(age_japanese);
+-- [0343]
+SELECT count(*) FROM age_japanese;
+-- [0344]
+SELECT * FROM age_japanese ORDER BY code LIMIT 5;
+-- [0345]
+PRAGMA table_info(age_total);
+-- [0346]
+SELECT count(*) FROM age_total;
+-- [0347]
+SELECT * FROM age_total ORDER BY code LIMIT 5;
+-- [0348]
+PRAGMA table_info(geography);
+-- [0349]
+SELECT count(*) FROM geography;
+-- [0350]
+SELECT * FROM geography ORDER BY code LIMIT 5;
+-- [0351]
+PRAGMA table_info(population);
+-- [0352]
+SELECT count(*) FROM population;
+-- [0353]
+SELECT * FROM population ORDER BY code LIMIT 5;
+-- [0354]
+PRAGMA table_info(merged);
+-- [0355]
+SELECT count(*) FROM merged;
+-- [0356]
+SELECT * FROM merged ORDER BY code LIMIT 5;
+-- [0357]
+SELECT * FROM merged ORDER BY code;
+
+-- 7/7 両DBの定義・整合性・先頭5行・全行一致を確認し保存（結合後DBはmergedのみ） | tokyo_merged.db
+-- [0358]
+SELECT sql FROM sqlite_master
+            WHERE sql IS NOT NULL AND name NOT GLOB 'sqlite_*'
+            ORDER BY CASE type WHEN 'table' THEN 1 WHEN 'view' THEN 2
+            WHEN 'index' THEN 3 ELSE 4 END, name;
+-- [0359]
+PRAGMA integrity_check;
+-- [0360]
+SELECT type,name FROM sqlite_master WHERE type IN ('table','view') ORDER BY type,name;
+-- [0361]
+PRAGMA table_info(merged);
+-- [0362]
+SELECT count(*) FROM merged;
+-- [0363]
+SELECT * FROM merged ORDER BY code LIMIT 5;
+-- [0364]
+SELECT * FROM merged ORDER BY code;
+-- BEGIN; 2件 / CREATE 8件 / COMMIT; 2件 / INSERT 310件 / SELECT 32件 / ATTACH 1件 / PRAGMA 9件

@@ -1,0 +1,7 @@
+Source: Tokyo Metropolitan Government, Resident Register, 2026-01-01. Tables 1, 3-1, 3-2, 3-3, 4. Joined and processed. Hyphens in counts treated as zero.
+https://www.toukei.metro.tokyo.lg.jp/juukiy/2026/jy26000001.htm
+population https://www.toukei.metro.tokyo.lg.jp/juukiy/2026/jy26qv0100.csv
+age_total https://www.toukei.metro.tokyo.lg.jp/juukiy/2026/jy26qv0301.csv
+age_japanese https://www.toukei.metro.tokyo.lg.jp/juukiy/2026/jy26qv0302.csv
+age_foreign https://www.toukei.metro.tokyo.lg.jp/juukiy/2026/jy26qv0303.csv
+geography https://www.toukei.metro.tokyo.lg.jp/juukiy/2026/jy26qv0400.csv

@@ -1,0 +1,89 @@
+﻿=== D:\cit\db2026\Tokyo2026-0y8i1ty5\tokyo.db | .schema | 6 definitions ===
+CREATE TABLE age_foreign(code TEXT,year INTEGER,city TEXT,young INTEGER,working_age INTEGER,senior INTEGER,PRIMARY KEY(code,year));
+CREATE TABLE age_japanese(code TEXT,year INTEGER,city TEXT,young INTEGER,working_age INTEGER,senior INTEGER,PRIMARY KEY(code,year));
+CREATE TABLE age_total(code TEXT,year INTEGER,city TEXT,young INTEGER,working_age INTEGER,senior INTEGER,PRIMARY KEY(code,year));
+CREATE TABLE geography(code TEXT,year INTEGER,city TEXT,area_km2 REAL,persons_per_household REAL,PRIMARY KEY(code,year));
+CREATE TABLE population(code TEXT,year INTEGER,city TEXT,households INTEGER,population INTEGER,male INTEGER,female INTEGER,density REAL,PRIMARY KEY(code,year));
+CREATE VIEW merged AS SELECT p.*,a.young,a.working_age,a.senior,
+j.young+j.working_age+j.senior AS japanese_population,
+f.young+f.working_age+f.senior AS foreign_population,
+round(100.0*a.senior/p.population,2) AS senior_pct,
+g.area_km2,g.persons_per_household
+FROM population p JOIN age_total a USING(code,year)
+JOIN age_japanese j USING(code,year)
+JOIN age_foreign f USING(code,year)
+JOIN geography g USING(code,year);
+Saved: D:\cit\db2026\Tokyo2026-0y8i1ty5\tokyo_schema.sql
+=== tokyo.db | 45056 bytes | integrity_check=ok ===
+table age_foreign | 62行 6列
+code | year | city | young | working_age | senior
+13101 | 2026 | 千代田区 | 332 | 3788 | 224
+13102 | 2026 | 中央区 | 1477 | 11403 | 714
+13103 | 2026 | 港区 | 2924 | 19436 | 1541
+13104 | 2026 | 新宿区 | 2938 | 46326 | 2093
+13105 | 2026 | 文京区 | 1332 | 15143 | 619
+table age_japanese | 62行 6列
+code | year | city | young | working_age | senior
+13101 | 2026 | 千代田区 | 8604 | 44844 | 11347
+13102 | 2026 | 中央区 | 24615 | 126320 | 26486
+13103 | 2026 | 港区 | 33112 | 167477 | 45387
+13104 | 2026 | 新宿区 | 26371 | 212879 | 64518
+13105 | 2026 | 文京区 | 28083 | 148469 | 43335
+table age_total | 62行 6列
+code | year | city | young | working_age | senior
+13101 | 2026 | 千代田区 | 8936 | 48632 | 11571
+13102 | 2026 | 中央区 | 26092 | 137723 | 27200
+13103 | 2026 | 港区 | 36036 | 186913 | 46928
+13104 | 2026 | 新宿区 | 29309 | 259205 | 66611
+13105 | 2026 | 文京区 | 29415 | 163612 | 43954
+table geography | 62行 5列
+code | year | city | area_km2 | persons_per_household
+13101 | 2026 | 千代田区 | 11.66 | 1.74
+13102 | 2026 | 中央区 | 10.21 | 1.76
+13103 | 2026 | 港区 | 20.36 | 1.74
+13104 | 2026 | 新宿区 | 18.22 | 1.52
+13105 | 2026 | 文京区 | 11.29 | 1.79
+table population | 62行 8列
+code | year | city | households | population | male | female | density
+13101 | 2026 | 千代田区 | 39737 | 69139 | 34548 | 34591 | 5930.0
+13102 | 2026 | 中央区 | 108424 | 191015 | 91326 | 99689 | 18709.0
+13103 | 2026 | 港区 | 155262 | 269877 | 127056 | 142821 | 13255.0
+13104 | 2026 | 新宿区 | 234374 | 355125 | 178409 | 176716 | 19491.0
+13105 | 2026 | 文京区 | 132456 | 236981 | 112768 | 124213 | 20990.0
+view merged | 62行 16列
+code | year | city | households | population | male | female | density | young | working_age | senior | japanese_population | foreign_population | senior_pct | area_km2 | persons_per_household
+13101 | 2026 | 千代田区 | 39737 | 69139 | 34548 | 34591 | 5930.0 | 8936 | 48632 | 11571 | 64795 | 4344 | 16.74 | 11.66 | 1.74
+13102 | 2026 | 中央区 | 108424 | 191015 | 91326 | 99689 | 18709.0 | 26092 | 137723 | 27200 | 177421 | 13594 | 14.24 | 10.21 | 1.76
+13103 | 2026 | 港区 | 155262 | 269877 | 127056 | 142821 | 13255.0 | 36036 | 186913 | 46928 | 245976 | 23901 | 17.39 | 20.36 | 1.74
+13104 | 2026 | 新宿区 | 234374 | 355125 | 178409 | 176716 | 19491.0 | 29309 | 259205 | 66611 | 303768 | 51357 | 18.76 | 18.22 | 1.52
+13105 | 2026 | 文京区 | 132456 | 236981 | 112768 | 124213 | 20990.0 | 29415 | 163612 | 43954 | 219887 | 17094 | 18.55 | 11.29 | 1.79
+=== D:\cit\db2026\Tokyo2026-0y8i1ty5\tokyo_merged.db | .schema | 2 definitions ===
+CREATE TABLE merged(
+  code TEXT,
+  year INT,
+  city TEXT,
+  households INT,
+  population INT,
+  male INT,
+  female INT,
+  density REAL,
+  young INT,
+  working_age INT,
+  senior INT,
+  japanese_population,
+  foreign_population,
+  senior_pct,
+  area_km2 REAL,
+  persons_per_household REAL
+);
+CREATE UNIQUE INDEX merged_key ON merged(code,year);
+Saved: D:\cit\db2026\Tokyo2026-0y8i1ty5\tokyo_merged_schema.sql
+=== tokyo_merged.db | 20480 bytes | integrity_check=ok ===
+table merged | 62行 16列
+code | year | city | households | population | male | female | density | young | working_age | senior | japanese_population | foreign_population | senior_pct | area_km2 | persons_per_household
+13101 | 2026 | 千代田区 | 39737 | 69139 | 34548 | 34591 | 5930.0 | 8936 | 48632 | 11571 | 64795 | 4344 | 16.74 | 11.66 | 1.74
+13102 | 2026 | 中央区 | 108424 | 191015 | 91326 | 99689 | 18709.0 | 26092 | 137723 | 27200 | 177421 | 13594 | 14.24 | 10.21 | 1.76
+13103 | 2026 | 港区 | 155262 | 269877 | 127056 | 142821 | 13255.0 | 36036 | 186913 | 46928 | 245976 | 23901 | 17.39 | 20.36 | 1.74
+13104 | 2026 | 新宿区 | 234374 | 355125 | 178409 | 176716 | 19491.0 | 29309 | 259205 | 66611 | 303768 | 51357 | 18.76 | 18.22 | 1.52
+13105 | 2026 | 文京区 | 132456 | 236981 | 112768 | 124213 | 20990.0 | 29415 | 163612 | 43954 | 219887 | 17094 | 18.55 | 11.29 | 1.79
+元DBの結合ビューと結合後DBの実テーブルが全行一致
