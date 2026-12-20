@@ -1,0 +1,53 @@
+CREATE INDEX ix_assembly_lcsc ON assembly_options(lcsc);
+
+CREATE INDEX ix_components_category ON components(category_id);
+
+CREATE INDEX ix_components_manufacturer ON components(manufacturer_id);
+
+CREATE INDEX ix_specs_attribute ON specifications(attribute);
+
+CREATE TABLE assembly_options (
+  option_id INTEGER PRIMARY KEY,
+  lcsc INTEGER NOT NULL REFERENCES components(lcsc),
+  process TEXT, min_order_qty INTEGER, attrition_qty INTEGER
+);
+
+CREATE TABLE categories (
+  category_id INTEGER PRIMARY KEY,
+  category TEXT NOT NULL,
+  subcategory TEXT NOT NULL,
+  UNIQUE(category,subcategory)
+);
+
+CREATE TABLE components (
+  lcsc INTEGER PRIMARY KEY,
+  source_row INTEGER NOT NULL REFERENCES raw_parts(source_row),
+  manufacturer_id INTEGER NOT NULL REFERENCES manufacturers(manufacturer_id),
+  category_id INTEGER NOT NULL REFERENCES categories(category_id),
+  mfr TEXT, package TEXT, stock INTEGER, basic INTEGER, preferred INTEGER,
+  description TEXT, datasheet TEXT, fetched_at INTEGER
+);
+
+CREATE TABLE manufacturers (
+  manufacturer_id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE prices (
+ lcsc INTEGER NOT NULL REFERENCES components(lcsc),
+ qty_min INTEGER NOT NULL, qty_max INTEGER, unit_price REAL NOT NULL,
+ PRIMARY KEY(lcsc,qty_min)
+);
+
+CREATE TABLE raw_parts (source_row INTEGER PRIMARY KEY,"lcsc" TEXT,"fetched_at" TEXT,"present" TEXT,"sync_seen" TEXT,"category" TEXT,"subcategory" TEXT,"mfr" TEXT,"package" TEXT,"joints" TEXT,"manufacturer" TEXT,"library_type" TEXT,"preferred" TEXT,"last_on_stock" TEXT,"description" TEXT,"datasheet" TEXT,"stock" TEXT,"price" TEXT,"attributes" TEXT,"rohs" TEXT,"eccn" TEXT,"assembly" TEXT,"assembly_process" TEXT,"assembly_mode" TEXT,"website_component_id" TEXT,"attrition" TEXT,"basic" TEXT,"Assembly Process" TEXT,"Min Order Qty" TEXT,"Attrition Qty" TEXT);
+
+CREATE TABLE specifications (
+ lcsc INTEGER NOT NULL REFERENCES components(lcsc),
+ attribute TEXT NOT NULL, value TEXT,
+ PRIMARY KEY(lcsc,attribute)
+);
+
+CREATE VIEW parts AS
+SELECT p.*,m.name AS manufacturer,c.category,c.subcategory
+FROM components p JOIN manufacturers m USING(manufacturer_id)
+JOIN categories c USING(category_id);

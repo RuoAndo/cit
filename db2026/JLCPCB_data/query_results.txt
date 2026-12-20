@@ -1,0 +1,476 @@
+
+--- SQL 1/15 ---
+目的: 全体の件数を確認
+説明: 元CSVの行数と、部品番号の重複を除いた部品数をCOUNT(*)で比較します。
+SQL:
+-- 01. Number of CSV rows and unique components
+SELECT (SELECT COUNT(*) FROM raw_parts) AS csv_rows,
+       (SELECT COUNT(*) FROM components) AS unique_parts;
+実行結果:
+csv_rows | unique_parts
+1586 | 1560
+Result rows: 1
+
+--- SQL 2/15 ---
+目的: 部品の分類別集計
+説明: componentsとcategoriesをJOINし、GROUP BYで部品分類ごとの件数を集計します。
+SQL:
+-- 02. Category counts (JOIN + GROUP BY)
+SELECT c.category,COUNT(*) AS parts
+FROM components p JOIN categories c USING(category_id)
+GROUP BY c.category ORDER BY parts DESC;
+実行結果:
+category | parts
+Diodes | 581
+Circuit Protection | 319
+Resistors | 294
+Capacitors | 135
+Transistors/Thyristors | 129
+Power Management (PMIC) | 22
+Inductors, Coils, Chokes | 13
+Interface | 10
+Amplifiers/Comparators | 9
+Crystals, Oscillators, Resonators | 7
+Logic | 7
+Optoelectronics | 7
+Embedded Processors & Controllers | 6
+Filters | 4
+Memory | 4
+Optoisolators | 4
+Clock/Timing | 3
+Switches | 2
+(unknown) | 1
+LED Drivers | 1
+Sensors | 1
+Signal Isolation Devices | 1
+Result rows: 22
+
+--- SQL 3/15 ---
+目的: メーカー別ランキング
+説明: メーカー情報をJOINし、COUNT(*)で部品数を計算して降順に並べます。
+SQL:
+-- 03. Top manufacturers (JOIN + GROUP BY)
+SELECT m.name,COUNT(*) AS parts
+FROM components p JOIN manufacturers m USING(manufacturer_id)
+GROUP BY m.name ORDER BY parts DESC LIMIT 15;
+実行結果:
+name | parts
+hongjiacheng | 962
+UNI ROYAL Uniroyal Elec | 293
+Samsung Electro Mechanics | 67
+FH Guangdong Fenghua Advanced Tech | 60
+Jiangsu Changjing Electronics Technology Co Ltd | 18
+MDD Microdiode Semiconductor | 17
+Texas Instruments | 16
+(unknown) | 13
+Sunlord | 12
+Liown | 10
+STMicroelectronics | 10
+Nexperia | 8
+YAGEO | 7
+YXC Crystal Oscillators | 6
+Hubei KENTO Elec | 5
+Result rows: 15
+
+--- SQL 4/15 ---
+目的: 基本部品と推奨部品の比較
+説明: basic・preferredの組合せでGROUP BYし、それぞれの部品数を比較します。
+SQL:
+-- 04. Basic versus preferred
+SELECT basic,preferred,COUNT(*) AS parts
+FROM components GROUP BY basic,preferred;
+実行結果:
+basic | preferred | parts
+0 | 1 | 1209
+1 | 0 | 351
+Result rows: 2
+
+--- SQL 5/15 ---
+目的: パッケージ別の件数
+説明: 部品のpackageごとに集計し、よく使われる実装形状を調べます。
+SQL:
+-- 05. Package frequency
+SELECT package,COUNT(*) AS parts FROM components
+GROUP BY package ORDER BY parts DESC LIMIT 15;
+実行結果:
+package | parts
+0603 | 173
+SOT-23 | 153
+SOD-123 | 151
+0805 | 141
+SOD-323 | 116
+0402 | 99
+DO-214AC(SMA) | 74
+SOD-123FL | 73
+SMC(DO-214AB) | 62
+DO-214AA(SMB) | 58
+SMA(DO-214AC) | 54
+SMB | 43
+SMC | 39
+SOD-523 | 38
+SMAF | 33
+Result rows: 15
+
+--- SQL 6/15 ---
+目的: 在庫数の上位部品
+説明: 部品情報を在庫数で降順に並べ、LIMITで上位15件を取り出します。
+SQL:
+-- 06. Highest stock
+SELECT lcsc,mfr,manufacturer,category,stock FROM parts
+ORDER BY stock DESC LIMIT 15;
+実行結果:
+lcsc | mfr | manufacturer | category | stock
+17414 | 0805W8F1002T5E | UNI ROYAL Uniroyal Elec | Resistors | 56926084
+14663 | CC0603KRX7R9BB104 | YAGEO | Capacitors | 50349394
+17513 | 0805W8F1001T5E | UNI ROYAL Uniroyal Elec | Resistors | 44597805
+25804 | 0603WAF1002T5E | UNI ROYAL Uniroyal Elec | Resistors | 32380385
+21190 | 0603WAF1001T5E | UNI ROYAL Uniroyal Elec | Resistors | 24277749
+21189 | 0603WAF0000T5E | UNI ROYAL Uniroyal Elec | Resistors | 24128786
+307331 | CL05B104KB54PNC | Samsung Electro Mechanics | Capacitors | 24005815
+23186 | 0603WAF5101T5E | UNI ROYAL Uniroyal Elec | Resistors | 23749760
+1525 | CL05B104KO5NNNC | Samsung Electro Mechanics | Capacitors | 22560770
+49678 | CC0805KRX7R9BB104 | YAGEO | Capacitors | 21550379
+25744 | 0402WGF1002TCE | UNI ROYAL Uniroyal Elec | Resistors | 21489602
+25803 | 0603WAF1003T5E | UNI ROYAL Uniroyal Elec | Resistors | 19748113
+23162 | 0603WAF4701T5E | UNI ROYAL Uniroyal Elec | Resistors | 19500720
+25900 | 0402WGF4701TCE | UNI ROYAL Uniroyal Elec | Resistors | 16063321
+11702 | 0402WGF1001TCE | UNI ROYAL Uniroyal Elec | Resistors | 14385321
+Result rows: 15
+
+--- SQL 7/15 ---
+目的: 100個購入時の低価格部品
+説明: 部品と数量別価格をJOINし、100個が該当する価格帯の安い順に表示します。
+SQL:
+-- 07. Cheapest components at quantity 100 (catalog price tier)
+SELECT p.lcsc,p.mfr,p.manufacturer,t.unit_price
+FROM parts p JOIN prices t USING(lcsc)
+WHERE t.qty_min<=100 AND (t.qty_max>=100 OR t.qty_max IS NULL)
+ORDER BY t.unit_price,p.lcsc LIMIT 20;
+実行結果:
+lcsc | mfr | manufacturer | unit_price
+25756 | 0402WGF1502TCE | UNI ROYAL Uniroyal Elec | 0.001
+25771 | 0402WGF2702TCE | UNI ROYAL Uniroyal Elec | 0.001
+25908 | 0402WGF5601TCE | UNI ROYAL Uniroyal Elec | 0.001
+17168 | 0402WGF0000TCE | UNI ROYAL Uniroyal Elec | 0.0011
+25879 | 0402WGF2201TCE | UNI ROYAL Uniroyal Elec | 0.0011
+30274 | 0402CG6R0C500NT (SMT业务专用) | (unknown) | 0.0011
+25076 | 0402WGF1000TCE | UNI ROYAL Uniroyal Elec | 0.0012
+25105 | 0402WGF330JTCE | UNI ROYAL Uniroyal Elec | 0.0012
+25750 | 0402WGF1203TCE | UNI ROYAL Uniroyal Elec | 0.0012
+25768 | 0402WGF2202TCE | UNI ROYAL Uniroyal Elec | 0.0012
+23137 | 0603WAF3303T5E | UNI ROYAL Uniroyal Elec | 0.0013
+25077 | 0402WGF100JTCE | UNI ROYAL Uniroyal Elec | 0.0013
+25765 | 0402WGF2002TCE | UNI ROYAL Uniroyal Elec | 0.0013
+25862 | 0402WGF1201TCE | UNI ROYAL Uniroyal Elec | 0.0013
+27592 | 0603WAF680JT5E | UNI ROYAL Uniroyal Elec | 0.0013
+51721 | 0402WGF3901TCE | UNI ROYAL Uniroyal Elec | 0.0013
+22795 | 0603WAF1303T5E | UNI ROYAL Uniroyal Elec | 0.0014
+22818 | 0603WAF1602T5E (SMT业务专用) | (unknown) | 0.0014
+25755 | 0402WGF1503TCE | UNI ROYAL Uniroyal Elec | 0.0014
+25762 | 0402WGF1802TCE | UNI ROYAL Uniroyal Elec | 0.0014
+Result rows: 20
+
+--- SQL 8/15 ---
+目的: 分類別平均単価
+説明: 100個購入時の単価を分類ごとにAVGで平均し、比較します。
+SQL:
+-- 08. Average unit price by category at quantity 100
+SELECT p.category,COUNT(*) AS n,ROUND(AVG(t.unit_price),6) AS avg_unit_price
+FROM parts p JOIN prices t USING(lcsc)
+WHERE t.qty_min<=100 AND (t.qty_max>=100 OR t.qty_max IS NULL)
+GROUP BY p.category ORDER BY avg_unit_price;
+実行結果:
+category | n | avg_unit_price
+Resistors | 294 | 0.003633
+Optoelectronics | 7 | 0.014843
+Filters | 4 | 0.018425
+Capacitors | 135 | 0.02297
+Inductors, Coils, Chokes | 13 | 0.030108
+Switches | 2 | 0.0317
+Diodes | 581 | 0.044665
+Circuit Protection | 319 | 0.055255
+Optoisolators | 4 | 0.062075
+Transistors/Thyristors | 129 | 0.068364
+(unknown) | 1 | 0.0707
+Amplifiers/Comparators | 9 | 0.103589
+Crystals, Oscillators, Resonators | 7 | 0.124014
+Logic | 7 | 0.125871
+Power Management (PMIC) | 22 | 0.302855
+Clock/Timing | 3 | 0.419133
+Interface | 10 | 0.47155
+LED Drivers | 1 | 0.4787
+Memory | 4 | 0.566675
+Signal Isolation Devices | 1 | 1.7211
+Embedded Processors & Controllers | 6 | 1.928717
+Sensors | 1 | 15.7354
+Result rows: 22
+
+--- SQL 9/15 ---
+目的: 分類別の在庫上位3部品
+説明: ROW_NUMBERのウィンドウ関数で各分類内の在庫順位を付け、上位3件を抽出します。
+SQL:
+-- 09. Top 3 stocked parts within each category (window function)
+WITH ranked AS (
+ SELECT lcsc,mfr,category,stock,
+ ROW_NUMBER() OVER(PARTITION BY category ORDER BY stock DESC,lcsc) AS pos
+ FROM parts
+)
+SELECT * FROM ranked WHERE pos<=3 ORDER BY category,pos;
+実行結果:
+lcsc | mfr | category | stock | pos
+18199188 | SS54C | (unknown) | 9865 | 1
+7950 | LM358DR2G | Amplifiers/Comparators | 716041 | 1
+18229 | LM2904DR2G | Amplifiers/Comparators | 583258 | 2
+7426 | NE5532DR | Amplifiers/Comparators | 285263 | 3
+14663 | CC0603KRX7R9BB104 | Capacitors | 50349394 | 1
+307331 | CL05B104KB54PNC | Capacitors | 24005815 | 2
+1525 | CL05B104KO5NNNC | Capacitors | 22560770 | 3
+7420372 | H5VL10B | Circuit Protection | 12987125 | 1
+19077510 | SMF15CA | Circuit Protection | 8324177 | 2
+20615781 | H3V3L10B | Circuit Protection | 5628139 | 3
+7593 | NE555DR | Clock/Timing | 203811 | 1
+7440 | PCF8563T/5,518 | Clock/Timing | 41037 | 2
+8959 | DS1302Z+T&R | Clock/Timing | 20965 | 3
+32346 | Q13FC13500004 | Crystals, Oscillators, Resonators | 380576 | 1
+115962 | X50328MSB2GI | Crystals, Oscillators, Resonators | 243377 | 2
+9006 | X322525MOB4SI | Crystals, Oscillators, Resonators | 216729 | 3
+7420318 | 1N4148W | Diodes | 5839889 | 1
+64898 | SM4007PL | Diodes | 5172044 | 2
+95872 | M7 | Diodes | 4659401 | 3
+8734 | STM32F103C8T6 | Embedded Processors & Controllers | 238965 | 1
+52717 | STM8S003F3P6TR | Embedded Processors & Controllers | 132661 | 2
+23922 | STM32F030C8T6 | Embedded Processors & Controllers | 74729 | 3
+1015 | GZ2012D101TF | Filters | 2259702 | 1
+14709 | BLM18PG121SN1D | Filters | 1291458 | 2
+1002 | GZ1608D601TF | Filters | 717275 | 3
+1035 | SDFL1608S100KTF | Inductors, Coils, Chokes | 759102 | 1
+1046 | SDFL2012S100KTF | Inductors, Coils, Chokes | 286477 | 2
+27143 | SDCL1005C15NJTDF | Inductors, Coils, Chokes | 214864 | 3
+8963 | SP3485EN-L/TR | Interface | 301905 | 1
+6855 | SP485EEN-L/TR | Interface | 272878 | 2
+6952 | TJA1050T/CM,118 | Interface | 229035 | 3
+7532 | HT1621B | LED Drivers | 20379 | 1
+5947 | 74HC595D,118 | Logic | 283069 | 1
+5613 | 74HC165D,653 | Logic | 249930 | 2
+5605 | 74HC14D,653 | Logic | 132292 | 3
+7562 | M24C02-WMN6TP | Memory | 217039 | 1
+79988 | M24C64-RMN6TP | Memory | 139092 | 2
+6482 | AT24C256C-SSHL-T | Memory | 73332 | 3
+2286 | KT-0603R | Optoelectronics | 7858146 | 1
+84256 | NCD0805R1 | Optoelectronics | 3971921 | 2
+2297 | KT-0805G | Optoelectronics | 2722958 | 3
+115450 | LTV-217-B-G | Optoisolators | 308422 | 1
+109227 | LTV-817S-TA1-C | Optoisolators | 214560 | 2
+42432283 | ICPL-356-50CEAXW | Optoisolators | 9082 | 3
+6186 | AMS1117-3.3 | Power Management (PMIC) | 1139974 | 1
+61063 | XL1509-5.0E1 | Power Management (PMIC) | 481694 | 2
+5446 | XC6206P332MR-G | Power Management (PMIC) | 405951 | 3
+17414 | 0805W8F1002T5E | Resistors | 56926084 | 1
+17513 | 0805W8F1001T5E | Resistors | 44597805 | 2
+25804 | 0603WAF1002T5E | Resistors | 32380385 | 3
+24112 | MPU-6050 | Sensors | 3421 | 1
+9669 | ADUM1201ARZ-RL7 | Signal Isolation Devices | 43622 | 1
+720477 | TS-1088-AR02016 | Switches | 561602 | 1
+318884 | TS-1187A-B-A-B | Switches | 296384 | 2
+7420357 | MMBT5551 | Transistors/Thyristors | 8277075 | 1
+7420370 | SS8050 | Transistors/Thyristors | 6217047 | 2
+7420356 | MMBT5401 | Transistors/Thyristors | 4919695 | 3
+Result rows: 57
+
+--- SQL 10/15 ---
+目的: 部品属性の種類別集計
+説明: specificationsの属性名別に件数を数え、よく収録されている属性を調べます。
+SQL:
+-- 10. Frequently available specification fields
+SELECT attribute,COUNT(*) AS parts FROM specifications
+GROUP BY attribute ORDER BY parts DESC LIMIT 20;
+実行結果:
+attribute | parts
+Reverse Leakage Current (Ir) | 902
+Operating Temperature | 808
+Type | 687
+Diode Configuration | 561
+Operating Junction Temperature Range | 530
+Tolerance | 441
+Temperature Coefficient | 426
+Pd - Power Dissipation | 402
+Current - Rectified | 333
+Voltage - DC Reverse(Vr) | 333
+Voltage - Forward(Vf@If) | 333
+Clamping Voltage | 319
+Peak Pulse Current (Ipp) | 319
+Peak Pulse Power Dissipation (Ppp) | 319
+Reverse Stand-Off Voltage (Vrwm) | 319
+Voltage - Breakdown | 319
+Polarity | 318
+level of protection | 318
+Non-Repetitive Peak Forward Surge Current | 315
+Number of Channels | 306
+Result rows: 20
+
+--- SQL 11/15 ---
+目的: 抵抗器の抵抗値検索
+説明: 部品と属性をJOINし、LIKEでResistanceを含む属性名を検索します。
+SQL:
+-- 11. Search resistors by exact raw resistance attribute
+SELECT p.lcsc,p.mfr,p.manufacturer,s.attribute,s.value
+FROM parts p JOIN specifications s USING(lcsc)
+WHERE p.category='Resistors' AND s.attribute LIKE '%Resistance%'
+ORDER BY p.lcsc LIMIT 20;
+実行結果:
+lcsc | mfr | manufacturer | attribute | value
+1980 | 4D03WGJ0472T5E | UNI ROYAL Uniroyal Elec | Resistance | 4.7kΩ
+4109 | 0402WGF2001TCE | UNI ROYAL Uniroyal Elec | Resistance | 2kΩ
+4172 | 0603WAF1504T5E | UNI ROYAL Uniroyal Elec | Resistance | 1.5MΩ
+4177 | 0603WAF1801T5E | UNI ROYAL Uniroyal Elec | Resistance | 1.8kΩ
+4184 | 0603WAF2002T5E | UNI ROYAL Uniroyal Elec | Resistance | 20kΩ
+4190 | 0603WAF2201T5E | UNI ROYAL Uniroyal Elec | Resistance | 2.2kΩ
+4197 | 0603WAF2403T5E | UNI ROYAL Uniroyal Elec | Resistance | 240kΩ
+4211 | 0603WAF3001T5E | UNI ROYAL Uniroyal Elec | Resistance | 3kΩ
+4216 | 0603WAF3302T5E | UNI ROYAL Uniroyal Elec | Resistance | 33kΩ
+4260 | 0603WAF6201T5E | UNI ROYAL Uniroyal Elec | Resistance | 6.2kΩ
+4275 | 0603WAF750JT5E | UNI ROYAL Uniroyal Elec | Resistance | 75Ω
+4310 | 0805W8F1501T5E | UNI ROYAL Uniroyal Elec | Resistance | 1.5kΩ
+4328 | 0805W8F2002T5E | UNI ROYAL Uniroyal Elec | Resistance | 20kΩ
+4360 | 0805W8F3602T5E | UNI ROYAL Uniroyal Elec | Resistance | 36kΩ
+4382 | 0805W8F5601T5E | UNI ROYAL Uniroyal Elec | Resistance | 5.6kΩ
+4410 | 1206W4F1001T5E | UNI ROYAL Uniroyal Elec | Resistance | 1kΩ
+7250 | 0603WAF1005T5E | UNI ROYAL Uniroyal Elec | Resistance | 10MΩ
+8218 | 0603WAF2000T5E | UNI ROYAL Uniroyal Elec | Resistance | 200Ω
+11702 | 0402WGF1001TCE | UNI ROYAL Uniroyal Elec | Resistance | 1kΩ
+12447 | 0603WAF4022T5E | UNI ROYAL Uniroyal Elec | Resistance | 40.2kΩ
+Result rows: 20
+
+--- SQL 12/15 ---
+目的: 複数の実装条件を持つ部品
+説明: 部品と実装条件をJOINし、HAVING COUNT(*) > 1で条件が複数ある部品だけを抽出します。
+SQL:
+-- 12. Multiple distinct assembly conditions per component
+SELECT p.lcsc,p.mfr,COUNT(*) AS options
+FROM parts p JOIN assembly_options a USING(lcsc)
+GROUP BY p.lcsc,p.mfr HAVING COUNT(*)>1
+ORDER BY options DESC,p.lcsc;
+実行結果:
+lcsc | mfr | options
+109227 | LTV-817S-TA1-C | 2
+7502698 | RB551V-30 | 2
+7502705 | BAT54W | 2
+18199191 | SS36C | 2
+18199201 | SS26F | 2
+19077526 | SMAJ6.0CA | 2
+19077550 | SMAJ36A | 2
+19077551 | SMAJ36CA | 2
+19077561 | SMBJ6.0CA | 2
+19077596 | P6SMB6.8CA | 2
+41375121 | 2SA1201 | 2
+41376098 | SMBJ43CA | 2
+41411741 | 1SMAF4741A | 2
+41411776 | SS120F | 2
+42371745 | SMBJ150A | 2
+42394399 | SMAJ60CA | 2
+Result rows: 16
+
+--- SQL 13/15 ---
+目的: 数量別価格と割引率
+説明: pricesを2回JOINして1個と1000個購入時の単価を比較し、割引率を計算します。
+SQL:
+-- 13. Quantity discount: compare price tier at 1 and 1000 units
+SELECT p.lcsc,p.mfr,a.unit_price AS price_1,b.unit_price AS price_1000,
+ ROUND(100.0*(1-b.unit_price/a.unit_price),2) AS discount_pct
+FROM parts p JOIN prices a USING(lcsc) JOIN prices b USING(lcsc)
+WHERE a.qty_min=1 AND a.unit_price>0
+ AND b.qty_min<=1000 AND (b.qty_max>=1000 OR b.qty_max IS NULL)
+ORDER BY discount_pct DESC,p.lcsc LIMIT 20;
+実行結果:
+lcsc | mfr | price_1 | price_1000 | discount_pct
+42406065 | GBU606 | 0.26 | 0.1228 | 52.77
+112574 | X5032110592MSB2GI | 0.3085 | 0.1492 | 51.64
+18199209 | SK86C | 0.161 | 0.0781 | 51.49
+42406071 | GBU1010 | 0.2939 | 0.1428 | 51.41
+7859 | SN74LVC4245APWR | 0.4983 | 0.2426 | 51.31
+19666 | CL10A475KO8NNNC | 0.0297 | 0.0147 | 50.51
+42371727 | 5.0SMDJ28CA | 0.4164 | 0.2066 | 50.38
+42394457 | 5.0SMDJ85CA | 0.4246 | 0.2115 | 50.19
+32078 | MC34063ADR2G | 0.5311 | 0.2656 | 49.99
+42406055 | GBJ5008 | 0.8491 | 0.4279 | 49.61
+5377 | DB107S | 0.0694 | 0.035 | 49.57
+19077566 | SMBJ12CA | 0.0489 | 0.0248 | 49.28
+18199165 | ES3JC | 0.0756 | 0.0387 | 48.81
+42406056 | GBJ1510 | 0.5508 | 0.2836 | 48.51
+8963 | SP3485EN-L/TR | 0.2685 | 0.1399 | 47.9
+42406057 | GBJ5010 | 0.9245 | 0.4819 | 47.87
+19077527 | SMAJ6.5CA | 0.0392 | 0.0207 | 47.19
+19077579 | SMBJ24CA | 0.0489 | 0.0259 | 47.03
+18199207 | SS84C | 0.153 | 0.0812 | 46.93
+7532 | HT1621B | 0.6557 | 0.3492 | 46.74
+Result rows: 20
+
+--- SQL 14/15 ---
+目的: メーカーと部品分類の組合せ
+説明: メーカーと分類の2項目でGROUP BYし、どのメーカーがどの分類の部品を多く扱うかを調べます。
+SQL:
+-- 14. Manufacturer and category cross-tab
+SELECT manufacturer,category,COUNT(*) AS parts FROM parts
+GROUP BY manufacturer,category ORDER BY parts DESC LIMIT 20;
+実行結果:
+manufacturer | category | parts
+hongjiacheng | Diodes | 559
+hongjiacheng | Circuit Protection | 301
+UNI ROYAL Uniroyal Elec | Resistors | 293
+hongjiacheng | Transistors/Thyristors | 102
+Samsung Electro Mechanics | Capacitors | 67
+FH Guangdong Fenghua Advanced Tech | Capacitors | 57
+Jiangsu Changjing Electronics Technology Co Ltd | Transistors/Thyristors | 14
+MDD Microdiode Semiconductor | Diodes | 11
+Liown | Circuit Protection | 10
+Sunlord | Inductors, Coils, Chokes | 9
+YAGEO | Capacitors | 7
+MDD Microdiode Semiconductor | Transistors/Thyristors | 6
+Nexperia | Logic | 6
+YXC Crystal Oscillators | Crystals, Oscillators, Resonators | 6
+Hubei KENTO Elec | Optoelectronics | 5
+STMicroelectronics | Embedded Processors & Controllers | 5
+Texas Instruments | Power Management (PMIC) | 5
+(unknown) | Circuit Protection | 4
+Texas Instruments | Interface | 4
+(unknown) | Diodes | 3
+Result rows: 20
+
+--- SQL 15/15 ---
+目的: 元CSVの重複調査
+説明: LCSC部品番号ごとにCOUNT(*)を計算し、HAVINGで複数行ある番号だけを表示します。
+SQL:
+-- 15. Raw row duplication audit
+SELECT lcsc,COUNT(*) AS raw_rows FROM raw_parts
+GROUP BY lcsc HAVING COUNT(*)>1 ORDER BY raw_rows DESC,lcsc;
+実行結果:
+lcsc | raw_rows
+109227 | 2
+18199191 | 2
+18199201 | 2
+19077483 | 2
+19077526 | 2
+19077550 | 2
+19077551 | 2
+19077561 | 2
+19077579 | 2
+19077596 | 2
+41375121 | 2
+41376098 | 2
+41410776 | 2
+41410800 | 2
+41411741 | 2
+41411758 | 2
+41411776 | 2
+42371745 | 2
+42387454 | 2
+42394399 | 2
+42394438 | 2
+42406052 | 2
+42406057 | 2
+7502698 | 2
+7502705 | 2
+7502709 | 2
+Result rows: 26
+
+SQL実行: 15件 / スキップ: 0件 / 合計: 15件
